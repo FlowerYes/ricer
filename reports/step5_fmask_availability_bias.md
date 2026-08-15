@@ -1,14 +1,14 @@
-# Step 5 actual-Fmask availability bias — grouped CMR discovery still blocked
+# Step 5 actual-Fmask availability bias — grouped CMR response failed validation
 
 ## Status
 
-Authentication and one protected native-window read previously succeeded. Discovery
-was refactored from 480 expected row searches to 13 expected grouped pages (97.29%
-reduction), but the first grouped page still returned eight consecutive HTTP 429
-responses and no successful result. No row in the frozen 480-row sample reached
-complete candidate discovery. Actual Fmask-qualified T4 availability and its bias
-therefore remain unmeasured; the one access-validation frame is not used as a study
-observation.
+Authentication and one protected native-window read previously succeeded. Following
+the cooldown, both controlled probes and all six remaining grouped requests returned
+HTTP 200 without a 429 or retry. All eight annual groups returned zero records,
+however, contradicting 10,021 candidates preserved from the Step 4 per-row evidence.
+The grouped result was rejected by a scientific validation gate. No row is marked
+unavailable from this response, so actual Fmask-qualified T4 availability and its
+bias remain unmeasured.
 
 ## Sample composition relevant to bias
 
@@ -46,6 +46,7 @@ Sensor era must continue to be treated as a likely confound, not a resolved effe
 
 ## Resume condition
 
-Resume the checkpointed 480-row pilot only after CMR permits the same conservative,
-deduplicated client to obtain metadata. Do not infer missing actual-Fmask outcomes
-from proxy metadata.
+Resolve why the unchanged grouped query parameters yield empty 200 responses while
+the preserved per-row evidence contains candidates. Resume only after the grouped
+output passes a nonzero scientific consistency check. Do not infer actual-Fmask
+outcomes from either proxy metadata or the invalid empty response.

@@ -1,10 +1,23 @@
 {
-  "backoff_seconds": 93.42804673658449,
-  "completed_groups": 0,
-  "http_429_count": 8,
-  "request_count": 8,
-  "retry_count": 8,
-  "status": "stopped_persistent_grouped_cmr_429",
-  "successful_request_count": 0,
+  "completed_groups": 8,
+  "row_cache": {
+    "candidate_count_max": 0,
+    "candidate_count_median": 0.0,
+    "candidate_count_total_with_row_reuse": 0,
+    "row_cache_count": 480,
+    "rows_with_candidates": 0
+  },
+  "run_metrics": {
+    "backoff_seconds": 0.0,
+    "cache_hit_groups": 2,
+    "cache_miss_groups": 6,
+    "http_429_count": 0,
+    "page_count": 6,
+    "request_count": 6,
+    "retry_count": 0,
+    "successful_request_count": 6,
+    "throttle_wait_seconds": 49.99621912400471
+  },
+  "status": "grouped_discovery_invalid_zero_results",
   "total_groups": 8
 }

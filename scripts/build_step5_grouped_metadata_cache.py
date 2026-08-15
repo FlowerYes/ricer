@@ -135,8 +135,32 @@ def main() -> None:
             ROOT / config["catalog"]["metadata_cache_directory"],
             contract,
         )
+        expected_candidates = int(sample["s30_candidates"].sum() + sample["l30_candidates"].sum())
+        actual_candidates = int(summary["row_cache"]["candidate_count_total_with_row_reuse"])
+        zero_result_mismatch = actual_candidates == 0 and expected_candidates > 0
+        validation = {
+            "status": "invalid_zero_result_mismatch" if zero_result_mismatch else "validated",
+            "step4_expected_candidate_rows_with_reuse": expected_candidates,
+            "grouped_candidate_rows_with_reuse": actual_candidates,
+            "group_record_counts": {
+                group["group_id"]: json.loads(
+                    (cache_root / group["group_id"] / "manifest.json").read_text(encoding="utf-8")
+                )["record_count"]
+                for group in plan["groups"]
+            },
+            "scientific_interpretation": (
+                "Grouped CMR response set cannot be consumed as archive absence because it conflicts with preserved Step 4 per-row CMR evidence."
+                if zero_result_mismatch
+                else "Grouped CMR response contains candidates and may proceed to row-level filtering."
+            ),
+        }
+        atomic_json(ROOT / config["catalog"]["grouped_validation_output"], validation)
+        if validation["status"] != "validated":
+            summary["status"] = "grouped_discovery_invalid_zero_results"
     atomic_json(ROOT / config["catalog"]["grouped_metrics_output"], summary)
     print(json.dumps(summary, sort_keys=True), flush=True)
+    if summary["status"] == "grouped_discovery_invalid_zero_results":
+        raise SystemExit("STOP: grouped CMR returned zero candidates inconsistent with Step 4 evidence")
 
 
 if __name__ == "__main__":

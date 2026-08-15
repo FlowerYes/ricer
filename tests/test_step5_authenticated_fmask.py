@@ -303,3 +303,37 @@ def test_grouped_records_equal_independent_point_and_time_filter() -> None:
     expected = [records[0]]
     assert [item.product_id for item in grouped] == [item["product_id"] for item in expected]
     assert all(item.acquisition_time.date() < datetime(2020, 6, 1, tzinfo=timezone.utc).date() for item in grouped)
+
+
+def test_cooldown_probes_were_single_request_and_secret_free() -> None:
+    probes = [
+        json.loads((ROOT / "artifacts/step5_grouped_cmr_probe_1.json").read_text()),
+        json.loads((ROOT / "artifacts/step5_grouped_cmr_probe_2.json").read_text()),
+    ]
+    for probe in probes:
+        assert probe["status_code"] == 200
+        assert probe["worker_count"] == 1
+        assert probe["concurrency"] == 0
+        assert probe["retry_count"] == 0
+        assert probe["result_count"] == 0
+        serialized = json.dumps(probe).lower()
+        for forbidden in ["password", "authorization", "cookie", "signed_url", "token"]:
+            assert forbidden not in serialized
+    assert probes[1]["wait_after_previous_probe_seconds"] == 10
+
+
+def test_grouped_zero_result_mismatch_is_a_hard_scientific_gate() -> None:
+    validation = json.loads(
+        (ROOT / "artifacts/step5_grouped_discovery_validation.json").read_text()
+    )
+    metrics = json.loads(
+        (ROOT / "artifacts/step5_grouped_discovery_metrics.json").read_text()
+    )
+    assert validation["status"] == "invalid_zero_result_mismatch"
+    assert validation["step4_expected_candidate_rows_with_reuse"] == 10021
+    assert validation["grouped_candidate_rows_with_reuse"] == 0
+    assert set(validation["group_record_counts"].values()) == {0}
+    assert metrics["status"] == "grouped_discovery_invalid_zero_results"
+    assert metrics["run_metrics"]["successful_request_count"] == 6
+    assert metrics["run_metrics"]["http_429_count"] == 0
+    assert metrics["run_metrics"]["retry_count"] == 0

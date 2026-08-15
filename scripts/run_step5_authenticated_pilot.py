@@ -570,6 +570,12 @@ def main() -> None:
         raise SystemExit("STOP: immutable source SHA-256 mismatch")
     if contract.get("contract_version") != 1 or contract.get("contract_status") != "frozen":
         raise SystemExit("STOP: frozen EO contract integrity failure")
+    grouped_validation_path = ROOT / config["catalog"]["grouped_validation_output"]
+    if not grouped_validation_path.exists():
+        raise SystemExit("STOP: grouped CMR metadata validation is absent")
+    grouped_validation = json.loads(grouped_validation_path.read_text(encoding="utf-8"))
+    if grouped_validation.get("status") != "validated":
+        raise SystemExit("STOP: grouped CMR metadata failed scientific validation")
     sample = pd.read_csv(ROOT / config["sample"]["output"])
     assert_train_only(sample, ROOT / config["primary_split"])
     assert_runtime_secrets_not_persisted()

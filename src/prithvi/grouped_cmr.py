@@ -273,8 +273,12 @@ def _request_page(
                         CatalogRequestMetrics(request_count, 0, count_429, retries, backoff)
                     )
                 response.raise_for_status()
-            base = float(response.headers.get("retry-after", min(30, 2 ** attempt)))
-            delay = min(60.0, base + random.SystemRandom().uniform(0.0, 0.75))
+            retry_after = response.headers.get("retry-after")
+            delay = (
+                min(60.0, float(retry_after))
+                if retry_after is not None
+                else min(60.0, float(min(30, 2 ** attempt)) + random.SystemRandom().uniform(0.0, 0.75))
+            )
             backoff += delay
             time.sleep(delay)
             continue

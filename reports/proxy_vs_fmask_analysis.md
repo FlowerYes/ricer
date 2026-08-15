@@ -1,17 +1,17 @@
-# Step 5 proxy-versus-Fmask analysis — grouped CMR discovery still blocked
+# Step 5 proxy-versus-Fmask analysis — grouped CMR response failed validation
 
 ## Status
 
-Earthdata authentication and protected HLS window access previously succeeded. The
-new catalog plan reduces expected requests from 480 independent searches to 13 pages
-across eight resumable annual MultiPoint groups, while exact point and `[D-90,D)`
-predicates remain row-local. Its first page nevertheless returned HTTP 429 on all
-eight bounded attempts after 93.428 seconds of backoff. No grouped page succeeded.
+Earthdata authentication and protected HLS window access previously succeeded. After
+the cooldown, two one-request probes returned HTTP 200 with zero results in 1.219 and
+1.850 seconds, separated by exactly 10 seconds. The resumed eight-group job then used
+those two cached probe results and made six new sequential requests at a 10-second
+minimum cadence. All six returned HTTP 200; there were no 429s or retries.
 
-The user-specified persistent-rate-limit stop therefore applies. The 480-row
-candidate set could not be discovered, so no scientifically valid proxy confusion
-matrix is reported. The one protected product validation is a systems check, not a
-sample observation and not a substitute for CMR-discovered candidates.
+Every group nevertheless returned zero records. That result conflicts with the
+preserved Step 4 evidence of 10,021 per-row S30/L30 candidates on this sample. The
+grouped output therefore failed a new scientific validation gate and is not treated
+as archive absence. No proxy confusion matrix is reported.
 
 ## Bounded comparison sample
 
@@ -51,10 +51,10 @@ bytes. These measurements establish access mechanics only.
 The output placeholders contain zero comparable rows. Step 4's 68.36% proxy estimate
 is not relabeled as actual Fmask availability.
 
-## NASA access blocker
+## NASA access outcome and blocker
 
-The grouped attempt made eight sequential requests, received eight HTTP 429 responses,
-performed eight bounded retries, waited 93.428 seconds in backoff, and received zero
-pages. Across all Step 5 catalog attempts, 22 of 22 requests received 429 and about
-220.19 seconds were spent in backoff. No identity rotation, alternate-endpoint
-hammering, or parallel catalog access was used.
+This continuation made eight logically distinct grouped queries: two probes promoted
+to cache and six new requests. All returned 200, with zero new 429s, zero retries,
+six new pages, and 49.996 seconds of enforced inter-request wait. The blocker is now
+query-result validity, not throttling. No more catalog requests were issued after the
+zero-versus-10,021 contradiction was established.
