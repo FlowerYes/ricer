@@ -1,0 +1,746 @@
+"""Authenticated historical HLS helpers for the bounded Step 5 pilot.
+
+The functions in this module never accept the target label. Authentication is
+non-interactive and never persisted by this code.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import inspect
+import json
+import netrc
+import os
+import random
+import stat
+import tempfile
+import time
+from dataclasses import asdict, dataclass
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, time as dt_time, timedelta, timezone
+from pathlib import Path
+from typing import Any, BinaryIO, Callable
+
+import numpy as np
+import rasterio
+import requests
+from rasterio.transform import Affine
+from rasterio.windows import Window
+from rasterio.warp import transform as transform_coordinates
+
+from .eo_retrieval import Observation, SceneChip
+
+
+class EarthdataAuthenticationUnavailable(RuntimeError):
+    """Raised before protected access when no secure credential source exists."""
+
+
+@dataclass
+class AuthenticatedRasterAccess:
+    """Transient GDAL authorization state; the header file is deleted on close."""
+
+    header_path: Path
+
+    @property
+    def gdal_options(self) -> dict[str, Any]:
+        return {
+            "GDAL_HTTP_HEADER_FILE": str(self.header_path),
+            "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+            "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
+            "GDAL_HTTP_MULTIRANGE": "YES",
+            "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
+            "CPL_VSIL_CURL_CACHE_SIZE": 16 * 1024 * 1024,
+        }
+
+    def close(self) -> None:
+        try:
+            self.header_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+@dataclass(frozen=True)
+class AuthenticationState:
+    available: bool
+    method: str
+    netrc_exists: bool
+    netrc_permissions_safe: bool | None
+    environment_token_present: bool
+    environment_pair_present: bool
+    credentials_persisted_by_step5: bool = False
+
+
+@dataclass(frozen=True)
+class HLSCandidate:
+    product_id: str
+    collection: str
+    acquisition_time: datetime
+    assets: dict[str, str]
+    granule_cloud_percent: float | None
+    stable_item_url: str
+
+
+@dataclass(frozen=True)
+class FmaskStatistics:
+    valid_fraction: float
+    cloud_fraction: float
+    cirrus_fraction: float
+    cloud_bit_fraction: float
+    adjacent_fraction: float
+    cloud_shadow_fraction: float
+    snow_fraction: float
+    water_fraction: float
+    fmask_fill_fraction: float
+    spectral_nodata_fraction: float
+    operational_nodata_fraction: float
+    nonfill_pixels: int
+    total_pixels: int
+
+
+@dataclass(frozen=True)
+class AssetReadMetrics:
+    elapsed_seconds: float
+    bytes_read_by_client: int
+    window_height: int
+    window_width: int
+    bytes_returned_to_rasterio: int = 0
+    range_cache_hits: int = 0
+    range_cache_misses: int = 0
+
+
+@dataclass(frozen=True)
+class CatalogRequestMetrics:
+    request_count: int
+    page_count: int
+    http_429_count: int
+    retry_count: int
+    backoff_seconds: float
+    metadata_cache_hit: bool = False
+
+
+class PersistentCMRRateLimit(RuntimeError):
+    """Raised after bounded retries without exposing request URLs or headers."""
+
+    def __init__(self, metrics: CatalogRequestMetrics):
+        super().__init__("NASA CMR remained rate-limited after bounded retries")
+        self.metrics = metrics
+
+
+@dataclass
+class EvaluatedCandidate:
+    candidate: HLSCandidate
+    accepted: bool
+    rejection_reason: str
+    statistics: FmaskStatistics
+    chip: SceneChip | None
+    fmask_read: AssetReadMetrics
+    six_band_read_seconds: float
+    six_band_bytes_read_by_client: int
+    qa_seconds: float = 0.0
+    six_band_bytes_returned_to_rasterio: int = 0
+    six_band_range_cache_hits: int = 0
+    six_band_range_cache_misses: int = 0
+
+
+class CountingReader:
+    """Transparent seekable wrapper counting bytes returned to Rasterio."""
+
+    def __init__(self, raw: BinaryIO):
+        self.raw = raw
+        self.bytes_read = 0
+
+    def read(self, size: int = -1) -> bytes:
+        value = self.raw.read(size)
+        self.bytes_read += len(value)
+        return value
+
+    def readinto(self, buffer: bytearray) -> int:
+        count = self.raw.readinto(buffer)
+        if count:
+            self.bytes_read += count
+        return count
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        return self.raw.seek(offset, whence)
+
+    def tell(self) -> int:
+        return self.raw.tell()
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def __enter__(self) -> "CountingReader":
+        return self
+
+    def __exit__(self, *args: Any) -> None:
+        self.raw.close()
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.raw, name)
+
+
+def inspect_authentication() -> AuthenticationState:
+    """Report credential-source presence without returning or logging secrets."""
+
+    token = bool(os.environ.get("EARTHDATA_TOKEN"))
+    pair = bool(os.environ.get("EARTHDATA_USERNAME")) and bool(os.environ.get("EARTHDATA_PASSWORD"))
+    netrc_path = Path(os.environ.get("NETRC", str(Path.home() / ".netrc")))
+    exists = netrc_path.is_file()
+    permissions_safe: bool | None = None
+    has_machine = False
+    if exists:
+        permissions_safe = (stat.S_IMODE(netrc_path.stat().st_mode) & 0o077) == 0
+        if permissions_safe:
+            try:
+                has_machine = netrc.netrc(str(netrc_path)).authenticators("urs.earthdata.nasa.gov") is not None
+            except (netrc.NetrcParseError, OSError):
+                has_machine = False
+    if token or pair:
+        method = "environment"
+    elif exists and permissions_safe and has_machine:
+        method = "netrc"
+    else:
+        method = "unavailable"
+    return AuthenticationState(
+        available=method != "unavailable",
+        method=method,
+        netrc_exists=exists,
+        netrc_permissions_safe=permissions_safe,
+        environment_token_present=token,
+        environment_pair_present=pair,
+    )
+
+
+def write_authentication_status(path: Path, state: AuthenticationState) -> None:
+    """Persist only secret-free authentication state for auditability."""
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = asdict(state) | {
+        "status": "available_not_yet_validated" if state.available else "blocked_no_credentials",
+        "contains_credentials": False,
+    }
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def authenticated_https_filesystem() -> Any:
+    """Create an Earthaccess HTTPS filesystem without prompting or persistence."""
+
+    state = inspect_authentication()
+    if not state.available:
+        raise EarthdataAuthenticationUnavailable(
+            "No Earthdata environment credential or permission-safe netrc entry is available"
+        )
+    try:
+        import earthaccess
+    except ImportError as exc:
+        raise EarthdataAuthenticationUnavailable("earthaccess is not installed in the project environment") from exc
+    auth = earthaccess.login(strategy=state.method, persist=False)
+    if not bool(getattr(auth, "authenticated", True)):
+        raise EarthdataAuthenticationUnavailable("Earthdata rejected the configured credential")
+    return earthaccess.get_fsspec_https_session()
+
+
+def authenticated_raster_access() -> AuthenticatedRasterAccess:
+    """Create non-persistent Earthaccess authorization for native GDAL ranges."""
+
+    state = inspect_authentication()
+    if not state.available:
+        raise EarthdataAuthenticationUnavailable(
+            "No Earthdata environment credential or permission-safe netrc entry is available"
+        )
+    try:
+        import earthaccess
+    except ImportError as exc:
+        raise EarthdataAuthenticationUnavailable("earthaccess is not installed in the project environment") from exc
+    auth = earthaccess.login(strategy=state.method, persist=False)
+    if not bool(getattr(auth, "authenticated", True)):
+        raise EarthdataAuthenticationUnavailable("Earthdata rejected the configured credential")
+    session = earthaccess.get_requests_https_session()
+    authorization = session.headers.get("Authorization")
+    if not authorization:
+        raise EarthdataAuthenticationUnavailable("Earthaccess did not provide an in-memory authorization header")
+    descriptor, name = tempfile.mkstemp(prefix="wildfire-earthdata-gdal-", dir="/tmp")
+    try:
+        os.fchmod(descriptor, 0o600)
+        os.write(descriptor, f"Authorization: {authorization}\n".encode("utf-8"))
+    finally:
+        os.close(descriptor)
+    return AuthenticatedRasterAccess(Path(name))
+
+
+def _bit_set(values: np.ndarray, bit: int) -> np.ndarray:
+    return (values & (1 << bit)) != 0
+
+
+def fmask_statistics(
+    fmask: np.ndarray,
+    spectral_valid: np.ndarray | None = None,
+    *,
+    fill_value: int = 255,
+) -> tuple[FmaskStatistics, np.ndarray]:
+    """Decode HLS v2 Fmask and return frozen-rule statistics and valid pixels."""
+
+    values = np.asarray(fmask, dtype=np.uint8)
+    if values.ndim != 2:
+        raise ValueError(f"Fmask must be 2-D, got shape {values.shape}")
+    if spectral_valid is None:
+        spectral = np.ones(values.shape, dtype=bool)
+    else:
+        spectral = np.asarray(spectral_valid, dtype=bool)
+        if spectral.shape != values.shape:
+            raise ValueError("Fmask and spectral-valid masks must share a pixel grid")
+    fill = values == int(fill_value)
+    nonfill = ~fill
+    bits = {bit: _bit_set(values, bit) & nonfill for bit in range(6)}
+    rejected = bits[0] | bits[1] | bits[2] | bits[3] | bits[4]
+    valid = nonfill & ~rejected & spectral
+    total = int(values.size)
+    nonfill_count = int(nonfill.sum())
+
+    def nonfill_fraction(mask: np.ndarray) -> float:
+        return float(mask.sum() / nonfill_count) if nonfill_count else 0.0
+
+    stats = FmaskStatistics(
+        valid_fraction=float(valid.mean()),
+        cloud_fraction=nonfill_fraction(bits[0] | bits[1] | bits[2] | bits[3]),
+        cirrus_fraction=nonfill_fraction(bits[0]),
+        cloud_bit_fraction=nonfill_fraction(bits[1]),
+        adjacent_fraction=nonfill_fraction(bits[2]),
+        cloud_shadow_fraction=nonfill_fraction(bits[3]),
+        snow_fraction=nonfill_fraction(bits[4]),
+        water_fraction=nonfill_fraction(bits[5]),
+        fmask_fill_fraction=float(fill.mean()),
+        spectral_nodata_fraction=float((~spectral).mean()),
+        operational_nodata_fraction=float((fill | ~spectral).mean()),
+        nonfill_pixels=nonfill_count,
+        total_pixels=total,
+    )
+    return stats, valid
+
+
+def frame_is_acceptable(
+    statistics: FmaskStatistics,
+    contract: dict[str, Any],
+    *,
+    required_assets_present: bool = True,
+    grid_valid: bool = True,
+) -> tuple[bool, str]:
+    """Apply the frozen v1 chip thresholds, independent of label/sensor/year."""
+
+    if not required_assets_present:
+        return False, "missing_required_asset"
+    if not grid_valid:
+        return False, "asset_grid_mismatch"
+    if statistics.valid_fraction < float(contract["minimum_valid_fraction"]):
+        return False, "valid_fraction_below_0.90"
+    if statistics.cloud_fraction > float(contract["cloud_policy"]["maximum_cloud_fraction"]):
+        return False, "cloud_fraction_above_0.10"
+    return True, ""
+
+
+def required_assets(contract: dict[str, Any], collection: str) -> list[str]:
+    if collection == contract["eo_primary_collection"]["id"]:
+        return [band["s30_asset"] for band in contract["bands"]] + ["Fmask"]
+    if collection == contract["eo_fallback_collection"]["id"]:
+        return [band["l30_asset"] for band in contract["bands"]] + ["Fmask"]
+    raise ValueError(f"Unsupported collection {collection}")
+
+
+def parse_cmr_feature(feature: dict[str, Any], endpoint: str, contract: dict[str, Any]) -> HLSCandidate:
+    acquisition = datetime.fromisoformat(feature["properties"]["datetime"].replace("Z", "+00:00"))
+    collection = str(feature["collection"])
+    assets = {
+        name: str(feature["assets"][name]["href"])
+        for name in required_assets(contract, collection)
+        if name in feature.get("assets", {})
+    }
+    cloud = feature["properties"].get("eo:cloud_cover")
+    return HLSCandidate(
+        product_id=str(feature["id"]),
+        collection=collection,
+        acquisition_time=acquisition if acquisition.tzinfo else acquisition.replace(tzinfo=timezone.utc),
+        assets=assets,
+        granule_cloud_percent=float(cloud) if cloud is not None else None,
+        stable_item_url=f"{endpoint.rstrip('/')}/collections/{collection}/items/{feature['id']}",
+    )
+
+
+def candidate_to_record(candidate: HLSCandidate) -> dict[str, Any]:
+    """Serialize only stable, non-secret CMR identity and asset URLs."""
+
+    return {
+        "product_id": candidate.product_id,
+        "collection": candidate.collection,
+        "acquisition_time": candidate.acquisition_time.isoformat(),
+        "assets": dict(sorted(candidate.assets.items())),
+        "granule_cloud_percent": candidate.granule_cloud_percent,
+        "stable_item_url": candidate.stable_item_url,
+    }
+
+
+def candidate_from_record(record: dict[str, Any]) -> HLSCandidate:
+    acquisition = datetime.fromisoformat(str(record["acquisition_time"]).replace("Z", "+00:00"))
+    return HLSCandidate(
+        product_id=str(record["product_id"]),
+        collection=str(record["collection"]),
+        acquisition_time=acquisition if acquisition.tzinfo else acquisition.replace(tzinfo=timezone.utc),
+        assets={str(key): str(value) for key, value in record["assets"].items()},
+        granule_cloud_percent=(
+            None if record.get("granule_cloud_percent") is None else float(record["granule_cloud_percent"])
+        ),
+        stable_item_url=str(record["stable_item_url"]),
+    )
+
+
+def query_cmr_candidates(
+    observation: Observation,
+    contract: dict[str, Any],
+    catalog_config: dict[str, Any],
+    *,
+    session: requests.Session | None = None,
+) -> tuple[list[HLSCandidate], float, float, CatalogRequestMetrics]:
+    """Query public CMR STAC metadata for exactly the frozen pre-D interval."""
+
+    target = datetime.combine(date.fromisoformat(observation.target_date), dt_time.min, timezone.utc)
+    start = target - timedelta(days=int(contract["lookback_window_days"]))
+    url = catalog_config["endpoint"].rstrip("/") + "/search"
+    headers = {
+        "Client-Id": catalog_config["client_id"],
+        "User-Agent": "wildfire-prithvi-step5/1",
+    }
+    payload = {
+        "collections": catalog_config["collections"],
+        "intersects": {"type": "Point", "coordinates": [observation.longitude, observation.latitude]},
+        "datetime": f"{start.isoformat()}/{target.isoformat()}",
+        "limit": int(catalog_config["page_size"]),
+    }
+    client = session or requests.Session()
+    catalog_seconds = 0.0
+    request_count = 0
+    page_count = 0
+    http_429_count = 0
+    retry_count = 0
+    backoff_seconds = 0.0
+    features: list[dict[str, Any]] = []
+    next_url: str | None = url
+    next_payload: dict[str, Any] | None = payload
+    while next_url:
+        response = None
+        for attempt in range(int(catalog_config["max_retries"])):
+            try:
+                request_started = time.perf_counter()
+                response = (
+                    client.post(next_url, json=next_payload, headers=headers, timeout=int(catalog_config["request_timeout_seconds"]))
+                    if next_payload is not None
+                    else client.get(next_url, headers=headers, timeout=int(catalog_config["request_timeout_seconds"]))
+                )
+                request_count += 1
+                catalog_seconds += time.perf_counter() - request_started
+                if response.status_code == 429 or response.status_code >= 500:
+                    if response.status_code == 429:
+                        http_429_count += 1
+                    retry_count += 1
+                    base_delay = float(response.headers.get("retry-after", min(30, 2 ** attempt)))
+                    delay = min(60.0, base_delay + random.SystemRandom().uniform(0.0, 0.75))
+                    if attempt + 1 == int(catalog_config["max_retries"]):
+                        if response.status_code == 429:
+                            raise PersistentCMRRateLimit(
+                                CatalogRequestMetrics(
+                                    request_count=request_count,
+                                    page_count=page_count,
+                                    http_429_count=http_429_count,
+                                    retry_count=retry_count,
+                                    backoff_seconds=backoff_seconds,
+                                )
+                            )
+                        response.raise_for_status()
+                    backoff_seconds += delay
+                    time.sleep(delay)
+                    continue
+                response.raise_for_status()
+                break
+            except requests.RequestException:
+                if attempt + 1 == int(catalog_config["max_retries"]):
+                    raise
+                retry_count += 1
+                delay = min(30.0, float(2 ** attempt) + random.SystemRandom().uniform(0.0, 0.75))
+                backoff_seconds += delay
+                time.sleep(delay)
+        if response is None:
+            raise RuntimeError("CMR request produced no response")
+        page = response.json()
+        page_count += 1
+        features.extend(page.get("features", []))
+        links = [link.get("href") for link in page.get("links", []) if link.get("rel") == "next"]
+        next_url = links[0] if links else None
+        next_payload = None
+    discovery_started = time.perf_counter()
+    candidates = [parse_cmr_feature(feature, catalog_config["endpoint"], contract) for feature in features]
+    candidates = [item for item in candidates if start <= item.acquisition_time < target]
+    candidates.sort(key=lambda item: (-item.acquisition_time.timestamp(), item.product_id))
+    return (
+        candidates,
+        catalog_seconds,
+        time.perf_counter() - discovery_started,
+        CatalogRequestMetrics(
+            request_count=request_count,
+            page_count=page_count,
+            http_429_count=http_429_count,
+            retry_count=retry_count,
+            backoff_seconds=backoff_seconds,
+        ),
+    )
+
+
+def _center_window(dataset: Any, observation: Observation, size: int) -> Window:
+    xs, ys = transform_coordinates("EPSG:4326", dataset.crs, [observation.longitude], [observation.latitude])
+    row, col = dataset.index(xs[0], ys[0])
+    half = size // 2
+    return Window(col - half, row - half, size, size)
+
+
+def read_remote_window(
+    filesystem: Any,
+    href: str,
+    observation: Observation,
+    size: int,
+    fill_value: int,
+    *,
+    block_size: int,
+    cache_type: str,
+    expected_crs: Any | None = None,
+    expected_transform: Affine | None = None,
+) -> tuple[np.ndarray, Affine, Any, AssetReadMetrics]:
+    """Read only the source blocks needed for a native HLS chip."""
+
+    started = time.perf_counter()
+    if isinstance(filesystem, AuthenticatedRasterAccess):
+        received_before = _network_received_bytes()
+        with rasterio.Env(**filesystem.gdal_options):
+            with rasterio.open(href) as src:
+                window = _center_window(src, observation, size)
+                array = src.read(1, window=window, boundless=True, fill_value=fill_value)
+                transform = src.window_transform(window)
+                crs = src.crs
+                if expected_crs is not None and crs != expected_crs:
+                    raise ValueError(f"Asset CRS mismatch: {crs} != {expected_crs}")
+                if expected_transform is not None and not transform.almost_equals(expected_transform):
+                    raise ValueError("Required HLS assets do not share the same native pixel grid")
+        received_after = _network_received_bytes()
+        metrics = AssetReadMetrics(
+            time.perf_counter() - started,
+            max(0, received_after - received_before),
+            size,
+            size,
+            bytes_returned_to_rasterio=int(array.nbytes),
+        )
+        return array, transform, crs, metrics
+
+    open_kwargs: dict[str, Any] = {"block_size": block_size, "cache_type": cache_type}
+    signature = inspect.signature(filesystem.open)
+    supported = {key: value for key, value in open_kwargs.items() if key in signature.parameters or "kwargs" in signature.parameters}
+    with CountingReader(filesystem.open(href, "rb", **supported)) as handle:
+        with rasterio.open(handle) as src:
+            window = _center_window(src, observation, size)
+            array = src.read(1, window=window, boundless=True, fill_value=fill_value)
+            transform = src.window_transform(window)
+            crs = src.crs
+            if expected_crs is not None and crs != expected_crs:
+                raise ValueError(f"Asset CRS mismatch: {crs} != {expected_crs}")
+            if expected_transform is not None and not transform.almost_equals(expected_transform):
+                raise ValueError("Required HLS assets do not share the same native pixel grid")
+        cache = getattr(handle.raw, "cache", None)
+        requested_bytes = int(getattr(cache, "total_requested_bytes", handle.bytes_read))
+        metrics = AssetReadMetrics(
+            time.perf_counter() - started,
+            requested_bytes,
+            size,
+            size,
+            bytes_returned_to_rasterio=handle.bytes_read,
+            range_cache_hits=int(getattr(cache, "hit_count", 0)),
+            range_cache_misses=int(getattr(cache, "miss_count", 0)),
+        )
+    return array, transform, crs, metrics
+
+
+def _network_received_bytes() -> int:
+    """Return host-interface RX bytes; used as an explicitly approximate wire counter."""
+
+    total = 0
+    try:
+        lines = Path("/proc/net/dev").read_text(encoding="utf-8").splitlines()[2:]
+        for line in lines:
+            _, values = line.split(":", 1)
+            total += int(values.split()[0])
+    except (OSError, ValueError, IndexError):
+        return 0
+    return total
+
+
+def evaluate_candidate(
+    candidate: HLSCandidate,
+    observation: Observation,
+    contract: dict[str, Any],
+    filesystem: Any,
+    retrieval_config: dict[str, Any],
+) -> EvaluatedCandidate:
+    """Read Fmask first, then six bands only when the candidate can still pass."""
+
+    needed = required_assets(contract, candidate.collection)
+    if any(name not in candidate.assets for name in needed):
+        empty = np.full((contract["chip_height"], contract["chip_width"]), 255, dtype=np.uint8)
+        stats, _ = fmask_statistics(empty)
+        return EvaluatedCandidate(
+            candidate, False, "missing_required_asset", stats, None,
+            AssetReadMetrics(0.0, 0, contract["chip_height"], contract["chip_width"]), 0.0, 0, 0.0,
+        )
+    kwargs = {
+        "block_size": int(retrieval_config["fsspec_block_size_bytes"]),
+        "cache_type": str(retrieval_config["fsspec_cache_type"]),
+    }
+    size = int(contract["chip_height"])
+    fmask, transform, crs, fmask_metrics = read_remote_window(
+        filesystem, candidate.assets["Fmask"], observation, size, int(contract["qa_policy"]["fill_value"]), **kwargs
+    )
+    qa_started = time.perf_counter()
+    preliminary, _ = fmask_statistics(fmask, fill_value=int(contract["qa_policy"]["fill_value"]))
+    qa_seconds = time.perf_counter() - qa_started
+    can_pass, reason = frame_is_acceptable(preliminary, contract)
+    if not can_pass and bool(retrieval_config["read_six_bands_only_after_fmask_can_pass"]):
+        return EvaluatedCandidate(candidate, False, reason, preliminary, None, fmask_metrics, 0.0, 0, qa_seconds)
+
+    band_names = needed[:-1]
+    arrays: list[np.ndarray] = []
+    spectral_valid = np.ones(fmask.shape, dtype=bool)
+    band_seconds = 0.0
+    band_bytes = 0
+    band_returned_bytes = 0
+    band_cache_hits = 0
+    band_cache_misses = 0
+    nodata = int(contract["nodata_value"])
+    def read_band(asset: str) -> tuple[str, np.ndarray, AssetReadMetrics]:
+        band, _, _, metrics = read_remote_window(
+            filesystem, candidate.assets[asset], observation, size, nodata,
+            expected_crs=crs, expected_transform=transform, **kwargs,
+        )
+        return asset, band, metrics
+
+    workers = max(1, int(retrieval_config.get("asset_read_workers", 1)))
+    band_started = time.perf_counter()
+    network_before = _network_received_bytes()
+    if workers == 1:
+        results = [read_band(asset) for asset in band_names]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {asset: pool.submit(read_band, asset) for asset in band_names}
+            results = [futures[asset].result() for asset in band_names]
+    network_after = _network_received_bytes()
+    for asset, band, metrics in results:
+        arrays.append(band.astype(np.int16, copy=False))
+        spectral_valid &= np.isfinite(band) & (band != nodata)
+        if workers == 1:
+            band_bytes += metrics.bytes_read_by_client
+        band_returned_bytes += metrics.bytes_returned_to_rasterio
+        band_cache_hits += metrics.range_cache_hits
+        band_cache_misses += metrics.range_cache_misses
+    band_seconds = time.perf_counter() - band_started
+    if workers > 1:
+        band_bytes = max(0, network_after - network_before)
+    qa_started = time.perf_counter()
+    stats, valid = fmask_statistics(
+        fmask, spectral_valid, fill_value=int(contract["qa_policy"]["fill_value"])
+    )
+    qa_seconds += time.perf_counter() - qa_started
+    accepted, reason = frame_is_acceptable(stats, contract)
+    data = np.stack(arrays)
+    data[:, ~valid] = nodata
+    chip = SceneChip(
+        product_id=candidate.product_id,
+        collection=candidate.collection,
+        acquisition_time=candidate.acquisition_time,
+        stac_created="",
+        stac_item_url=candidate.stable_item_url,
+        band_assets=band_names,
+        data=data,
+        fmask=fmask.astype(np.uint8, copy=False),
+        valid_mask=valid,
+        valid_fraction=stats.valid_fraction,
+        cloud_fraction=stats.cloud_fraction,
+        transform=transform,
+        crs=crs,
+    )
+    return EvaluatedCandidate(
+        candidate,
+        accepted,
+        reason,
+        stats,
+        chip,
+        fmask_metrics,
+        band_seconds,
+        band_bytes,
+        qa_seconds,
+        band_returned_bytes,
+        band_cache_hits,
+        band_cache_misses,
+    )
+
+
+def _spaced(acquisition: datetime, selected: list[EvaluatedCandidate], minimum_days: int) -> bool:
+    return all(abs((acquisition.date() - item.candidate.acquisition_time.date()).days) >= minimum_days for item in selected)
+
+
+def select_evaluated_candidates(
+    evaluated: list[EvaluatedCandidate],
+    target_date: str,
+    contract: dict[str, Any],
+) -> list[EvaluatedCandidate]:
+    """Pure frozen selector over already evaluated candidates."""
+
+    target = date.fromisoformat(target_date)
+    start = target - timedelta(days=int(contract["lookback_window_days"]))
+    collection_order = list(contract["temporal_selection_rule"]["collection_order"])
+    selected: list[EvaluatedCandidate] = []
+    for collection in collection_order:
+        candidates = [
+            item for item in evaluated
+            if item.candidate.collection == collection
+            and start <= item.candidate.acquisition_time.date() < target
+        ]
+        candidates.sort(key=lambda item: (-item.candidate.acquisition_time.timestamp(), item.candidate.product_id))
+        for item in candidates:
+            if not item.accepted:
+                continue
+            if not _spaced(item.candidate.acquisition_time, selected, int(contract["minimum_frame_separation_days"])):
+                continue
+            selected.append(item)
+            if len(selected) == int(contract["num_frames"]):
+                return sorted(selected, key=lambda value: value.candidate.acquisition_time)
+    return sorted(selected, key=lambda value: value.candidate.acquisition_time)
+
+
+def proxy_accepts(candidate: HLSCandidate, contract: dict[str, Any]) -> bool:
+    cloud = candidate.granule_cloud_percent
+    return (
+        all(asset in candidate.assets for asset in required_assets(contract, candidate.collection))
+        and cloud is not None
+        and np.isfinite(cloud)
+        and cloud <= 10.0
+    )
+
+
+def stable_provenance_key(candidate: HLSCandidate, observation: Observation, contract_version: int) -> str:
+    payload = {
+        "provider": "NASA EOSDIS LP DAAC Earthdata Cloud",
+        "collection": candidate.collection,
+        "product_id": candidate.product_id,
+        "acquisition_time": candidate.acquisition_time.isoformat(),
+        "center_longitude": round(observation.longitude, 8),
+        "center_latitude": round(observation.latitude, 8),
+        "chip_height": 224,
+        "chip_width": 224,
+        "contract_version": contract_version,
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

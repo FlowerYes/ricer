@@ -1,0 +1,39 @@
+study_version: 1
+random_seed: 20260815
+source_parquet: fire_dataset_v1.0.0.parquet
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+primary_split: artifacts/splits/spatiotemporal_primary.csv
+
+catalog:
+  provider: NASA EOSDIS LP DAAC / LPCLOUD
+  stac_endpoint: https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+  client_id: wildfire-prithvi-step4
+  collections: [HLSS30_2.0, HLSL30_2.0]
+  s30_start: '2015-11-28'
+  l30_start: '2013-04-11'
+  lookback_days: 90
+  request_workers: 4
+  request_timeout_seconds: 60
+  max_retries: 6
+  granule_cloud_proxy_max_percent: 10
+
+availability_sample:
+  rule: one hash-minimum TRAIN row per year-class-season-spatial_group stratum
+  target_size_range: [500, 2000]
+  output: artifacts/eo_availability_sample.csv
+  coverage_by_year_output: artifacts/eo_archive_coverage_by_year.csv
+
+temporal_experiment:
+  source_sample: artifacts/prithvi_smoke_sample_step3.csv
+  provider: Microsoft Planetary Computer diagnostic access to HLS v2
+  stac_endpoint: https://planetarycomputer.microsoft.com/api/stac/v1
+  collections: [hls2-s30, hls2-l30]
+  desired_rows: 12
+  num_frames: 4
+  minimum_frame_separation_days: 5
+  cache_directory: artifacts/eo_step4_temporal_cache
+  frame_manifest: artifacts/step4_temporal_frames.csv
+  candidate_audit: artifacts/step4_temporal_candidate_audit.csv
+  embeddings: artifacts/step4_temporal_embeddings.parquet
+  metrics: artifacts/step4_temporal_metrics.json
+

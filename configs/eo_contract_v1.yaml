@@ -1,0 +1,144 @@
+contract_version: 1
+contract_status: frozen
+contract_scope: retrospective EO-enhanced benchmark; no live operational-latency claim
+created_date: '2026-08-15'
+source_dataset: fire_dataset_v1.0.0.parquet
+source_dataset_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+
+prediction_task:
+  target: is_fire
+  definition: binary fire-vs-unverified-background classification
+  negative_control_status: PLAUSIBLE BUT UNVERIFIED
+prediction_cutoff:
+  operational_rule: acquisition calendar date must be strictly less than target calendar date D
+  latest_allowed_date: D-1
+  target_timezone_policy: calendar-date-only comparison; no timezone conversion is permitted because the source has no event timestamp
+  post_target_fallback_allowed: false
+  processing_availability_policy: current HLS v2 reprocessing is allowed for retrospective analysis only; operational historical latency is not claimed
+target_window:
+  start: start of calendar day D
+  end_exclusive: start of calendar day D+1
+forecast_horizon: provisional D-1 to D calendar-day classification
+
+archive_provider: NASA EOSDIS LP DAAC Earthdata Cloud
+archive_endpoint: https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+archive_metadata_authentication: public
+archive_asset_authentication: NASA Earthdata Login required
+archive_asset_access:
+  https_host: https://data.lpdaac.earthdatacloud.nasa.gov
+  s3_region: us-west-2
+  s3_credentials_endpoint: https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials
+  access_method: authenticated Cloud Optimized GeoTIFF byte-range reads; never full-scene downloads
+eo_primary_collection:
+  id: HLSS30_2.0
+  concept_id: C2021957295-LPCLOUD
+  product: HLS S30 v2.0
+  temporal_start: '2015-11-28'
+  sensor: Sentinel-2 MSI
+eo_fallback_collection:
+  id: HLSL30_2.0
+  concept_id: C2021957657-LPCLOUD
+  product: HLS L30 v2.0
+  temporal_start: '2013-04-11'
+  sensor: Landsat 8/9 OLI
+collection_policy:
+  name: S30_preferred_L30_frame_fallback
+  rule: select acceptable S30 frames first; fill an incomplete stack with acceptable L30 frames using the same timing, QA, and spacing rules
+  mixed_sensor_stack_allowed: true
+  rationale: both products are HLS-v2 harmonized 30 m surface reflectance; every frame retains sensor identity
+  future_ablation: S30-only cohort beginning 2015-11-28
+
+spatial_resolution_m: 30
+chip_height: 224
+chip_width: 224
+physical_footprint_m: [6720, 6720]
+center_coordinates: [longitude, latitude]
+source_coordinate_crs_for_query: EPSG:4326 longitude/latitude; frozen operational assumption from valid degree ranges while provenance remains absent
+native_chip_crs: source HLS MGRS UTM tile CRS
+reprojection_policy: none
+resampling_policy: none; retain native HLS grid
+raster_alignment: center on nearest native pixel; even-size window uses 112 pixels before and 111 after the center pixel
+edge_policy: out-of-tile pixels are fill and count invalid; cross-tile mosaicking is forbidden
+patch_size: [1, 16, 16]
+patch_mask_alignment: 14x14 masks per frame; a token is pool-eligible when at least 50 percent of its 16x16 pixels are valid
+
+bands:
+  - {name: Blue, s30_asset: B02, l30_asset: B02}
+  - {name: Green, s30_asset: B03, l30_asset: B03}
+  - {name: Red, s30_asset: B04, l30_asset: B04}
+  - {name: Narrow NIR, s30_asset: B8A, l30_asset: B05}
+  - {name: SWIR1, s30_asset: B11, l30_asset: B06}
+  - {name: SWIR2, s30_asset: B12, l30_asset: B07}
+band_order: [Blue, Green, Red, Narrow NIR, SWIR1, SWIR2]
+stored_units: HLS scaled surface-reflectance integer DN
+reflectance_scale_factor: 0.0001
+nodata_value: -9999
+
+qa_source: HLS v2 Fmask asset
+qa_policy:
+  fill_value: 255
+  rejected_bits:
+    0: cirrus
+    1: cloud
+    2: adjacent_to_cloud_or_shadow
+    3: cloud_shadow
+    4: snow_or_ice
+  water_bit: 5
+  water_policy: accepted when otherwise valid
+  spectral_validity: finite and non-nodata in all six required bands
+cloud_policy:
+  cloud_fraction_bits: [0, 1, 2, 3]
+  maximum_cloud_fraction: 0.10
+minimum_valid_fraction: 0.90
+partially_invalid_chip_policy: rejected pixels are set to channel mean after normalization; only >=50-percent-valid patch tokens are pooled
+chip_acceptance_rule: all six bands present AND valid_fraction >= 0.90 AND cloud_fraction <= 0.10
+chip_rejection_rule: any required asset missing OR valid_fraction < 0.90 OR cloud_fraction > 0.10 OR asset/grid validation failure
+
+lookback_window_days: 90
+temporal_mode: Tn
+num_frames: 4
+minimum_frame_separation_days: 5
+temporal_selection_rule:
+  candidate_interval: '[D-90 days, D)'
+  collection_order: [HLSS30_2.0, HLSL30_2.0]
+  within_collection_ranking: acquisition timestamp descending, then product ID ascending
+  frame_spacing: every selected acquisition date must be at least 5 days from every previously selected frame
+  output_order: acquisition timestamp ascending
+  label_independence: is_fire is not accepted by the selection function
+missing_frame_policy: fewer than four acceptable frames makes the EO representation unavailable; no padding, duplication, interpolation, or post-D substitution
+no_imagery_policy: retain row in tabular benchmark, mark EO unavailable with reason, and exclude it from the complete-case EO-enhanced cohort
+
+preprocessing:
+  normalization_mean: [1087.0, 1342.0, 1433.0, 2734.0, 1958.0, 1363.0]
+  normalization_std: [2248.0, 2179.0, 2178.0, 1850.0, 1242.0, 1049.0]
+  invalid_pixel_value_after_normalization: 0.0
+  tensor_order: [batch, channels, time, height, width]
+  expected_tensor_shape: [1, 6, 4, 224, 224]
+  temporal_metadata_shape: [1, 4, 2]
+  temporal_metadata_order: [year, day_of_year]
+  temporal_metadata_source: each EO frame acquisition timestamp
+  geographic_metadata_shape: [1, 2]
+  geographic_metadata_order: [latitude, longitude]
+  geographic_metadata_source: immutable source row coordinates
+
+prithvi_model: ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL
+prithvi_revision: 335eadc2c45ad5abe7bd307223e1c48c5b60c41b
+prithvi_checkpoint: Prithvi_EO_V2_tiny_TL.pt
+prithvi_checkpoint_sha256: d47326db9bad502b611f73e3e3f3a0e68b7b82640d67c22c795417f7209f8d70
+prithvi_encoder_block: 11
+model_mode: eval with torch.inference_mode and gradients disabled
+metadata_policy: correct acquisition year/day-of-year per frame and source latitude/longitude are required
+pooling_method: mean of valid final-layer spatiotemporal patch tokens, excluding CLS
+embedding_dimension: 192
+embedding_dtype: float32
+
+cache_policy:
+  version: eo-cache-v1
+  key_fields: [archive_provider, collection, product_id, acquisition_timestamp, center_longitude, center_latitude, chip_height, chip_width, native_crs, band_assets, qa_asset, eo_contract_version]
+  key_algorithm: SHA-256 of canonical UTF-8 JSON with sorted keys
+  path_template: artifacts/eo_cache_v1/{collection}/{product_id}/{cache_key}/{asset_role}.tif
+  manifest_granularity: one row per source_row_id and frame index; cache objects may be shared
+  required_provenance: [source_row_id, frame_index, product_id, collection, acquisition_timestamp, sensor, bounding_box, native_crs, affine_transform, band_list, qa_asset, local_paths, file_checksums, preprocessing_config_version]
+  integrity: verify checksum before reuse; quarantine mismatches; atomic temporary-file rename after validation
+  resume_policy: immutable valid cache hit is reused; missing or failed assets retry with bounded exponential backoff
+  signed_url_policy: never persist expiring signed URLs; persist stable CMR STAC item and asset identities

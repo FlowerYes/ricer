@@ -1,0 +1,199 @@
+contract_version: 1
+source_dataset: fire_dataset_v1.0.0.parquet
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+source_row_identifier:
+  name: source_row_id
+  definition: Zero-based physical row position from DuckDB read_parquet(file_row_number=true).
+  validation: Equals source row_id on all 934,586 rows.
+  stability_scope: Valid only for this exact immutable source SHA-256 and deterministic physical row order.
+target: is_fire
+task_description: 'Binary fire-vs-background classification: whether the sampled geographic point-date carries is_fire=1 rather
+  than an unverified sampled control label. This is not validated wildfire-probability estimation.'
+spatial_unit:
+  value: geographic sampling point associated with one of 29 weather stations
+  point_footprint: unresolved
+  station_role: weather covariate/grouping unit, not the target location itself
+temporal_unit:
+  value: calendar date from acq_date
+  time_of_day: unresolved
+  timezone: unresolved
+prediction_cutoff:
+  provisional: immediately before the start of target calendar day D
+  operational_notation: t_predict = end of D-1; timezone unresolved
+target_window:
+  provisional: calendar day D, [start(D), start(D+1))
+  event_semantics: is_fire label source/detection semantics unresolved
+forecast_horizon:
+  value: provisional next-day D-1 to D classification
+  status: environmental dynamic predictors are not cleared until lag anchoring is documented
+  same_day_nowcast: not defensible because event time and unlagged feature timing are absent
+  multi_day: not supported by a verified feature/target alignment
+primary_split: artifacts/splits/spatiotemporal_primary.csv
+reference_splits:
+- artifacts/splits/temporal_reference.csv
+- artifacts/splits/spatial_holdout.csv
+allowed_feature_groups:
+- ALLOWED_DYNAMIC
+- ALLOWED_STATIC
+excluded_feature_groups:
+- EXCLUDED_LEAKAGE
+- EXCLUDED_REDUNDANT
+- EXCLUDED_MISSINGNESS
+- UNCERTAIN_TIMING
+- DIAGNOSTIC_ONLY
+feature_policy: configs/feature_policy.yaml
+feature_counts:
+  ALLOWED_DYNAMIC: 7
+  ALLOWED_STATIC: 3
+  EXCLUDED_LEAKAGE: 2
+  EXCLUDED_REDUNDANT: 30
+  EXCLUDED_MISSINGNESS: 18
+  UNCERTAIN_TIMING: 170
+  DIAGNOSTIC_ONLY: 11
+negative_control_status: PLAUSIBLE BUT UNVERIFIED
+negative_control_claim: unverified sampled background controls; no calibrated occurrence-probability claim
+duplicate_policy:
+  group:
+  - 378492
+  - 413391
+  retain_source_row_id: 378492
+  exclude_source_row_id: 413391
+  rule: retain minimum source_row_id; encode exclusion in every manifest without changing source
+random_seed: 20260815
+split_design:
+  selection_rule:
+    minimum_station_groups_per_evaluation_split: 3
+    minimum_rows_per_class: 5000
+    no_randomness_used: true
+    tie_break: lexical station_group
+  spatial_holdout:
+    train_groups:
+    - station_00
+    - station_02
+    - station_03
+    - station_04
+    - station_05
+    - station_06
+    - station_09
+    - station_10
+    - station_12
+    - station_13
+    - station_14
+    - station_15
+    - station_16
+    - station_17
+    - station_18
+    - station_19
+    - station_20
+    - station_21
+    - station_23
+    - station_24
+    - station_26
+    - station_27
+    - station_28
+    validation_groups:
+    - station_01
+    - station_11
+    - station_25
+    test_groups:
+    - station_07
+    - station_08
+    - station_22
+    validation_source_counts:
+      negative: 86958
+      positive: 87044
+    test_source_counts:
+      negative: 98497
+      positive: 98443
+    validation_rule:
+      minimum_group_count: 3
+      selected_group_count: 3
+      minimum_rows_per_class: 5000
+      objective_1: minimum station-group count satisfying class floors
+      objective_2: minimum absolute class imbalance among feasible subsets
+      objective_3: minimum total rows, then lexical station IDs
+      imbalance_fraction: 0.0004942471925610051
+    test_rule:
+      minimum_group_count: 3
+      selected_group_count: 3
+      minimum_rows_per_class: 5000
+      objective_1: minimum station-group count satisfying class floors
+      objective_2: minimum absolute class imbalance among feasible subsets
+      objective_3: minimum total rows, then lexical station IDs
+      imbalance_fraction: 0.00027419518635117296
+  spatiotemporal_primary:
+    train_years:
+    - 2013
+    - 2014
+    - 2015
+    - 2016
+    - 2017
+    - 2018
+    - 2019
+    - 2020
+    validation_years:
+    - 2021
+    test_years:
+    - 2022
+    train_groups:
+    - station_00
+    - station_01
+    - station_02
+    - station_03
+    - station_04
+    - station_05
+    - station_06
+    - station_08
+    - station_10
+    - station_11
+    - station_12
+    - station_13
+    - station_14
+    - station_15
+    - station_16
+    - station_19
+    - station_20
+    - station_21
+    - station_23
+    - station_25
+    - station_26
+    - station_27
+    - station_28
+    validation_groups:
+    - station_07
+    - station_17
+    - station_18
+    test_groups:
+    - station_09
+    - station_22
+    - station_24
+    validation_source_counts:
+      negative: 8052
+      positive: 7991
+    test_source_counts:
+      negative: 5066
+      positive: 5056
+    validation_rule:
+      minimum_group_count: 3
+      selected_group_count: 3
+      minimum_rows_per_class: 5000
+      objective_1: minimum station-group count satisfying class floors
+      objective_2: minimum absolute class imbalance among feasible subsets
+      objective_3: minimum total rows, then lexical station IDs
+      imbalance_fraction: 0.0038022813688212928
+    test_rule:
+      minimum_group_count: 3
+      selected_group_count: 3
+      minimum_rows_per_class: 5000
+      objective_1: minimum station-group count satisfying class floors
+      objective_2: minimum absolute class imbalance among feasible subsets
+      objective_3: minimum total rows, then lexical station IDs
+      imbalance_fraction: 0.0009879470460383323
+    off_diagonal_rows: excluded, not reassigned
+unresolved:
+- negative sampling/provenance and absence definition
+- positive fire catalogue/detection definition
+- timezone and within-day event time
+- lag_1 anchor relative to target date
+- NDVI and SoilMoisture acquisition/compositing timestamps
+- coordinate CRS, point footprint, units, and event grouping

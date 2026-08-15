@@ -1,0 +1,37 @@
+{
+  "attempts": [
+    {
+      "backoff_seconds": 32.887,
+      "backoff_seconds_rounded_from_prior_checkpoint": true,
+      "http_429_count": 6,
+      "page_count": 0,
+      "request_count": 6,
+      "retry_count": 6
+    },
+    {
+      "backoff_seconds": 93.8716471964145,
+      "backoff_seconds_rounded_from_prior_checkpoint": false,
+      "http_429_count": 8,
+      "page_count": 0,
+      "request_count": 8,
+      "retry_count": 8
+    }
+  ],
+  "completed_rows": 0,
+  "final_attempt_request_metrics": {
+    "backoff_seconds": 93.8716471964145,
+    "http_429_count": 8,
+    "metadata_cache_hit": false,
+    "page_count": 0,
+    "request_count": 8,
+    "retry_count": 8
+  },
+  "observed_totals": {
+    "backoff_seconds_approximate": 126.7586471964145,
+    "http_429_count": 14,
+    "page_count": 0,
+    "request_count": 14,
+    "retry_count": 14
+  },
+  "status": "stopped_persistent_cmr_429"
+}

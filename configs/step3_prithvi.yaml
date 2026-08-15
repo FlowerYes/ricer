@@ -1,0 +1,52 @@
+step_version: 3
+random_seed: 20260815
+source:
+  parquet: fire_dataset_v1.0.0.parquet
+  sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+  original_sample: artifacts/prithvi_smoke_sample.csv
+  primary_split: artifacts/splits/spatiotemporal_primary.csv
+
+eo:
+  stac_api: https://planetarycomputer.microsoft.com/api/stac/v1
+  catalog_archive_start: '2020-01-01'
+  collection_priority:
+    - hls2-s30
+    - hls2-l30
+  lookback_days: 45
+  chip_pixels: 224
+  spatial_resolution_m: 30
+  min_valid_fraction: 0.90
+  max_cloud_fraction: 0.10
+  rejected_fmask_bits: [0, 1, 2, 3, 4]
+  cloud_fmask_bits: [0, 1, 2, 3]
+  fill_fmask_value: 255
+  nodata_value: -9999
+  collections:
+    hls2-s30:
+      product_family: HLS S30 v2.0
+      band_assets: [B02, B03, B04, B8A, B11, B12]
+    hls2-l30:
+      product_family: HLS L30 v2.0
+      band_assets: [B02, B03, B04, B05, B06, B07]
+  canonical_band_order: [Blue, Green, Red, Narrow NIR, SWIR1, SWIR2]
+  output_directory: artifacts/eo_smoke
+  acquisitions: artifacts/eo_smoke_acquisitions.csv
+  manifest: artifacts/eo_smoke_manifest.csv
+  retrieval_audit: artifacts/eo_smoke_retrieval_audit.csv
+  replacements: artifacts/eo_smoke_replacements.csv
+  operational_sample: artifacts/prithvi_smoke_sample_step3.csv
+
+model:
+  registry_name: prithvi_eo_v2_tiny_tl
+  model_id: ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL
+  checkpoint_filename: Prithvi_EO_V2_tiny_TL.pt
+  expected_embedding_dim: 192
+  input_shape: [1, 6, 1, 224, 224]
+  patch_size: 16
+  pooling_method: final_layer_mean_valid_spatial_patch_tokens_excluding_cls
+  minimum_patch_valid_fraction: 0.50
+  mean: [1087.0, 1342.0, 1433.0, 2734.0, 1958.0, 1363.0]
+  std: [2248.0, 2179.0, 2178.0, 1850.0, 1242.0, 1049.0]
+  output_embeddings: artifacts/prithvi_smoke_embeddings.parquet
+  preprocessing_metrics: artifacts/prithvi_smoke_preprocessing_validation.json
+  embedding_metrics: artifacts/prithvi_smoke_embedding_metrics.json

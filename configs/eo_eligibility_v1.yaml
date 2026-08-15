@@ -1,0 +1,43 @@
+specification_version: 1
+status: pending_step5_authenticated_evidence
+eo_contract: configs/eo_contract_v1.yaml
+primary_split_manifest: artifacts/splits/spatiotemporal_primary.csv
+source_identifier: source_row_id
+target_field_forbidden_in_eligibility_logic: is_fire
+
+row_eligibility_rule:
+  all_conditions_required:
+    - source_row_id is present exactly once in the immutable primary split manifest
+    - row belongs to the split being constructed and is not excluded
+    - latitude and longitude are finite and valid under the frozen EPSG:4326 query assumption
+    - target calendar date is valid
+    - every EO acquisition calendar date is in the frozen interval [D-90,D)
+    - no EO acquisition is on D or after D
+    - S30 candidates are evaluated before L30 candidates
+    - L30 fills only positions left incomplete by acceptable S30 frames
+    - every selected frame has all six frozen canonical bands and HLS v2 Fmask
+    - every selected frame shares one valid native HLS grid across its seven required assets
+    - every selected frame has valid_fraction >= 0.90
+    - every selected frame has cloud_fraction <= 0.10 under Fmask bits 0 through 3
+    - exactly four real frames are selected
+    - selected acquisition dates are unique and pairwise at least 5 calendar days apart
+    - selected model order is chronological
+  forbidden_substitutions:
+    - padding
+    - frame duplication
+    - temporal interpolation
+    - lookback widening
+    - D or post-D imagery
+    - target-dependent QA or thresholds
+    - eligibility based on embedding values or downstream model performance
+
+output_statuses:
+  eligible: all conditions pass and a frozen T4 sequence exists
+  ineligible: one or more conditions fail, with a deterministic reason code
+
+future_matched_modeling_rule:
+  model_a: approved tabular features on EO-eligible rows
+  model_b: frozen 192-D Prithvi T4 embeddings on the same EO-eligible rows
+  model_c: approved tabular features plus frozen embeddings on the same EO-eligible rows
+  fairness_invariant: source_row_ids and split assignments are identical for models A, B, and C
+  separate_model_d: tabular-only model on all leakage-safe rows; descriptive only, not a direct representation comparison

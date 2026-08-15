@@ -1,0 +1,65 @@
+{
+  "sample_count": 24,
+  "model_id": "ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL",
+  "model_revision": "335eadc2c45ad5abe7bd307223e1c48c5b60c41b",
+  "checkpoint_filename": "Prithvi_EO_V2_tiny_TL.pt",
+  "checkpoint_sha256": "d47326db9bad502b611f73e3e3f3a0e68b7b82640d67c22c795417f7209f8d70",
+  "checkpoint_size_bytes": 129258736,
+  "registry_name": "prithvi_eo_v2_tiny_tl",
+  "device": "cuda",
+  "dtype": "torch.float32",
+  "torch_version": "2.13.0+cu130",
+  "torch_cuda_version": "13.0",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "package_versions": {
+    "terratorch": "1.2.11",
+    "torchgeo": "0.9.0",
+    "rasterio": "1.5.1",
+    "pystac-client": "0.9.0",
+    "planetary-computer": "1.0.0",
+    "huggingface-hub": "1.27.0"
+  },
+  "input_tensor_shape": [
+    1,
+    6,
+    1,
+    224,
+    224
+  ],
+  "encoder_token_shapes": [
+    [
+      1,
+      197,
+      192
+    ]
+  ],
+  "embedding_dimension": 192,
+  "pooling_method": "final_layer_mean_valid_spatial_patch_tokens_excluding_cls",
+  "embedding_all_finite": true,
+  "all_row_variances_positive": true,
+  "unique_embedding_count": 24,
+  "embedding_mean_norm": 13.344914436340332,
+  "embedding_norm_min": 12.404474258422852,
+  "embedding_norm_max": 15.044227600097656,
+  "inference_seconds_total": 0.23244785100177978,
+  "inference_seconds_mean": 0.009685327125074158,
+  "inference_seconds_min": 0.0019070839989581145,
+  "inference_seconds_max": 0.18723750499884773,
+  "peak_gpu_memory_bytes": 60955648,
+  "repeat_sample_count": 3,
+  "repeat_max_abs_differences": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "repeat_max_abs_difference": 0.0,
+  "metadata_ablation_sample_count": 3,
+  "metadata_ablation_l2_differences": [
+    0.0007576041389256716,
+    0.0004963476676493883,
+    0.0008935899822972715
+  ],
+  "metadata_ablation_all_changed": true,
+  "cls_diagnostic_mean_norm": 16.022192001342773
+}

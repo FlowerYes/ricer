@@ -1,0 +1,13 @@
+metric,value,notes
+target_0_record_count,467293,Exact count.
+target_0_unique_locations,467293,Exact count.
+target_0_unique_dates,3539,Exact count.
+target_1_record_count,467293,Exact count.
+target_1_unique_locations,467210,Exact count.
+target_1_unique_dates,2764,Exact count.
+locations_shared_across_target_classes,0,Exact coordinate-pair overlap.
+observed_dates,3539,Exact.
+dates_with_equal_class_counts,11,Low values argue against strict date-matched negative sampling.
+sum_absolute_per_date_class_count_difference,407508,Exact aggregate mismatch.
+maximum_per_date_class_count_difference,4712,Exact largest date-level mismatch.
+per_date_class_count_correlation,0.03511077769789115,Pearson correlation between daily negative and positive counts.

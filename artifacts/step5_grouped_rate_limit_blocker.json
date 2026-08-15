@@ -1,0 +1,24 @@
+{
+  "completed_groups": 0,
+  "current_run_before_final_page": {
+    "backoff_seconds": 0.0,
+    "cache_hit_groups": 0,
+    "cache_miss_groups": 0,
+    "http_429_count": 0,
+    "page_count": 0,
+    "request_count": 0,
+    "retry_count": 0,
+    "successful_request_count": 0,
+    "throttle_wait_seconds": 0.0
+  },
+  "failed_page_metrics": {
+    "backoff_seconds": 93.42804673658449,
+    "http_429_count": 8,
+    "metadata_cache_hit": false,
+    "page_count": 0,
+    "request_count": 8,
+    "retry_count": 8
+  },
+  "status": "stopped_persistent_grouped_cmr_429",
+  "total_groups": 8
+}

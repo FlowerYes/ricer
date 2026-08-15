@@ -1,0 +1,90 @@
+{
+  "sample_count": 12,
+  "selection_rule": "S30 acceptable frames first, L30 fill, nearest-first, >=5-day spacing, chronological model order",
+  "lookback_days": 90,
+  "num_frames": 4,
+  "minimum_frame_separation_days": 5,
+  "frame_count": 48,
+  "unique_product_count": 48,
+  "collection_counts": {
+    "hls2-s30": 48
+  },
+  "days_before_target_min": 1,
+  "days_before_target_max": 54,
+  "cache_bytes": 21159610,
+  "t1": {
+    "device": "cuda",
+    "input_shape": [
+      1,
+      6,
+      1,
+      224,
+      224
+    ],
+    "temporal_metadata_shape": [
+      1,
+      1,
+      2
+    ],
+    "token_shapes": [
+      [
+        1,
+        197,
+        192
+      ]
+    ],
+    "embedding_dimension": 192,
+    "all_finite": true,
+    "all_row_variances_positive": true,
+    "mean_seconds": 0.015038613583177115,
+    "median_seconds": 0.001980694500161917,
+    "total_seconds": 0.18046336299812538,
+    "peak_gpu_memory_bytes": 60955648,
+    "repeat_max_abs_differences": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "repeat_max_abs_difference": 0.0
+  },
+  "t4": {
+    "device": "cuda",
+    "input_shape": [
+      1,
+      6,
+      4,
+      224,
+      224
+    ],
+    "temporal_metadata_shape": [
+      1,
+      4,
+      2
+    ],
+    "token_shapes": [
+      [
+        1,
+        785,
+        192
+      ]
+    ],
+    "embedding_dimension": 192,
+    "all_finite": true,
+    "all_row_variances_positive": true,
+    "mean_seconds": 0.003070976916660584,
+    "median_seconds": 0.003004500999850279,
+    "total_seconds": 0.036851722999927006,
+    "peak_gpu_memory_bytes": 75406336,
+    "repeat_max_abs_differences": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "repeat_max_abs_difference": 0.0
+  },
+  "t4_to_t1_runtime_ratio": 1.5168926856739737,
+  "t4_to_t1_peak_memory_ratio": 1.2370688931073295,
+  "insufficient_frame_rows_observed": 2,
+  "fewer_frame_behavior": "unavailable; no padding, duplication, interpolation, or post-target fallback",
+  "runtime_ratio_basis": "median per-row latency to reduce first-call GPU warm-up distortion"
+}

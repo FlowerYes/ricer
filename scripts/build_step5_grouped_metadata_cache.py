@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Plan and execute grouped, resumable CMR discovery for Step 5 only."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+import pandas as pd
+import requests
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from prithvi.authenticated_hls import PersistentCMRRateLimit  # noqa: E402
+from prithvi.grouped_cmr import (  # noqa: E402
+    GroupedCatalogMetrics,
+    atomic_json,
+    build_discovery_plan,
+    materialize_row_caches,
+    metrics_to_dict,
+    query_group,
+)
+
+
+def load_yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--plan-only", action="store_true")
+    parser.add_argument("--max-new-groups", type=int)
+    args = parser.parse_args()
+    config = load_yaml(ROOT / "configs/step5_fmask_pilot.yaml")
+    contract = load_yaml(ROOT / config["eo_contract"])
+    if sha256(ROOT / config["source_parquet"]) != config["source_sha256"]:
+        raise SystemExit("STOP: immutable source SHA-256 mismatch")
+    if contract.get("contract_version") != 1 or contract.get("contract_status") != "frozen":
+        raise SystemExit("STOP: frozen EO contract integrity failure")
+    sample = pd.read_csv(ROOT / config["sample"]["output"])
+    plan = build_discovery_plan(sample, contract, config["catalog"])
+    plan_path = ROOT / config["catalog"]["grouped_plan_output"]
+    atomic_json(plan_path, plan)
+    print(
+        json.dumps(
+            {
+                "old_expected_requests": plan["old_per_row_expected_requests"],
+                "new_expected_requests": plan["new_grouped_expected_requests"],
+                "reduction_fraction": plan["estimated_request_reduction_fraction"],
+                "root_groups": plan["root_group_count"],
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
+    if args.plan_only:
+        return
+
+    cache_root = ROOT / config["catalog"]["grouped_cache_directory"]
+    session = requests.Session()
+    last_request_at = [0.0]
+    total = GroupedCatalogMetrics()
+    new_groups = 0
+    try:
+        for group in plan["groups"]:
+            manifest = cache_root / group["group_id"] / "manifest.json"
+            was_complete = manifest.exists()
+            _, metrics = query_group(group, contract, config["catalog"], cache_root, session, last_request_at)
+            total = total.plus(metrics)
+            if not was_complete:
+                new_groups += 1
+            atomic_json(
+                ROOT / config["catalog"]["grouped_metrics_output"],
+                {
+                    "status": "in_progress",
+                    "completed_groups": sum((cache_root / item["group_id"] / "manifest.json").exists() for item in plan["groups"]),
+                    "total_groups": len(plan["groups"]),
+                    "run_metrics": metrics_to_dict(total),
+                },
+            )
+            print(f"grouped_cmr_completed={group['group_id']}", flush=True)
+            if args.max_new_groups is not None and new_groups >= args.max_new_groups:
+                break
+    except PersistentCMRRateLimit as exc:
+        blocker = {
+            "status": "stopped_persistent_grouped_cmr_429",
+            "completed_groups": sum((cache_root / item["group_id"] / "manifest.json").exists() for item in plan["groups"]),
+            "total_groups": len(plan["groups"]),
+            "current_run_before_final_page": metrics_to_dict(total),
+            "failed_page_metrics": asdict(exc.metrics),
+        }
+        atomic_json(ROOT / config["catalog"]["grouped_blocker_output"], blocker)
+        atomic_json(
+            ROOT / config["catalog"]["grouped_metrics_output"],
+            {
+                "status": "stopped_persistent_grouped_cmr_429",
+                "completed_groups": blocker["completed_groups"],
+                "total_groups": blocker["total_groups"],
+                "successful_request_count": 0,
+                "http_429_count": int(exc.metrics.http_429_count),
+                "request_count": int(exc.metrics.request_count),
+                "retry_count": int(exc.metrics.retry_count),
+                "backoff_seconds": float(exc.metrics.backoff_seconds),
+            },
+        )
+        raise SystemExit("NASA CMR GROUPED RATE LIMIT BLOCKER: partial metadata pages saved") from None
+
+    completed_groups = sum((cache_root / item["group_id"] / "manifest.json").exists() for item in plan["groups"])
+    summary = {
+        "status": "grouped_discovery_complete" if completed_groups == len(plan["groups"]) else "grouped_discovery_partial",
+        "completed_groups": completed_groups,
+        "total_groups": len(plan["groups"]),
+        "run_metrics": metrics_to_dict(total),
+    }
+    if completed_groups == len(plan["groups"]):
+        summary["row_cache"] = materialize_row_caches(
+            sample,
+            plan,
+            cache_root,
+            ROOT / config["catalog"]["metadata_cache_directory"],
+            contract,
+        )
+    atomic_json(ROOT / config["catalog"]["grouped_metrics_output"], summary)
+    print(json.dumps(summary, sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    main()

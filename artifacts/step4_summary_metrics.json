@@ -1,0 +1,182 @@
+{
+  "availability_sample_rows": 1002,
+  "sample_years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "sample_spatial_groups": 20,
+  "sample_geographic_areas_2deg": 16,
+  "status_counts": {
+    "proxy_t4_available": 685,
+    "proxy_insufficient_frames": 260,
+    "archive_unavailable": 28,
+    "proxy_no_clear_candidates": 24,
+    "no_catalog_imagery": 5
+  },
+  "t4_proxy_success_rate": 0.6836327345309381,
+  "qa_proxy_rejection_rate": 0.023952095808383235,
+  "no_imagery_rate": 0.03293413173652695,
+  "insufficient_frame_rate": 0.25948103792415167,
+  "median_nearest_days_before_target": 7.0,
+  "median_usable_timestamps": 7.0,
+  "mean_reflectance_chip_bytes": 437751.2916666667,
+  "mean_qa_chip_bytes": 3073.9166666666665,
+  "post2020_extrapolation_rate": 0.8991218176159352,
+  "scope_counts_primary": [
+    {
+      "split": "train",
+      "year": 2013,
+      "row_count": 47734
+    },
+    {
+      "split": "train",
+      "year": 2014,
+      "row_count": 50871
+    },
+    {
+      "split": "train",
+      "year": 2015,
+      "row_count": 51164
+    },
+    {
+      "split": "train",
+      "year": 2016,
+      "row_count": 62230
+    },
+    {
+      "split": "train",
+      "year": 2017,
+      "row_count": 66666
+    },
+    {
+      "split": "train",
+      "year": 2018,
+      "row_count": 51772
+    },
+    {
+      "split": "train",
+      "year": 2019,
+      "row_count": 63825
+    },
+    {
+      "split": "train",
+      "year": 2020,
+      "row_count": 82716
+    },
+    {
+      "split": "validation",
+      "year": 2021,
+      "row_count": 16043
+    },
+    {
+      "split": "test",
+      "year": 2022,
+      "row_count": 10122
+    }
+  ],
+  "scope_counts_all_source": [
+    {
+      "year": 2013,
+      "row_count": 81782,
+      "eligible_rows": 69782
+    },
+    {
+      "year": 2014,
+      "row_count": 85330,
+      "eligible_rows": 85330
+    },
+    {
+      "year": 2015,
+      "row_count": 90593,
+      "eligible_rows": 90593
+    },
+    {
+      "year": 2016,
+      "row_count": 98154,
+      "eligible_rows": 98154
+    },
+    {
+      "year": 2017,
+      "row_count": 99958,
+      "eligible_rows": 99958
+    },
+    {
+      "year": 2018,
+      "row_count": 86708,
+      "eligible_rows": 86708
+    },
+    {
+      "year": 2019,
+      "row_count": 101166,
+      "eligible_rows": 101166
+    },
+    {
+      "year": 2020,
+      "row_count": 116678,
+      "eligible_rows": 116678
+    },
+    {
+      "year": 2021,
+      "row_count": 101789,
+      "eligible_rows": 101789
+    },
+    {
+      "year": 2022,
+      "row_count": 72428,
+      "eligible_rows": 72428
+    }
+  ],
+  "scale_estimates": [
+    {
+      "scope": "A_primary_train",
+      "candidate_rows": 476978,
+      "expected_served_rows": 344061,
+      "expected_success_rate": 0.7213351559191409,
+      "timestamp_chips": 1376244,
+      "reflectance_storage_bytes": 602452588648,
+      "qa_storage_bytes": 4230459369,
+      "download_volume_bytes": 606683048018,
+      "embedding_storage_bytes_float32_payload": 264238848,
+      "catalog_queries": 476978,
+      "asset_range_read_streams": 9633708,
+      "prithvi_inference_seconds": 1033.731618509487,
+      "prithvi_gpu_hours": 0.2871476718081908
+    },
+    {
+      "scope": "B_primary_train_validation_test",
+      "candidate_rows": 503143,
+      "expected_served_rows": 367587,
+      "expected_success_rate": 0.7305815642868926,
+      "timestamp_chips": 1470348,
+      "reflectance_storage_bytes": 643646736200,
+      "qa_storage_bytes": 4519727223,
+      "download_volume_bytes": 648166463422,
+      "embedding_storage_bytes_float32_payload": 282306816,
+      "catalog_queries": 503143,
+      "asset_range_read_streams": 10292436,
+      "prithvi_inference_seconds": 1104.4155090319646,
+      "prithvi_gpu_hours": 0.3067820858422124
+    },
+    {
+      "scope": "C_all_source_temporally_eligible",
+      "candidate_rows": 922586,
+      "expected_served_rows": 691098,
+      "expected_success_rate": 0.7490878899094502,
+      "timestamp_chips": 2764392,
+      "reflectance_storage_bytes": 1210116168673,
+      "qa_storage_bytes": 8497510642,
+      "download_volume_bytes": 1218613679315,
+      "embedding_storage_bytes_float32_payload": 530763264,
+      "catalog_queries": 922586,
+      "asset_range_read_streams": 19350744,
+      "prithvi_inference_seconds": 2076.4046319945282,
+      "prithvi_gpu_hours": 0.5767790644429245
+    }
+  ]
+}

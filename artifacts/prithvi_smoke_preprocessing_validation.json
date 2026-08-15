@@ -1,0 +1,35 @@
+{
+  "status": "passed_before_model_load",
+  "sample_count": 24,
+  "tensor_shapes": [
+    [
+      1,
+      6,
+      1,
+      224,
+      224
+    ]
+  ],
+  "all_finite": true,
+  "band_order": [
+    "Blue",
+    "Green",
+    "Red",
+    "Narrow NIR",
+    "SWIR1",
+    "SWIR2"
+  ],
+  "valid_fraction_min": 0.9234893176020408,
+  "valid_fraction_max": 1.0,
+  "valid_patch_count_min": 182,
+  "valid_patch_count_max": 196,
+  "temporal_metadata_shape": [
+    1,
+    1,
+    2
+  ],
+  "location_metadata_shape": [
+    1,
+    2
+  ]
+}

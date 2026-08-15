@@ -1,0 +1,48 @@
+policy_version: 1
+status: blocked_pending_timing_and_imagery_provenance
+spatial_center_fields:
+- latitude
+- longitude
+spatial_crs: unresolved; coordinates appear lon/lat but no CRS is declared
+target_date_field: acq_date
+prediction_cutoff_reference: configs/research_contract.yaml
+latest_allowed_imagery:
+  rule: Acquisition and processing availability must both be no later than t_predict.
+  provisional_calendar_bound: target date D-1 or earlier
+  exact_timestamp: unresolved until timezone/cutoff is established
+post_event_imagery:
+  allowed: false
+  rule: Never backfill with D or later imagery.
+pre_event_lookback_window: unresolved; Step 3 must evaluate availability before selecting a window
+product_family:
+  preferred: NASA HLS V2 (Harmonized Landsat and Sentinel-2), 30 m
+  alternative: Sentinel-2 L2A only under a documented harmonization/normalization policy
+required_prithvi_bands_in_order:
+- name: Blue
+  sentinel_2: B02
+- name: Green
+  sentinel_2: B03
+- name: Red
+  sentinel_2: B04
+- name: Narrow NIR
+  sentinel_2: B8A
+- name: SWIR1
+  sentinel_2: B11
+- name: SWIR2
+  sentinel_2: B12
+cloud_quality_requirements:
+- use product quality/Fmask information
+- reject cloud, cloud shadow, snow, fill, and invalid pixels
+- record usable-pixel fraction and acquisition/processing timestamps
+- apply the same quality rule to both target classes and all splits
+missing_imagery_rules:
+- do not substitute post-cutoff imagery
+- mark imagery unavailable with a reason code
+- do not silently widen the lookback window
+- analyze missingness by target, year, station, and split before any model
+step3_smoke_sample: artifacts/prithvi_smoke_sample.csv
+prohibited_in_step2:
+- imagery download
+- scene-scale query
+- Prithvi inference
+- embedding extraction

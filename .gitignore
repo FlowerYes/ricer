@@ -1,0 +1,18 @@
+# Local Python/runtime state
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Credentials and transient authorization state must never be committed
+.env
+.env.*
+.netrc
+*.pem
+*.key
+wildfire-earthdata-gdal-*
+
+# Interrupted atomic writes
+*.tmp
+

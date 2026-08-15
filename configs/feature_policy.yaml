@@ -1,0 +1,2199 @@
+policy_version: 1
+prediction_cutoff: Immediately before target calendar day D; timezone unresolved.
+primary_benchmark_rule: Only ALLOWED_DYNAMIC and ALLOWED_STATIC may be predictors.
+missingness_rule:
+  primary_exclusion: overall_missing_percent > 50
+  rationale: When most values are absent, the primary result would measure missing-data handling more than the observed variable.
+  secondary_ablation: 20 <= overall_missing_percent <= 50, subject to timing resolution
+groups:
+  ALLOWED_DYNAMIC:
+    count: 7
+    features:
+    - day_of_week
+    - day_of_year
+    - is_holiday
+    - is_weekend
+    - month
+    - season
+    - year
+  ALLOWED_STATIC:
+    count: 3
+    features:
+    - latitude
+    - longitude
+    - sea_distance
+  EXCLUDED_LEAKAGE:
+    count: 2
+    features:
+    - invalid_label_flag
+    - is_fire
+  EXCLUDED_REDUNDANT:
+    count: 30
+    features:
+    - lat_lag_1
+    - lat_lag_10
+    - lat_lag_11
+    - lat_lag_12
+    - lat_lag_13
+    - lat_lag_14
+    - lat_lag_15
+    - lat_lag_2
+    - lat_lag_3
+    - lat_lag_4
+    - lat_lag_5
+    - lat_lag_6
+    - lat_lag_7
+    - lat_lag_8
+    - lat_lag_9
+    - lon_lag_1
+    - lon_lag_10
+    - lon_lag_11
+    - lon_lag_12
+    - lon_lag_13
+    - lon_lag_14
+    - lon_lag_15
+    - lon_lag_2
+    - lon_lag_3
+    - lon_lag_4
+    - lon_lag_5
+    - lon_lag_6
+    - lon_lag_7
+    - lon_lag_8
+    - lon_lag_9
+  EXCLUDED_MISSINGNESS:
+    count: 18
+    features:
+    - wind_gust_lag_1
+    - wind_gust_lag_10
+    - wind_gust_lag_11
+    - wind_gust_lag_12
+    - wind_gust_lag_13
+    - wind_gust_lag_14
+    - wind_gust_lag_15
+    - wind_gust_lag_2
+    - wind_gust_lag_3
+    - wind_gust_lag_4
+    - wind_gust_lag_5
+    - wind_gust_lag_6
+    - wind_gust_lag_7
+    - wind_gust_lag_8
+    - wind_gust_lag_9
+    - wind_gust_last_1_year
+    - wind_gust_last_2_year
+    - wind_gust_last_3_year
+  UNCERTAIN_TIMING:
+    count: 170
+    features:
+    - NDVI
+    - SoilMoisture
+    - average_temperature_lag_1
+    - average_temperature_lag_10
+    - average_temperature_lag_11
+    - average_temperature_lag_12
+    - average_temperature_lag_13
+    - average_temperature_lag_14
+    - average_temperature_lag_15
+    - average_temperature_lag_2
+    - average_temperature_lag_3
+    - average_temperature_lag_4
+    - average_temperature_lag_5
+    - average_temperature_lag_6
+    - average_temperature_lag_7
+    - average_temperature_lag_8
+    - average_temperature_lag_9
+    - average_temperature_last_1_year
+    - average_temperature_last_1_year_monthly_mean
+    - average_temperature_last_2_year
+    - average_temperature_last_2_year_monthly_mean
+    - average_temperature_last_3_year
+    - average_temperature_last_3_year_monthly_mean
+    - dew_point_lag_1
+    - dew_point_lag_10
+    - dew_point_lag_11
+    - dew_point_lag_12
+    - dew_point_lag_13
+    - dew_point_lag_14
+    - dew_point_lag_15
+    - dew_point_lag_2
+    - dew_point_lag_3
+    - dew_point_lag_4
+    - dew_point_lag_5
+    - dew_point_lag_6
+    - dew_point_lag_7
+    - dew_point_lag_8
+    - dew_point_lag_9
+    - dew_point_last_1_year
+    - dew_point_last_1_year_monthly_mean
+    - dew_point_last_2_year
+    - dew_point_last_2_year_monthly_mean
+    - dew_point_last_3_year
+    - dew_point_last_3_year_monthly_mean
+    - fog_lag_1
+    - fog_lag_10
+    - fog_lag_11
+    - fog_lag_12
+    - fog_lag_13
+    - fog_lag_14
+    - fog_lag_15
+    - fog_lag_2
+    - fog_lag_3
+    - fog_lag_4
+    - fog_lag_5
+    - fog_lag_6
+    - fog_lag_7
+    - fog_lag_8
+    - fog_lag_9
+    - maximum_sustained_wind_speed_lag_1
+    - maximum_sustained_wind_speed_lag_10
+    - maximum_sustained_wind_speed_lag_11
+    - maximum_sustained_wind_speed_lag_12
+    - maximum_sustained_wind_speed_lag_13
+    - maximum_sustained_wind_speed_lag_14
+    - maximum_sustained_wind_speed_lag_15
+    - maximum_sustained_wind_speed_lag_2
+    - maximum_sustained_wind_speed_lag_3
+    - maximum_sustained_wind_speed_lag_4
+    - maximum_sustained_wind_speed_lag_5
+    - maximum_sustained_wind_speed_lag_6
+    - maximum_sustained_wind_speed_lag_7
+    - maximum_sustained_wind_speed_lag_8
+    - maximum_sustained_wind_speed_lag_9
+    - maximum_temperature_lag_1
+    - maximum_temperature_lag_10
+    - maximum_temperature_lag_11
+    - maximum_temperature_lag_12
+    - maximum_temperature_lag_13
+    - maximum_temperature_lag_14
+    - maximum_temperature_lag_15
+    - maximum_temperature_lag_2
+    - maximum_temperature_lag_3
+    - maximum_temperature_lag_4
+    - maximum_temperature_lag_5
+    - maximum_temperature_lag_6
+    - maximum_temperature_lag_7
+    - maximum_temperature_lag_8
+    - maximum_temperature_lag_9
+    - maximum_temperature_last_1_year
+    - maximum_temperature_last_1_year_monthly_mean
+    - maximum_temperature_last_2_year
+    - maximum_temperature_last_2_year_monthly_mean
+    - maximum_temperature_last_3_year
+    - maximum_temperature_last_3_year_monthly_mean
+    - minimum_temperature_lag_1
+    - minimum_temperature_lag_10
+    - minimum_temperature_lag_11
+    - minimum_temperature_lag_12
+    - minimum_temperature_lag_13
+    - minimum_temperature_lag_14
+    - minimum_temperature_lag_15
+    - minimum_temperature_lag_2
+    - minimum_temperature_lag_3
+    - minimum_temperature_lag_4
+    - minimum_temperature_lag_5
+    - minimum_temperature_lag_6
+    - minimum_temperature_lag_7
+    - minimum_temperature_lag_8
+    - minimum_temperature_lag_9
+    - minimum_temperature_last_1_year
+    - minimum_temperature_last_1_year_monthly_mean
+    - minimum_temperature_last_2_year
+    - minimum_temperature_last_2_year_monthly_mean
+    - minimum_temperature_last_3_year
+    - minimum_temperature_last_3_year_monthly_mean
+    - precipitation_lag_1
+    - precipitation_lag_10
+    - precipitation_lag_11
+    - precipitation_lag_12
+    - precipitation_lag_13
+    - precipitation_lag_14
+    - precipitation_lag_15
+    - precipitation_lag_2
+    - precipitation_lag_3
+    - precipitation_lag_4
+    - precipitation_lag_5
+    - precipitation_lag_6
+    - precipitation_lag_7
+    - precipitation_lag_8
+    - precipitation_lag_9
+    - precipitation_last_1_year
+    - precipitation_last_1_year_monthly_mean
+    - precipitation_last_2_year
+    - precipitation_last_2_year_monthly_mean
+    - precipitation_last_3_year
+    - precipitation_last_3_year_monthly_mean
+    - thunder_lag_1
+    - thunder_lag_10
+    - thunder_lag_11
+    - thunder_lag_12
+    - thunder_lag_13
+    - thunder_lag_14
+    - thunder_lag_15
+    - thunder_lag_2
+    - thunder_lag_3
+    - thunder_lag_4
+    - thunder_lag_5
+    - thunder_lag_6
+    - thunder_lag_7
+    - thunder_lag_8
+    - thunder_lag_9
+    - wind_gust_last_1_year_monthly_mean
+    - wind_gust_last_2_year_monthly_mean
+    - wind_gust_last_3_year_monthly_mean
+    - wind_speed_lag_1
+    - wind_speed_lag_10
+    - wind_speed_lag_11
+    - wind_speed_lag_12
+    - wind_speed_lag_13
+    - wind_speed_lag_14
+    - wind_speed_lag_15
+    - wind_speed_lag_2
+    - wind_speed_lag_3
+    - wind_speed_lag_4
+    - wind_speed_lag_5
+    - wind_speed_lag_6
+    - wind_speed_lag_7
+    - wind_speed_lag_8
+    - wind_speed_lag_9
+  DIAGNOSTIC_ONLY:
+    count: 11
+    features:
+    - acq_date
+    - invalid_coordinate_flag
+    - missing_required_flag
+    - ml_split
+    - precipitation_outlier_flag
+    - row_id
+    - soil_moisture_outlier_flag
+    - source_file
+    - station_lat
+    - station_lon
+    - temperature_outlier_flag
+per_feature:
+  row_id:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  acq_date:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  latitude:
+    policy: ALLOWED_STATIC
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: static
+    timing_evidence: Static point/geographic attribute present independently of event timing.
+    recommended_use: primary benchmark only under spatially blocked evaluation
+    notes: Coordinate CRS and sea-distance units remain undocumented.
+  longitude:
+    policy: ALLOWED_STATIC
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: static
+    timing_evidence: Static point/geographic attribute present independently of event timing.
+    recommended_use: primary benchmark only under spatially blocked evaluation
+    notes: Coordinate CRS and sea-distance units remain undocumented.
+  is_holiday:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  day_of_week:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  day_of_year:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  is_weekend:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  NDVI:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: earth observation / vegetation; missingness 0.000000%.'
+  SoilMoisture:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  sea_distance:
+    policy: ALLOWED_STATIC
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: static
+    timing_evidence: Static point/geographic attribute present independently of event timing.
+    recommended_use: primary benchmark only under spatially blocked evaluation
+    notes: Coordinate CRS and sea-distance units remain undocumented.
+  station_lat:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  station_lon:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  average_temperature_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001605%.'
+  maximum_temperature_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.005029%.'
+  maximum_temperature_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000963%.'
+  maximum_temperature_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.005350%.'
+  maximum_temperature_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001391%.'
+  maximum_temperature_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000963%.'
+  maximum_temperature_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001391%.'
+  maximum_temperature_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001177%.'
+  maximum_temperature_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001391%.'
+  maximum_temperature_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001605%.'
+  maximum_temperature_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001498%.'
+  maximum_temperature_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001284%.'
+  maximum_temperature_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.003852%.'
+  maximum_temperature_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001498%.'
+  maximum_temperature_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.001391%.'
+  minimum_temperature_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.037450%.'
+  minimum_temperature_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.060883%.'
+  minimum_temperature_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.061097%.'
+  minimum_temperature_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.048364%.'
+  minimum_temperature_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.044833%.'
+  minimum_temperature_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.037878%.'
+  minimum_temperature_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.048471%.'
+  minimum_temperature_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.054677%.'
+  minimum_temperature_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.034775%.'
+  minimum_temperature_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.038413%.'
+  minimum_temperature_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.035310%.'
+  minimum_temperature_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.040553%.'
+  minimum_temperature_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.047615%.'
+  minimum_temperature_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.044512%.'
+  minimum_temperature_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.041302%.'
+  precipitation_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.886061%.'
+  precipitation_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.858776%.'
+  precipitation_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.008789%.'
+  precipitation_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.106265%.'
+  precipitation_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.169502%.'
+  precipitation_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.114076%.'
+  precipitation_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.035753%.'
+  precipitation_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.031366%.'
+  precipitation_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.058544%.'
+  precipitation_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.059293%.'
+  precipitation_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.052124%.'
+  precipitation_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.961923%.'
+  precipitation_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.923190%.'
+  precipitation_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.021094%.'
+  precipitation_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.033827%.'
+  wind_speed_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.034989%.'
+  wind_speed_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.049006%.'
+  wind_speed_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.034561%.'
+  wind_speed_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.043549%.'
+  wind_speed_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.039162%.'
+  wind_speed_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.037022%.'
+  wind_speed_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.049969%.'
+  wind_speed_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.040767%.'
+  wind_speed_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.048257%.'
+  wind_speed_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.019902%.'
+  wind_speed_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.030495%.'
+  wind_speed_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.027499%.'
+  wind_speed_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.044940%.'
+  wind_speed_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.046117%.'
+  wind_speed_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.029746%.'
+  maximum_sustained_wind_speed_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.497119%.'
+  maximum_sustained_wind_speed_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.562388%.'
+  maximum_sustained_wind_speed_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.595451%.'
+  maximum_sustained_wind_speed_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.658473%.'
+  maximum_sustained_wind_speed_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.579294%.'
+  maximum_sustained_wind_speed_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.582932%.'
+  maximum_sustained_wind_speed_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.455603%.'
+  maximum_sustained_wind_speed_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.534889%.'
+  maximum_sustained_wind_speed_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.491341%.'
+  maximum_sustained_wind_speed_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.495728%.'
+  maximum_sustained_wind_speed_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.416120%.'
+  maximum_sustained_wind_speed_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.594595%.'
+  maximum_sustained_wind_speed_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.531893%.'
+  maximum_sustained_wind_speed_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.587105%.'
+  maximum_sustained_wind_speed_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.551260%.'
+  wind_gust_lag_1:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 86.928865%.'
+  wind_gust_lag_2:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 86.984825%.'
+  wind_gust_lag_3:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.109907%.'
+  wind_gust_lag_4:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.353331%.'
+  wind_gust_lag_5:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.430156%.'
+  wind_gust_lag_6:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.336532%.'
+  wind_gust_lag_7:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.306465%.'
+  wind_gust_lag_8:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.299403%.'
+  wind_gust_lag_9:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.478520%.'
+  wind_gust_lag_10:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.793633%.'
+  wind_gust_lag_11:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.420740%.'
+  wind_gust_lag_12:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.090113%.'
+  wind_gust_lag_13:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.481516%.'
+  wind_gust_lag_14:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.090541%.'
+  wind_gust_lag_15:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 87.295230%.'
+  dew_point_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 2.014689%.'
+  dew_point_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.642973%.'
+  dew_point_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 1.300041%.'
+  dew_point_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.983323%.'
+  dew_point_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.903074%.'
+  dew_point_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.852035%.'
+  dew_point_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.662325%.'
+  dew_point_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.592669%.'
+  dew_point_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.624020%.'
+  dew_point_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.463093%.'
+  dew_point_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.299919%.'
+  dew_point_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.260436%.'
+  dew_point_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.273490%.'
+  dew_point_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.248987%.'
+  dew_point_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.260650%.'
+  fog_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  fog_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_1:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_2:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_3:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_4:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_5:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_6:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_7:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_8:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_9:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_10:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_11:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_12:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_13:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_14:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  thunder_lag_15:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: Lag sequences shift coherently across station-days, but no ETL/source field proves lag_1 is D-1.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  lat_lag_1:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_2:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_3:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_4:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_5:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_6:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_7:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_8:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_9:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_10:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_11:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_12:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_13:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_14:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lat_lag_15:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_1:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_2:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_3:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_4:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_5:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_6:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_7:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_8:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_9:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_10:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_11:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_12:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_13:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_14:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  lon_lag_15:
+    policy: EXCLUDED_REDUNDANT
+    time_varying: 'no'
+    known_before_prediction: 'yes'
+    availability_status: redundant
+    timing_evidence: Step 1 verified exact equality to station coordinates on all 934,586 rows.
+    recommended_use: exclude
+    notes: Use station_group for grouping; do not retain 30 duplicate coordinate predictors.
+  average_temperature_last_1_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_last_2_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_last_3_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_last_1_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_last_2_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_last_3_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  minimum_temperature_last_1_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  minimum_temperature_last_2_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  minimum_temperature_last_3_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  precipitation_last_1_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.009416%.'
+  precipitation_last_2_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  precipitation_last_3_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  wind_gust_last_1_year:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 61.518683%.'
+  wind_gust_last_2_year:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 63.701789%.'
+  wind_gust_last_3_year:
+    policy: EXCLUDED_MISSINGNESS
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: Timing provenance absent; overall missingness exceeds 50%.
+    recommended_use: exclude from primary benchmark
+    notes: 'Observed missingness: 64.684577%.'
+  dew_point_last_1_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.092982%.'
+  dew_point_last_2_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.140704%.'
+  dew_point_last_3_year:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.118876%.'
+  average_temperature_last_1_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_last_2_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  average_temperature_last_3_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_last_1_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_last_2_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  maximum_temperature_last_3_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  minimum_temperature_last_1_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  minimum_temperature_last_2_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  minimum_temperature_last_3_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  precipitation_last_1_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  precipitation_last_2_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  precipitation_last_3_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000000%.'
+  wind_gust_last_1_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: secondary ablation only after timing is resolved
+    notes: 'Schema category: meteorological; missingness 35.797883%.'
+  wind_gust_last_2_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: secondary ablation only after timing is resolved
+    notes: 'Schema category: meteorological; missingness 37.528275%.'
+  wind_gust_last_3_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: secondary ablation only after timing is resolved
+    notes: 'Schema category: meteorological; missingness 38.680763%.'
+  dew_point_last_1_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.133856%.'
+  dew_point_last_2_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.070834%.'
+  dew_point_last_3_year_monthly_mean:
+    policy: UNCERTAIN_TIMING
+    time_varying: 'yes'
+    known_before_prediction: unknown
+    availability_status: uncertain
+    timing_evidence: No source timestamp, compositing window, or feature-generation provenance is available.
+    recommended_use: exclude from primary benchmark until timing is resolved
+    notes: 'Schema category: meteorological; missingness 0.000749%.'
+  ml_split:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  source_file:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  missing_required_flag:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  invalid_label_flag:
+    policy: EXCLUDED_LEAKAGE
+    time_varying: unknown
+    known_before_prediction: 'no'
+    availability_status: forbidden
+    timing_evidence: Target or explicitly target-derived QA metadata.
+    recommended_use: never as predictor
+    notes: Retained only for target validation/quality reporting.
+  invalid_coordinate_flag:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: 'yes'
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  year:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  month:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  season:
+    policy: ALLOWED_DYNAMIC
+    time_varying: 'yes'
+    known_before_prediction: 'yes'
+    availability_status: allowed
+    timing_evidence: Deterministically known from target calendar date before the day begins.
+    recommended_use: primary benchmark; encode calendar variables without using target outcomes
+    notes: Absolute year can represent trend and must be interpreted under future-year testing.
+  is_fire:
+    policy: EXCLUDED_LEAKAGE
+    time_varying: 'yes'
+    known_before_prediction: 'no'
+    availability_status: forbidden
+    timing_evidence: Target or explicitly target-derived QA metadata.
+    recommended_use: never as predictor
+    notes: Retained only for target validation/quality reporting.
+  temperature_outlier_flag:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  precipitation_outlier_flag:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.
+  soil_moisture_outlier_flag:
+    policy: DIAGNOSTIC_ONLY
+    time_varying: unknown
+    known_before_prediction: unknown
+    availability_status: forbidden
+    timing_evidence: "Grouping, partition, source, or QA metadata\u2014not an approved causal predictor."
+    recommended_use: diagnostics/grouping only
+    notes: Must not enter predictor matrices.

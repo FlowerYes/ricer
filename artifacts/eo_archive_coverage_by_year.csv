@@ -1,0 +1,9 @@
+year,train_rows,positive_rows,negative_rows,s30_temporally_eligible_rows,l30_temporally_eligible_rows,first_target_date,last_target_date,s30_possible,l30_possible,both_possible,neither_possible,notes
+2013,47734,21502,26232,0,40187,2013-01-31,2013-12-31,none,partial,none,False,L30 begins 2013-04-11; early-year targets predate HLS v2 coverage
+2014,50871,21416,29455,0,50871,2014-01-01,2014-12-31,none,full,none,False,L30 possible; S30 predates this year
+2015,51164,22475,28689,4885,51164,2015-01-01,2015-12-30,partial,full,partial,False,S30 begins 2015-11-28; only late-2015 targets can use Sentinel-derived HLS
+2016,62230,28528,33702,62230,62230,2016-01-16,2016-12-31,full,full,full,False,Both NASA HLS v2 collections temporally possible
+2017,66666,30938,35728,66666,66666,2017-01-02,2017-12-30,full,full,full,False,Both NASA HLS v2 collections temporally possible
+2018,51772,19242,32530,51772,51772,2018-01-16,2018-12-31,full,full,full,False,Both NASA HLS v2 collections temporally possible
+2019,63825,28404,35421,63825,63825,2019-01-01,2019-12-31,full,full,full,False,Both NASA HLS v2 collections temporally possible
+2020,82716,44054,38662,82716,82716,2020-01-01,2020-12-31,full,full,full,False,Both NASA HLS v2 collections temporally possible

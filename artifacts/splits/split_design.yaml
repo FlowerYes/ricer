@@ -1,0 +1,129 @@
+selection_rule:
+  minimum_station_groups_per_evaluation_split: 3
+  minimum_rows_per_class: 5000
+  no_randomness_used: true
+  tie_break: lexical station_group
+spatial_holdout:
+  train_groups:
+  - station_00
+  - station_02
+  - station_03
+  - station_04
+  - station_05
+  - station_06
+  - station_09
+  - station_10
+  - station_12
+  - station_13
+  - station_14
+  - station_15
+  - station_16
+  - station_17
+  - station_18
+  - station_19
+  - station_20
+  - station_21
+  - station_23
+  - station_24
+  - station_26
+  - station_27
+  - station_28
+  validation_groups:
+  - station_01
+  - station_11
+  - station_25
+  test_groups:
+  - station_07
+  - station_08
+  - station_22
+  validation_source_counts:
+    negative: 86958
+    positive: 87044
+  test_source_counts:
+    negative: 98497
+    positive: 98443
+  validation_rule:
+    minimum_group_count: 3
+    selected_group_count: 3
+    minimum_rows_per_class: 5000
+    objective_1: minimum station-group count satisfying class floors
+    objective_2: minimum absolute class imbalance among feasible subsets
+    objective_3: minimum total rows, then lexical station IDs
+    imbalance_fraction: 0.0004942471925610051
+  test_rule:
+    minimum_group_count: 3
+    selected_group_count: 3
+    minimum_rows_per_class: 5000
+    objective_1: minimum station-group count satisfying class floors
+    objective_2: minimum absolute class imbalance among feasible subsets
+    objective_3: minimum total rows, then lexical station IDs
+    imbalance_fraction: 0.00027419518635117296
+spatiotemporal_primary:
+  train_years:
+  - 2013
+  - 2014
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  validation_years:
+  - 2021
+  test_years:
+  - 2022
+  train_groups:
+  - station_00
+  - station_01
+  - station_02
+  - station_03
+  - station_04
+  - station_05
+  - station_06
+  - station_08
+  - station_10
+  - station_11
+  - station_12
+  - station_13
+  - station_14
+  - station_15
+  - station_16
+  - station_19
+  - station_20
+  - station_21
+  - station_23
+  - station_25
+  - station_26
+  - station_27
+  - station_28
+  validation_groups:
+  - station_07
+  - station_17
+  - station_18
+  test_groups:
+  - station_09
+  - station_22
+  - station_24
+  validation_source_counts:
+    negative: 8052
+    positive: 7991
+  test_source_counts:
+    negative: 5066
+    positive: 5056
+  validation_rule:
+    minimum_group_count: 3
+    selected_group_count: 3
+    minimum_rows_per_class: 5000
+    objective_1: minimum station-group count satisfying class floors
+    objective_2: minimum absolute class imbalance among feasible subsets
+    objective_3: minimum total rows, then lexical station IDs
+    imbalance_fraction: 0.0038022813688212928
+  test_rule:
+    minimum_group_count: 3
+    selected_group_count: 3
+    minimum_rows_per_class: 5000
+    objective_1: minimum station-group count satisfying class floors
+    objective_2: minimum absolute class imbalance among feasible subsets
+    objective_3: minimum total rows, then lexical station IDs
+    imbalance_fraction: 0.0009879470460383323
+  off_diagonal_rows: excluded, not reassigned
