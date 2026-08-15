@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import yaml
+import duckdb
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,13 +137,66 @@ def latency_summary(latency: pd.DataFrame) -> dict[str, Any]:
     return summary
 
 
-def reuse_summary(frames: pd.DataFrame, availability: pd.DataFrame) -> dict[str, Any]:
-    selected = frames.merge(
-        availability[["source_row_id", "latitude", "longitude", "spatial_group"]],
-        on="source_row_id",
-        how="left",
-        validate="many_to_one",
-    )
+def selected_frame_rows(availability: pd.DataFrame) -> pd.DataFrame:
+    rows: list[dict[str, Any]] = []
+    for row in availability.loc[availability.t4_available.astype(bool)].itertuples(index=False):
+        products = str(row.selected_product_ids).split("|")
+        collections = str(row.selected_collections).split("|")
+        dates = str(row.selected_acquisition_dates).split("|")
+        for product, collection, acquisition_date in zip(products, collections, dates, strict=True):
+            rows.append(
+                {
+                    "source_row_id": int(row.source_row_id),
+                    "product_id": product,
+                    "collection": collection,
+                    "eo_acquisition_date": acquisition_date,
+                    "latitude": float(row.latitude),
+                    "longitude": float(row.longitude),
+                    "spatial_group": row.spatial_group,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def primary_train_location_reuse() -> dict[str, Any]:
+    con = duckdb.connect()
+    result = con.execute(
+        """
+        WITH train AS (
+          SELECT s.source_row_id, s.station_or_spatial_group, p.latitude, p.longitude
+          FROM read_csv_auto(?, header=true) s
+          JOIN read_parquet(?) p ON p.row_id = s.source_row_id
+          WHERE s.split = 'train'
+        ), centers AS (
+          SELECT latitude, longitude, count(*) AS n FROM train GROUP BY ALL
+        ), stations AS (
+          SELECT station_or_spatial_group, count(*) AS n FROM train GROUP BY ALL
+        )
+        SELECT
+          (SELECT count(*) FROM train) AS train_rows,
+          (SELECT count(*) FROM centers) AS unique_centers,
+          (SELECT sum(n) FROM centers WHERE n > 1) AS rows_at_reused_centers,
+          (SELECT max(n) FROM centers) AS maximum_rows_per_center,
+          (SELECT count(*) FROM stations) AS unique_spatial_groups,
+          (SELECT max(n) FROM stations) AS maximum_rows_per_spatial_group
+        """,
+        [str(ROOT / "artifacts/splits/spatiotemporal_primary.csv"), str(ROOT / "fire_dataset_v1.0.0.parquet")],
+    ).fetchone()
+    con.close()
+    keys = [
+        "train_rows",
+        "unique_centers",
+        "rows_at_reused_centers",
+        "maximum_rows_per_center",
+        "unique_spatial_groups",
+        "maximum_rows_per_spatial_group",
+    ]
+    output = {key: int(value) for key, value in zip(keys, result, strict=True)}
+    output["exact_center_reuse_fraction"] = 1 - output["unique_centers"] / output["train_rows"]
+    return output
+
+
+def reuse_summary(selected: pd.DataFrame) -> dict[str, Any]:
     selected["hls_tile"] = selected.product_id.str.split(".").str[2]
     overlap_pairs = 0
     nearby_pairs = 0
@@ -180,6 +234,7 @@ def reuse_summary(frames: pd.DataFrame, availability: pd.DataFrame) -> dict[str,
         "same_granule_pairs_within_6_72km": nearby_pairs,
         "same_granule_approx_overlapping_chip_pairs": overlap_pairs,
         "overlap_method": "local equirectangular center offsets compared with the frozen 6.72 km chip width",
+        "primary_train_location_only": primary_train_location_reuse(),
     }
 
 
@@ -188,6 +243,7 @@ def storage_estimates(
     weighted: pd.DataFrame,
     coverage_by_year: pd.DataFrame,
     reuse: dict[str, Any],
+    embedding_latency: pd.DataFrame,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     year_rates = {
         int(year): weighted_wilson(group.t4_available, group.design_weight)["rate"]
@@ -203,6 +259,12 @@ def storage_estimates(
     files = int(expected_rows * 8)
     reuse_fraction = float(reuse["identical_product_center_reuse_fraction"])
     shared_exact_total = int(round(compressed_total * (1 - reuse_fraction)))
+    observed_frame_network_bytes = float(
+        (embedding_latency.fmask_bytes_read_by_client.sum() + embedding_latency.six_band_bytes_read_by_client.sum())
+        / (len(embedding_latency) * 4)
+    )
+    network_total = int(round(expected_rows * 4 * observed_frame_network_bytes))
+    bounded_t4_working = int(round(4 * mean_compressed_frame))
     rows = pd.DataFrame(
         [
             {
@@ -210,6 +272,7 @@ def storage_estimates(
                 "estimated_permanent_bytes": raw_total,
                 "estimated_peak_working_bytes": raw_total,
                 "estimated_files": files,
+                "estimated_initial_network_bytes": network_total,
                 "network_interpretation": "at least observed block/range traffic; permanent raw storage is larger",
             },
             {
@@ -217,13 +280,15 @@ def storage_estimates(
                 "estimated_permanent_bytes": compressed_total,
                 "estimated_peak_working_bytes": compressed_total,
                 "estimated_files": files,
+                "estimated_initial_network_bytes": network_total,
                 "network_interpretation": "COG block traffic measured separately; compressed output is not wire bytes",
             },
             {
                 "strategy": "C_temporary_rasters_permanent_embeddings",
                 "estimated_permanent_bytes": embedding_total,
-                "estimated_peak_working_bytes": compressed_total,
+                "estimated_peak_working_bytes": bounded_t4_working,
                 "estimated_files": 1,
+                "estimated_initial_network_bytes": network_total,
                 "network_interpretation": "one verified extraction pass; raster retrieval required again to recompute",
             },
             {
@@ -231,13 +296,15 @@ def storage_estimates(
                 "estimated_permanent_bytes": shared_exact_total,
                 "estimated_peak_working_bytes": shared_exact_total,
                 "estimated_files": int(round(files * (1 - reuse_fraction))),
+                "estimated_initial_network_bytes": int(round(network_total * (1 - reuse_fraction))),
                 "network_interpretation": "only exact product/center reuse applied; nearby block reuse is additional but unquantified",
             },
             {
                 "strategy": "E_bounded_LRU_plus_embeddings",
                 "estimated_permanent_bytes": embedding_total,
-                "estimated_peak_working_bytes": None,
+                "estimated_peak_working_bytes": bounded_t4_working,
                 "estimated_files": 1,
+                "estimated_initial_network_bytes": network_total,
                 "network_interpretation": "permanent storage small; peak cache is a chosen operational bound",
             },
         ]
@@ -249,6 +316,9 @@ def storage_estimates(
         "original_step4_estimate_bytes": 606_683_048_018,
         "actual_strategy_b_estimate_bytes": compressed_total,
         "strategy_b_difference_from_step4_bytes": compressed_total - 606_683_048_018,
+        "observed_mean_network_bytes_per_full_frame": observed_frame_network_bytes,
+        "estimated_full_extraction_network_bytes": network_total,
+        "bounded_single_t4_working_bytes": bounded_t4_working,
     }
     return rows, details
 
@@ -299,13 +369,15 @@ def main() -> None:
     variables = ["is_fire", "year", "season", "spatial_group", "geographic_area", "sensor_era"]
     bias = pd.concat([grouped_availability(weighted, variable) for variable in variables], ignore_index=True)
     atomic_csv(ROOT / "artifacts/step5_availability_bias_summary.csv", bias)
-    reuse = reuse_summary(frames, availability)
+    selected = selected_frame_rows(availability)
+    reuse = reuse_summary(selected)
     atomic_json(ROOT / "artifacts/step5_reuse_summary.json", reuse)
-    storage, storage_details = storage_estimates(frames, weighted, coverage, reuse)
+    embedding_latency = pd.read_csv(ROOT / "artifacts/step5_embedding_retrieval_latency.csv")
+    storage, storage_details = storage_estimates(frames, weighted, coverage, reuse, embedding_latency)
     atomic_csv(ROOT / "artifacts/step5_storage_estimates.csv", storage)
     latency_metrics = latency_summary(latency)
 
-    composition = frames.groupby("source_row_id").collection.apply(
+    composition = selected.groupby("source_row_id").collection.apply(
         lambda values: "S30_only" if set(values) == {"HLSS30_2.0"} else "L30_only" if set(values) == {"HLSL30_2.0"} else "mixed"
     ).value_counts().to_dict()
     embedding_metrics = json.loads((ROOT / config["embedding_pilot"]["metrics"]).read_text())
@@ -343,8 +415,9 @@ def main() -> None:
 ## Scope
 
 This authenticated comparison uses only the frozen 480-row primary-TRAIN sample.
-Granule `eo:cloud_cover` is a planning proxy; the frozen local HLS Fmask plus
-six-band-validity rule is the operational criterion.
+Granule `eo:cloud_cover` is a planning proxy; local HLS Fmask under the frozen
+bit and threshold rule is the population QA criterion in this comparison.
+Six-band spectral/grid validity is measured separately in the bounded embedding pilot.
 
 ## Comparison matrix
 
@@ -385,7 +458,9 @@ measure predictive performance.
 
 ## Interpretation
 
-Rates below use actual authenticated chip-level Fmask under the unchanged frozen rule.
+Rates below use actual authenticated chip-level Fmask under the unchanged frozen
+bit and threshold rule. They are explicitly Fmask-qualified availability rates;
+the bounded embedding cohort additionally passed six-band spectral/grid validation.
 Design-weighted rates restore the Step 4 1,002-row stratum composition because the
 480-row validation deliberately oversampled proxy-rejected cases. Intervals are
 approximate weighted Wilson intervals using Kish effective sample size.

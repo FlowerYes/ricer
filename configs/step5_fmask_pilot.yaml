@@ -1,5 +1,5 @@
 step_version: 5
-status: blocked_invalid_query_semantics_step5c_repair_validated_awaiting_approval
+status: approved_bounded_step5_execution
 random_seed: 20260815
 source_parquet: fire_dataset_v1.0.0.parquet
 source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
@@ -40,22 +40,26 @@ catalog:
   request_timeout_seconds: 60
   max_retries: 8
   page_size: 100
-  metadata_cache_directory: artifacts/step5_cmr_metadata_cache
+  metadata_cache_directory: artifacts/step5_full_repaired_row_cache
   minimum_seconds_between_uncached_row_queries: 2.0
-  grouped_strategy: annual MultiPoint union with exact local point and row-window filtering
+  grouped_strategy: target-year by spatial-group BBox discovery superset with exact local Point and row-window filtering
   grouped_page_size: 1000
   minimum_seconds_between_grouped_requests: 10.0
-  grouped_cache_directory: artifacts/step5_cmr_group_cache
-  grouped_plan_output: artifacts/step5_grouped_discovery_plan.json
-  grouped_metrics_output: artifacts/step5_grouped_discovery_metrics.json
-  grouped_blocker_output: artifacts/step5_grouped_rate_limit_blocker.json
-  grouped_validation_output: artifacts/step5_grouped_discovery_validation.json
+  grouped_cache_directory: artifacts/step5_full_repaired_group_cache
+  grouped_plan_output: artifacts/step5_full_repaired_discovery_plan.json
+  grouped_metrics_output: artifacts/step5_full_repaired_discovery_metrics.json
+  grouped_blocker_output: artifacts/step5_full_repaired_rate_limit_blocker.json
+  grouped_validation_output: artifacts/step5_full_repaired_discovery_validation.json
+  invalid_grouped_validation_output: artifacts/step5_grouped_discovery_validation.json
+  repaired_equivalence_validation_output: artifacts/step5c_repaired_cache_validation.json
 
 retrieval:
   access_method: Earthaccess in-memory login plus native GDAL /vsicurl COG range reads using a mode-0600 temporary header file deleted on exit
   fsspec_block_size_bytes: 262144
   fsspec_cache_type: blockcache
   read_six_bands_only_after_fmask_can_pass: true
+  population_fmask_only: true
+  stop_after_deterministic_t4: true
   asset_read_workers: 2
   save_only_selected_frames: true
   cache_directory: artifacts/eo_step5_cache

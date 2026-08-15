@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from prithvi.authenticated_hls import authenticated_raster_access, inspect_authentication  # noqa: E402
+from prithvi.authenticated_hls import authenticated_raster_access, evaluate_candidate, inspect_authentication  # noqa: E402
 from prithvi.encoder import PrithviEncoder  # noqa: E402
 from prithvi.eo_retrieval import Observation  # noqa: E402
 from prithvi.multitemporal import stack_inputs  # noqa: E402
@@ -80,12 +80,20 @@ def main() -> None:
             raise SystemExit("REPRODUCIBILITY RETRIEVAL FAILED") from None
         if len(selected) != 4:
             raise ValueError("Previously successful row no longer has four selected frames")
+        full_retrieval = dict(config["retrieval"])
+        full_retrieval["population_fmask_only"] = False
+        full_selected = [
+            evaluate_candidate(item.candidate, observation, contract, filesystem, full_retrieval)
+            for item in selected
+        ]
+        if any(not item.accepted or item.chip is None for item in full_selected):
+            raise ValueError("Previously embedded row no longer passes full-chip validation")
         expected = frames[frames.source_row_id == source_row_id].sort_values("frame_index")
         products = [item.candidate.product_id for item in selected]
         dates = [item.candidate.acquisition_time.date().isoformat() for item in selected]
         product_match = products == expected.product_id.astype(str).tolist()
         date_match = dates == expected.eo_acquisition_date.astype(str).tolist()
-        cache_rows, _ = cache_selected(selected, observation, contract, step3, config)
+        cache_rows, _ = cache_selected(full_selected, observation, contract, step3, config)
         cache = pd.DataFrame(cache_rows).sort_values("frame_index")
         chip_checksum_match = cache.chip_sha256.tolist() == expected.chip_sha256.astype(str).tolist()
         fmask_checksum_match = cache.fmask_sha256.tolist() == expected.fmask_sha256.astype(str).tolist()
@@ -135,7 +143,7 @@ def main() -> None:
                 "product_ids_match": product_match,
                 "acquisition_dates_match": date_match,
                 "frame_order_match": product_match and date_match,
-                "qa_selection_match": availability["t4_available"],
+                "qa_selection_match": availability["t4_available"] and all(item.accepted for item in full_selected),
                 "chip_checksums_match": chip_checksum_match,
                 "fmask_checksums_match": fmask_checksum_match,
                 "preprocessing_exact": preprocessing_exact,

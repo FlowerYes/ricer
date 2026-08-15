@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan and execute grouped, resumable CMR discovery for Step 5 only."""
+"""Build the validated full Step 5 BBox metadata cache, resumably and serially."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from prithvi.authenticated_hls import PersistentCMRRateLimit  # noqa: E402
 from prithvi.grouped_cmr import (  # noqa: E402
     GroupedCatalogMetrics,
     atomic_json,
-    build_discovery_plan,
+    build_bbox_discovery_plan,
     materialize_row_caches,
     metrics_to_dict,
     query_group,
@@ -52,8 +52,18 @@ def main() -> None:
         raise SystemExit("STOP: immutable source SHA-256 mismatch")
     if contract.get("contract_version") != 1 or contract.get("contract_status") != "frozen":
         raise SystemExit("STOP: frozen EO contract integrity failure")
+    invalid = json.loads((ROOT / config["catalog"]["invalid_grouped_validation_output"]).read_text(encoding="utf-8"))
+    repaired = json.loads(
+        (ROOT / config["catalog"]["repaired_equivalence_validation_output"]).read_text(encoding="utf-8")
+    )
+    if invalid.get("status") != "INVALID_QUERY_SEMANTICS":
+        raise SystemExit("STOP: abandoned MultiPoint cache is not marked scientifically invalid")
+    if repaired.get("status") != "VALIDATED_EQUIVALENT" or repaired.get("scientific_selector_changed") is not False:
+        raise SystemExit("STOP: repaired BBox transport has not passed Step 5C equivalence validation")
     sample = pd.read_csv(ROOT / config["sample"]["output"])
-    plan = build_discovery_plan(sample, contract, config["catalog"])
+    if len(sample) != 480 or sample.source_row_id.nunique() != 480:
+        raise SystemExit("STOP: full repaired cache is restricted to the frozen 480-row sample")
+    plan = build_bbox_discovery_plan(sample, contract, config["catalog"])
     plan_path = ROOT / config["catalog"]["grouped_plan_output"]
     atomic_json(plan_path, plan)
     print(
@@ -63,6 +73,7 @@ def main() -> None:
                 "new_expected_requests": plan["new_grouped_expected_requests"],
                 "reduction_fraction": plan["estimated_request_reduction_fraction"],
                 "root_groups": plan["root_group_count"],
+                "transport": plan["strategy"],
             },
             sort_keys=True,
         ),
@@ -137,11 +148,24 @@ def main() -> None:
         )
         expected_candidates = int(sample["s30_candidates"].sum() + sample["l30_candidates"].sum())
         actual_candidates = int(summary["row_cache"]["candidate_count_total_with_row_reuse"])
-        zero_result_mismatch = actual_candidates == 0 and expected_candidates > 0
+        scientifically_valid = (
+            summary["row_cache"]["row_cache_count"] == 480
+            and actual_candidates > 0
+            and invalid.get("status") == "INVALID_QUERY_SEMANTICS"
+            and repaired.get("status") == "VALIDATED_EQUIVALENT"
+            and plan.get("scientific_selector_changed") is False
+        )
         validation = {
-            "status": "INVALID_QUERY_SEMANTICS" if zero_result_mismatch else "validated",
+            "status": "validated" if scientifically_valid else "failed_full_repaired_cache_validation",
+            "sample_row_count": int(len(sample)),
+            "row_cache_count": int(summary["row_cache"]["row_cache_count"]),
+            "rows_with_candidates": int(summary["row_cache"]["rows_with_candidates"]),
             "step4_expected_candidate_rows_with_reuse": expected_candidates,
             "grouped_candidate_rows_with_reuse": actual_candidates,
+            "invalid_cache_status_required": invalid["status"],
+            "repaired_equivalence_status_required": repaired["status"],
+            "scientific_selector_changed": False,
+            "transport": plan["strategy"],
             "group_record_counts": {
                 group["group_id"]: json.loads(
                     (cache_root / group["group_id"] / "manifest.json").read_text(encoding="utf-8")
@@ -149,18 +173,18 @@ def main() -> None:
                 for group in plan["groups"]
             },
             "scientific_interpretation": (
-                "Grouped CMR response set cannot be consumed as archive absence because it conflicts with preserved Step 4 per-row CMR evidence."
-                if zero_result_mismatch
-                else "Grouped CMR response contains candidates and may proceed to row-level filtering."
+                "Full repaired discovery is a BBox superset followed by the validated exact local Point/[D-90,D) predicates; it may proceed to bounded Fmask retrieval."
+                if scientifically_valid
+                else "Full repaired metadata cache did not satisfy its bounded integrity prerequisites."
             ),
         }
         atomic_json(ROOT / config["catalog"]["grouped_validation_output"], validation)
         if validation["status"] != "validated":
-            summary["status"] = "grouped_discovery_invalid_zero_results"
+            summary["status"] = "full_repaired_cache_validation_failed"
     atomic_json(ROOT / config["catalog"]["grouped_metrics_output"], summary)
     print(json.dumps(summary, sort_keys=True), flush=True)
-    if summary["status"] == "grouped_discovery_invalid_zero_results":
-        raise SystemExit("STOP: grouped CMR returned zero candidates inconsistent with Step 4 evidence")
+    if summary["status"] == "full_repaired_cache_validation_failed":
+        raise SystemExit("STOP: full repaired metadata cache failed bounded scientific validation")
 
 
 if __name__ == "__main__":

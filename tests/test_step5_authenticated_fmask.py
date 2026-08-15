@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import prithvi.authenticated_hls as authenticated_hls  # noqa: E402
+
 from prithvi.authenticated_hls import (  # noqa: E402
     AssetReadMetrics,
     EvaluatedCandidate,
@@ -38,6 +40,7 @@ from prithvi.authenticated_hls import (  # noqa: E402
 )
 from prithvi.eo_retrieval import Observation  # noqa: E402
 from prithvi.grouped_cmr import (  # noqa: E402
+    build_bbox_discovery_plan,
     build_discovery_plan,
     hls_tile_from_product_id,
     mgrs_tile_id,
@@ -143,6 +146,47 @@ def test_fmask_threshold_logic_is_fixed_and_label_free() -> None:
     for function in [fmask_statistics, frame_is_acceptable, evaluate_candidate, query_cmr_candidates, select_evaluated_candidates]:
         assert "is_fire" not in inspect.signature(function).parameters
     assert "is_fire" not in Observation.__dataclass_fields__
+
+
+def test_population_fmask_pass_never_reads_spectral_bands(monkeypatch) -> None:
+    contract = load_yaml("configs/eo_contract_v1.yaml")
+    assets = {name: f"https://example.test/{name}.tif" for name in required_assets(contract, "HLSS30_2.0")}
+    candidate = HLSCandidate(
+        "HLS.S30.T30STV.2020152T000000.v2.0",
+        "HLSS30_2.0",
+        datetime(2020, 5, 31, tzinfo=timezone.utc),
+        assets,
+        0.0,
+        "https://example.test/item",
+    )
+    calls: list[str] = []
+
+    def fake_read(_filesystem, href, _observation, size, _fill_value, **_kwargs):
+        calls.append(Path(href).stem)
+        return (
+            np.zeros((size, size), dtype=np.uint8),
+            rasterio.Affine.identity(),
+            "EPSG:32630",
+            AssetReadMetrics(0.01, 1024, size, size),
+        )
+
+    monkeypatch.setattr(authenticated_hls, "read_remote_window", fake_read)
+    result = evaluate_candidate(
+        candidate,
+        Observation(1, 31.0, -6.0, "2020-06-01"),
+        contract,
+        object(),
+        {
+            "fsspec_block_size_bytes": 262144,
+            "fsspec_cache_type": "blockcache",
+            "population_fmask_only": True,
+            "read_six_bands_only_after_fmask_can_pass": True,
+        },
+    )
+    assert result.accepted is True
+    assert result.chip is None
+    assert result.six_band_bytes_read_by_client == 0
+    assert calls == ["Fmask"]
 
 
 def test_temporal_selector_cutoff_spacing_sensor_preference_and_determinism() -> None:
@@ -258,6 +302,21 @@ def test_grouped_discovery_plan_is_deterministic_and_reduces_requests() -> None:
     assert first["new_grouped_expected_requests"] < 100
     assert not first["scientific_selector_changed"]
     assert all(group["query"]["intersects"]["type"] == "MultiPoint" for group in first["groups"])
+
+
+def test_repaired_full_plan_is_bounded_bbox_and_row_local() -> None:
+    sample = pd.read_csv(ROOT / "artifacts/step5_fmask_sample.csv")
+    contract = load_yaml("configs/eo_contract_v1.yaml")
+    config = load_yaml("configs/step5_fmask_pilot.yaml")
+    plan = build_bbox_discovery_plan(sample, contract, config["catalog"])
+    assert plan["sample_rows"] == 480
+    assert plan["unique_source_rows"] == 480
+    assert plan["root_group_count"] == 139
+    assert plan["scientific_selector_changed"] is False
+    assert all("bbox" in group["query"] and "intersects" not in group["query"] for group in plan["groups"])
+    assert config["catalog"]["metadata_cache_directory"] == "artifacts/step5_full_repaired_row_cache"
+    assert config["retrieval"]["population_fmask_only"] is True
+    assert config["retrieval"]["stop_after_deterministic_t4"] is True
 
 
 def test_mgrs_and_stable_hls_granule_identity() -> None:

@@ -609,6 +609,18 @@ def evaluate_candidate(
     preliminary, _ = fmask_statistics(fmask, fill_value=int(contract["qa_policy"]["fill_value"]))
     qa_seconds = time.perf_counter() - qa_started
     can_pass, reason = frame_is_acceptable(preliminary, contract)
+    if bool(retrieval_config.get("population_fmask_only", False)):
+        return EvaluatedCandidate(
+            candidate,
+            can_pass,
+            reason,
+            preliminary,
+            None,
+            fmask_metrics,
+            0.0,
+            0,
+            qa_seconds,
+        )
     if not can_pass and bool(retrieval_config["read_six_bands_only_after_fmask_can_pass"]):
         return EvaluatedCandidate(candidate, False, reason, preliminary, None, fmask_metrics, 0.0, 0, qa_seconds)
 

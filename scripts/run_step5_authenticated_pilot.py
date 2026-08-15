@@ -188,7 +188,12 @@ def process_observation(
     last_uncached_query_time: list[float],
     catalog_session: requests.Session | None = None,
 ) -> tuple[list[EvaluatedCandidate], list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
-    """Discover and QA every candidate; target labels are intentionally absent."""
+    """Discover and QA every candidate; target labels are intentionally absent.
+
+    The 480-row population pass is deliberately Fmask-only. Full six-band
+    spectral/grid validation is performed later only for the bounded embedding
+    pilot, as required by the Step 5 execution authorization.
+    """
 
     row_started = time.perf_counter()
     candidates, catalog_seconds, discovery_seconds, request_metrics, throttle_wait = load_or_query_candidates(
@@ -249,6 +254,9 @@ def process_observation(
                 "fmask_tested": fmask_tested,
                 "comparison_eligible": fmask_tested,
                 "fmask_accepted": evaluated.accepted,
+                "qa_evidence_level": (
+                    "fmask_only" if bool(config["retrieval"].get("population_fmask_only", False)) else "full_chip"
+                ),
                 "selected_for_t4": False,
                 "status": "fmask_accept" if evaluated.accepted else "fmask_reject",
                 "reason": evaluated.rejection_reason,
@@ -276,6 +284,13 @@ def process_observation(
                 "qa_seconds": evaluated.qa_seconds,
             }
         )
+        if (
+            bool(config["retrieval"].get("population_fmask_only", False))
+            and bool(config["retrieval"].get("stop_after_deterministic_t4", False))
+            and len(select_evaluated_candidates(evaluated_rows, observation.target_date, contract))
+            == int(contract["num_frames"])
+        ):
+            break
 
     if candidates and asset_errors == len(candidates):
         raise EarthdataAuthenticationUnavailable("Protected HLS assets could not be read")
@@ -302,10 +317,14 @@ def process_observation(
         "target_date": observation.target_date,
         "catalog_candidate_count": len(candidates),
         "fmask_tested_candidate_count": sum(bool(row["fmask_tested"]) for row in audit),
+        "candidate_evaluation_stopped_after_t4": len(audit) < len(candidates) and selection_success,
         "fmask_accepted_candidate_count": int(fmask_accepted_count),
         "asset_error_count": asset_errors,
         "selected_frame_count": len(selected),
-        "usable_frame_category": "4+" if selection_success else str(len(selected)),
+        "usable_frame_category": "4+" if fmask_accepted_count >= 4 else str(fmask_accepted_count),
+        "qa_evidence_level": (
+            "fmask_only" if bool(config["retrieval"].get("population_fmask_only", False)) else "full_chip"
+        ),
         "t4_available": selection_success,
         "selection_status": "t4_available" if selection_success else "t4_unavailable",
         "failure_reason": failure_reason,
@@ -637,9 +656,12 @@ def main() -> None:
             checkpoint(audit, availability, frames, latency, config)
             raise SystemExit("STEP 5 ROW PROCESSING FAILED: partial results saved") from None
 
-        cache_rows, cache_seconds = (
-            cache_selected(selected, observation, contract, step3, config) if len(selected) == int(contract["num_frames"]) else ([], 0.0)
-        )
+        cache_rows, cache_seconds = ([], 0.0)
+        if (
+            not bool(config["retrieval"].get("population_fmask_only", False))
+            and len(selected) == int(contract["num_frames"])
+        ):
+            cache_rows, cache_seconds = cache_selected(selected, observation, contract, step3, config)
         row_availability |= {
             "is_fire": int(record["is_fire"]),
             "year": int(record["year"]),
