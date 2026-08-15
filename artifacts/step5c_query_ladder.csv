@@ -1,0 +1,7 @@
+query,representation,interface,http_status,latency_seconds,result_count,known_product_present
+A,A_exact_item,CMR-STAC,200,0.9749330880003981,1,True
+B,"collection plus exact acquisition interval, no spatial filter",CMR-STAC,200,recorded_in_group_cache_run,2,True
+C,C_point,CMR-STAC,200,0.6502593840050395,1,True
+D,D_bbox,CMR-STAC,200,0.4933842780010309,1,True
+E,E_multipoint,CMR-STAC,200,0.8585296390010626,1,True
+crosscheck,short_name/version/provider + temporal + point,native CMR granule search,200,0.37308002300414955,1,True

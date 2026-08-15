@@ -139,7 +139,7 @@ def main() -> None:
         actual_candidates = int(summary["row_cache"]["candidate_count_total_with_row_reuse"])
         zero_result_mismatch = actual_candidates == 0 and expected_candidates > 0
         validation = {
-            "status": "invalid_zero_result_mismatch" if zero_result_mismatch else "validated",
+            "status": "INVALID_QUERY_SEMANTICS" if zero_result_mismatch else "validated",
             "step4_expected_candidate_rows_with_reuse": expected_candidates,
             "grouped_candidate_rows_with_reuse": actual_candidates,
             "group_record_counts": {

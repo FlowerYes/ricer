@@ -1,0 +1,25 @@
+{
+  "HLSL30": {
+    "cmr_entry_title": "HLS Landsat Operational Land Imager Surface Reflectance and TOA Brightness Daily Global 30m v2.0",
+    "cmr_native_id": "HLSL30V2",
+    "cmr_stac_collection_id": "HLSL30_2.0",
+    "collection_concept_id": "C2021957657-LPCLOUD",
+    "provider": "LPCLOUD",
+    "short_name": "HLSL30",
+    "version": "2.0"
+  },
+  "HLSS30": {
+    "cmr_entry_title": "HLS Sentinel-2 Multi-spectral Instrument Surface Reflectance Daily Global 30m v2.0",
+    "cmr_native_id": "HLSS30V2",
+    "cmr_stac_collection_id": "HLSS30_2.0",
+    "collection_concept_id": "C2021957295-LPCLOUD",
+    "provider": "LPCLOUD",
+    "short_name": "HLSS30",
+    "version": "2.0"
+  },
+  "interfaces": {
+    "cmr_stac": "provider path LPCLOUD plus STAC collection id HLSS30_2.0/HLSL30_2.0",
+    "native_cmr": "short_name + version + provider, or collection concept_id",
+    "note": "CMR native-id, concept-id, and STAC collection id are distinct identifiers."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "collection_payloads": {
+    "HLSL30": {
+      "native": {
+        "items": [
+          {
+            "meta": {
+              "concept-id": "C2021957657-LPCLOUD",
+              "native-id": "HLSL30V2",
+              "provider-id": "LPCLOUD"
+            },
+            "umm": {
+              "EntryTitle": "HLS Landsat Operational Land Imager Surface Reflectance and TOA Brightness Daily Global 30m v2.0",
+              "ShortName": "HLSL30",
+              "Version": "2.0"
+            }
+          }
+        ]
+      },
+      "stac": {
+        "id": "HLSL30_2.0",
+        "title": "HLS Landsat Operational Land Imager Surface Reflectance and TOA Brightness Daily Global 30m v2.0",
+        "type": "Collection"
+      }
+    },
+    "HLSS30": {
+      "native": {
+        "items": [
+          {
+            "meta": {
+              "concept-id": "C2021957295-LPCLOUD",
+              "native-id": "HLSS30V2",
+              "provider-id": "LPCLOUD"
+            },
+            "umm": {
+              "EntryTitle": "HLS Sentinel-2 Multi-spectral Instrument Surface Reflectance Daily Global 30m v2.0",
+              "ShortName": "HLSS30",
+              "Version": "2.0"
+            }
+          }
+        ]
+      },
+      "stac": {
+        "id": "HLSS30_2.0",
+        "title": "HLS Sentinel-2 Multi-spectral Instrument Surface Reflectance Daily Global 30m v2.0",
+        "type": "Collection"
+      }
+    }
+  },
+  "rows": [
+    {
+      "known_product_present": false,
+      "latency_seconds": 0.2265902430008282,
+      "method": "GET",
+      "query": "identity_native_HLSS30",
+      "result_count": 1,
+      "status_code": 200
+    },
+    {
+      "known_product_present": false,
+      "latency_seconds": 0.42643283299548784,
+      "method": "GET",
+      "query": "identity_stac_HLSS30",
+      "result_count": 0,
+      "status_code": 200
+    },
+    {
+      "known_product_present": false,
+      "latency_seconds": 0.31937691300117876,
+      "method": "GET",
+      "query": "identity_native_HLSL30",
+      "result_count": 1,
+      "status_code": 200
+    },
+    {
+      "known_product_present": false,
+      "latency_seconds": 0.3452408259981894,
+      "method": "GET",
+      "query": "identity_stac_HLSL30",
+      "result_count": 0,
+      "status_code": 200
+    },
+    {
+      "known_product_present": true,
+      "latency_seconds": 0.9749330880003981,
+      "method": "GET",
+      "query": "A_exact_item",
+      "result_count": 0,
+      "status_code": 200
+    },
+    {
+      "known_product_present": false,
+      "latency_seconds": 3.256030250006006,
+      "method": "POST",
+      "query": "B_collection_temporal",
+      "result_count": 100,
+      "status_code": 200
+    },
+    {
+      "known_product_present": true,
+      "latency_seconds": 0.6502593840050395,
+      "method": "POST",
+      "query": "C_point",
+      "result_count": 1,
+      "status_code": 200
+    },
+    {
+      "known_product_present": true,
+      "latency_seconds": 0.4933842780010309,
+      "method": "POST",
+      "query": "D_bbox",
+      "result_count": 1,
+      "status_code": 200
+    },
+    {
+      "known_product_present": true,
+      "latency_seconds": 0.8585296390010626,
+      "method": "POST",
+      "query": "E_multipoint",
+      "result_count": 1,
+      "status_code": 200
+    },
+    {
+      "known_product_present": true,
+      "latency_seconds": 0.37308002300414955,
+      "method": "GET",
+      "query": "native_cmr_point_temporal",
+      "result_count": 1,
+      "status_code": 200
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "fixtures": [
+    {
+      "latitude": 35.31742477416992,
+      "longitude": -5.475312232971191,
+      "product_id": "HLS.S30.T30STE.2020287T111021.v2.0",
+      "source_row_id": 302142
+    },
+    {
+      "latitude": 28.520299911499023,
+      "longitude": -9.40918254852295,
+      "product_id": "HLS.S30.T29RMM.2020287T111021.v2.0",
+      "source_row_id": 876056
+    }
+  ],
+  "rows": [
+    {
+      "expected_products_present": {
+        "HLS.S30.T29RMM.2020287T111021.v2.0": false,
+        "HLS.S30.T30STE.2020287T111021.v2.0": true
+      },
+      "latency_seconds": 0.5537915880049695,
+      "query": "point_302142",
+      "result_count": 1,
+      "retry_after": null,
+      "returned_product_ids": [
+        "HLS.S30.T30STE.2020287T111021.v2.0"
+      ],
+      "safe_request_body": {
+        "collections": [
+          "HLSS30_2.0"
+        ],
+        "datetime": "2020-10-13T10:00:00Z/2020-10-13T12:00:00Z",
+        "intersects": {
+          "coordinates": [
+            -5.475312232971191,
+            35.31742477416992
+          ],
+          "type": "Point"
+        },
+        "limit": 1000
+      },
+      "status_code": 200
+    },
+    {
+      "expected_products_present": {
+        "HLS.S30.T29RMM.2020287T111021.v2.0": true,
+        "HLS.S30.T30STE.2020287T111021.v2.0": false
+      },
+      "latency_seconds": 0.46448321199568454,
+      "query": "point_876056",
+      "result_count": 1,
+      "retry_after": null,
+      "returned_product_ids": [
+        "HLS.S30.T29RMM.2020287T111021.v2.0"
+      ],
+      "safe_request_body": {
+        "collections": [
+          "HLSS30_2.0"
+        ],
+        "datetime": "2020-10-13T10:00:00Z/2020-10-13T12:00:00Z",
+        "intersects": {
+          "coordinates": [
+            -9.40918254852295,
+            28.520299911499023
+          ],
+          "type": "Point"
+        },
+        "limit": 1000
+      },
+      "status_code": 200
+    },
+    {
+      "expected_products_present": {
+        "HLS.S30.T29RMM.2020287T111021.v2.0": false,
+        "HLS.S30.T30STE.2020287T111021.v2.0": false
+      },
+      "latency_seconds": 0.6732688609990873,
+      "query": "multipoint_two",
+      "result_count": 0,
+      "retry_after": null,
+      "returned_product_ids": [],
+      "safe_request_body": {
+        "collections": [
+          "HLSS30_2.0"
+        ],
+        "datetime": "2020-10-13T10:00:00Z/2020-10-13T12:00:00Z",
+        "intersects": {
+          "coordinates": [
+            [
+              -5.475312232971191,
+              35.31742477416992
+            ],
+            [
+              -9.40918254852295,
+              28.520299911499023
+            ]
+          ],
+          "type": "MultiPoint"
+        },
+        "limit": 1000
+      },
+      "status_code": 200
+    },
+    {
+      "expected_products_present": {
+        "HLS.S30.T29RMM.2020287T111021.v2.0": true,
+        "HLS.S30.T30STE.2020287T111021.v2.0": true
+      },
+      "latency_seconds": 0.9409224080009153,
+      "query": "bbox_two",
+      "result_count": 33,
+      "retry_after": null,
+      "returned_product_ids": [
+        "HLS.S30.T30STE.2020287T111021.v2.0",
+        "HLS.S30.T29SQV.2020287T111021.v2.0",
+        "HLS.S30.T30STD.2020287T111021.v2.0",
+        "HLS.S30.T29SQU.2020287T111021.v2.0",
+        "HLS.S30.T30STC.2020287T111021.v2.0",
+        "HLS.S30.T29SQT.2020287T111021.v2.0",
+        "HLS.S30.T29SPT.2020287T111021.v2.0",
+        "HLS.S30.T29SNT.2020287T111021.v2.0",
+        "HLS.S30.T30STB.2020287T111021.v2.0",
+        "HLS.S30.T29SQS.2020287T111021.v2.0",
+        "HLS.S30.T29SPS.2020287T111021.v2.0",
+        "HLS.S30.T29SNS.2020287T111021.v2.0",
+        "HLS.S30.T30STA.2020287T111021.v2.0",
+        "HLS.S30.T29SMS.2020287T111021.v2.0",
+        "HLS.S30.T29SQR.2020287T111021.v2.0",
+        "HLS.S30.T29SPR.2020287T111021.v2.0",
+        "HLS.S30.T29SNR.2020287T111021.v2.0",
+        "HLS.S30.T29SMR.2020287T111021.v2.0",
+        "HLS.S30.T29RQQ.2020287T111021.v2.0",
+        "HLS.S30.T29RPQ.2020287T111021.v2.0",
+        "HLS.S30.T29RNQ.2020287T111021.v2.0",
+        "HLS.S30.T29RMQ.2020287T111021.v2.0",
+        "HLS.S30.T29RQP.2020287T111021.v2.0",
+        "HLS.S30.T29RPP.2020287T111021.v2.0",
+        "HLS.S30.T29RNP.2020287T111021.v2.0",
+        "HLS.S30.T29RMP.2020287T111021.v2.0",
+        "HLS.S30.T29RQN.2020287T111021.v2.0",
+        "HLS.S30.T29RPN.2020287T111021.v2.0",
+        "HLS.S30.T29RNN.2020287T111021.v2.0",
+        "HLS.S30.T29RMN.2020287T111021.v2.0",
+        "HLS.S30.T29RPM.2020287T111021.v2.0",
+        "HLS.S30.T29RNM.2020287T111021.v2.0",
+        "HLS.S30.T29RMM.2020287T111021.v2.0"
+      ],
+      "safe_request_body": {
+        "bbox": [
+          -9.419182548522949,
+          28.510299911499022,
+          -5.465312232971192,
+          35.32742477416992
+        ],
+        "collections": [
+          "HLSS30_2.0"
+        ],
+        "datetime": "2020-10-13T10:00:00Z/2020-10-13T12:00:00Z",
+        "limit": 1000
+      },
+      "status_code": 200
+    },
+    {
+      "expected_products_present": {
+        "HLS.S30.T29RMM.2020287T111021.v2.0": true,
+        "HLS.S30.T30STE.2020287T111021.v2.0": true
+      },
+      "latency_seconds": 1.2207664800007478,
+      "query": "polygon_two",
+      "result_count": 33,
+      "retry_after": null,
+      "returned_product_ids": [
+        "HLS.S30.T30STE.2020287T111021.v2.0",
+        "HLS.S30.T29SQV.2020287T111021.v2.0",
+        "HLS.S30.T30STD.2020287T111021.v2.0",
+        "HLS.S30.T29SQU.2020287T111021.v2.0",
+        "HLS.S30.T30STC.2020287T111021.v2.0",
+        "HLS.S30.T29SQT.2020287T111021.v2.0",
+        "HLS.S30.T29SPT.2020287T111021.v2.0",
+        "HLS.S30.T29SNT.2020287T111021.v2.0",
+        "HLS.S30.T30STB.2020287T111021.v2.0",
+        "HLS.S30.T29SQS.2020287T111021.v2.0",
+        "HLS.S30.T29SPS.2020287T111021.v2.0",
+        "HLS.S30.T29SNS.2020287T111021.v2.0",
+        "HLS.S30.T30STA.2020287T111021.v2.0",
+        "HLS.S30.T29SMS.2020287T111021.v2.0",
+        "HLS.S30.T29SQR.2020287T111021.v2.0",
+        "HLS.S30.T29SPR.2020287T111021.v2.0",
+        "HLS.S30.T29SNR.2020287T111021.v2.0",
+        "HLS.S30.T29SMR.2020287T111021.v2.0",
+        "HLS.S30.T29RQQ.2020287T111021.v2.0",
+        "HLS.S30.T29RPQ.2020287T111021.v2.0",
+        "HLS.S30.T29RNQ.2020287T111021.v2.0",
+        "HLS.S30.T29RMQ.2020287T111021.v2.0",
+        "HLS.S30.T29RQP.2020287T111021.v2.0",
+        "HLS.S30.T29RPP.2020287T111021.v2.0",
+        "HLS.S30.T29RNP.2020287T111021.v2.0",
+        "HLS.S30.T29RMP.2020287T111021.v2.0",
+        "HLS.S30.T29RQN.2020287T111021.v2.0",
+        "HLS.S30.T29RPN.2020287T111021.v2.0",
+        "HLS.S30.T29RNN.2020287T111021.v2.0",
+        "HLS.S30.T29RMN.2020287T111021.v2.0",
+        "HLS.S30.T29RPM.2020287T111021.v2.0",
+        "HLS.S30.T29RNM.2020287T111021.v2.0",
+        "HLS.S30.T29RMM.2020287T111021.v2.0"
+      ],
+      "safe_request_body": {
+        "collections": [
+          "HLSS30_2.0"
+        ],
+        "datetime": "2020-10-13T10:00:00Z/2020-10-13T12:00:00Z",
+        "intersects": {
+          "coordinates": [
+            [
+              [
+                -9.419182548522949,
+                28.510299911499022
+              ],
+              [
+                -5.465312232971192,
+                28.510299911499022
+              ],
+              [
+                -5.465312232971192,
+                35.32742477416992
+              ],
+              [
+                -9.419182548522949,
+                35.32742477416992
+              ],
+              [
+                -9.419182548522949,
+                28.510299911499022
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "limit": 1000
+      },
+      "status_code": 200
+    }
+  ]
+}

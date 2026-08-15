@@ -192,6 +192,93 @@ def build_discovery_plan(sample: pd.DataFrame, contract: dict[str, Any], catalog
     }
 
 
+def build_bbox_discovery_plan(
+    sample: pd.DataFrame, contract: dict[str, Any], catalog: dict[str, Any]
+) -> dict[str, Any]:
+    """Build supported BBox groups while retaining exact row-local predicates.
+
+    CMR-STAC's observed MultiPoint behavior requires every separated point to
+    intersect one granule. A bounding box is deliberately only a discovery
+    superset; :func:`records_for_observation` restores exact Point and time
+    semantics before candidates can reach scientific selection.
+    """
+
+    required = {
+        "source_row_id",
+        "year",
+        "spatial_group",
+        "target_date",
+        "latitude",
+        "longitude",
+        "s30_candidates",
+        "l30_candidates",
+    }
+    if not required.issubset(sample.columns):
+        raise ValueError(f"Step 5 sample lacks BBox planning fields: {sorted(required - set(sample.columns))}")
+    lookback = int(contract["lookback_window_days"])
+    page_size = int(catalog["grouped_page_size"])
+    padding = float(catalog.get("bbox_padding_degrees", 0.0001))
+    groups: list[dict[str, Any]] = []
+    for (year, spatial_group), rows in sample.groupby(["year", "spatial_group"], sort=True):
+        coordinates = [(float(row.longitude), float(row.latitude)) for row in rows.itertuples()]
+        if any(not (-180 <= lon <= 180 and -90 <= lat <= 90) for lon, lat in coordinates):
+            raise ValueError(f"Invalid longitude/latitude in {spatial_group}")
+        west = min(lon for lon, _ in coordinates) - padding
+        east = max(lon for lon, _ in coordinates) + padding
+        south = min(lat for _, lat in coordinates) - padding
+        north = max(lat for _, lat in coordinates) + padding
+        start = min(pd.Timestamp(value).date() - timedelta(days=lookback) for value in rows.target_date)
+        end = max(pd.Timestamp(value).date() for value in rows.target_date)
+        query = {
+            "collections": list(catalog["collections"]),
+            "bbox": [west, south, east, north],
+            "datetime": (
+                f"{datetime.combine(start, dt_time.min, timezone.utc).isoformat()}/"
+                f"{datetime.combine(end, dt_time.min, timezone.utc).isoformat()}"
+            ),
+            "limit": page_size,
+        }
+        estimated_items = int(rows["s30_candidates"].sum() + rows["l30_candidates"].sum())
+        safe_group = "".join(char if char.isalnum() or char in "-_" else "_" for char in str(spatial_group))
+        groups.append(
+            {
+                "group_id": f"year_{int(year)}_spatial_{safe_group}",
+                "target_year": int(year),
+                "spatial_group": str(spatial_group),
+                "source_row_count": int(len(rows)),
+                "source_row_ids": sorted(int(value) for value in rows.source_row_id.unique()),
+                "unique_point_count": len(set(coordinates)),
+                "longitude_min": min(lon for lon, _ in coordinates),
+                "longitude_max": max(lon for lon, _ in coordinates),
+                "latitude_min": min(lat for _, lat in coordinates),
+                "latitude_max": max(lat for _, lat in coordinates),
+                "geometry_type": "BBox",
+                "query_start": start.isoformat(),
+                "query_end_exclusive": end.isoformat(),
+                "estimated_catalog_items": estimated_items,
+                "estimated_requests": max(1, math.ceil(estimated_items / page_size)),
+                "query": query,
+                "query_hash": _group_hash(query),
+            }
+        )
+    old_requests = int(len(sample))
+    estimated_requests = int(sum(group["estimated_requests"] for group in groups))
+    return {
+        "schema_version": GROUP_CACHE_SCHEMA_VERSION,
+        "strategy": "year-by-spatial-group BBox discovery superset with exact local point and row-window filtering",
+        "scientific_selector_changed": False,
+        "sample_rows": int(len(sample)),
+        "unique_source_rows": int(sample.source_row_id.nunique()),
+        "old_per_row_expected_requests": old_requests,
+        "new_grouped_expected_requests": estimated_requests,
+        "root_group_count": len(groups),
+        "estimated_request_reduction_count": old_requests - estimated_requests,
+        "estimated_request_reduction_fraction": 1.0 - estimated_requests / old_requests,
+        "page_size": page_size,
+        "groups": groups,
+    }
+
+
 def _sanitize_feature(feature: dict[str, Any], endpoint: str, contract: dict[str, Any]) -> dict[str, Any]:
     candidate = parse_cmr_feature(feature, endpoint, contract)
     record = candidate_to_record(candidate)
@@ -378,6 +465,7 @@ def materialize_row_caches(
     """Build deterministic per-row caches consumed by the existing raster runner."""
 
     group_records: dict[int, list[dict[str, Any]]] = {}
+    row_group_records: dict[int, list[dict[str, Any]]] = {}
     for group in plan["groups"]:
         manifest_path = group_cache_root / group["group_id"] / "manifest.json"
         if not manifest_path.exists():
@@ -385,13 +473,22 @@ def materialize_row_caches(
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if manifest["query_hash"] != group["query_hash"] or not manifest.get("complete"):
             raise ValueError("Grouped CMR manifest failed identity validation")
-        group_records[int(group["target_year"])] = manifest["records"]
+        if "source_row_ids" in group:
+            for source_row_id in group["source_row_ids"]:
+                row_group_records[int(source_row_id)] = manifest["records"]
+        else:
+            group_records[int(group["target_year"])] = manifest["records"]
     counts: list[int] = []
     for row in sample.sort_values("source_row_id").to_dict("records"):
         observation = Observation(
             int(row["source_row_id"]), float(row["latitude"]), float(row["longitude"]), str(row["target_date"])
         )
-        candidates = records_for_observation(group_records[int(row["year"])], observation, contract)
+        records_for_group = (
+            row_group_records[observation.source_row_id]
+            if row_group_records
+            else group_records[int(row["year"])]
+        )
+        candidates = records_for_observation(records_for_group, observation, contract)
         records = [candidate_to_record(candidate) for candidate in candidates]
         path = row_cache_path(observation, row_cache_root)
         atomic_json(
@@ -402,7 +499,7 @@ def materialize_row_caches(
                 "latitude": observation.latitude,
                 "longitude": observation.longitude,
                 "contract_version": int(contract["contract_version"]),
-                "discovery_strategy": "grouped_annual_multipoint_exact_local_filter",
+                "discovery_strategy": str(plan["strategy"]),
                 "candidates": records,
             },
         )

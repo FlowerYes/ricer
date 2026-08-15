@@ -1,0 +1,48 @@
+step_version: 5C
+status: diagnostic_only_no_raster_access
+source_parquet: fire_dataset_v1.0.0.parquet
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+eo_contract: configs/eo_contract_v1.yaml
+step5_sample: artifacts/step5_fmask_sample.csv
+primary_split: artifacts/splits/spatiotemporal_primary.csv
+
+catalog:
+  endpoint: https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+  native_endpoint: https://cmr.earthdata.nasa.gov/search
+  client_id: wildfire-prithvi-step5c
+  collections: [HLSS30_2.0, HLSL30_2.0]
+  request_timeout_seconds: 60
+  max_retries: 4
+  grouped_page_size: 1000
+  minimum_seconds_between_grouped_requests: 10.0
+  bbox_padding_degrees: 0.0001
+  repaired_cache_directory: artifacts/step5c_repaired_year_spatial_group_cache
+  reference_cache_directory: artifacts/step5c_reference_point_cache
+  fixture_cache_directory: artifacts/step5c_fixture_point_cache
+
+pilot:
+  spatial_groups: [station_04, station_08, station_12, station_25]
+  rows_per_spatial_group: 6
+  reference_rows_per_spatial_group: 2
+  deterministic_seed: step5c-bbox-pilot-v1
+
+inputs:
+  step3_acquisitions: artifacts/eo_smoke_acquisitions.csv
+  step3_manifest: artifacts/eo_smoke_manifest.csv
+  step4_frames: artifacts/step4_temporal_frames.csv
+  initial_query_probe: artifacts/step5c_initial_query_probe.json
+  spatial_probe: artifacts/step5c_spatial_probe.json
+  invalid_group_plan: artifacts/step5_grouped_discovery_plan.json
+  invalid_group_validation: artifacts/step5_grouped_discovery_validation.json
+
+outputs:
+  known_good_granules: artifacts/step5c_known_good_granules.csv
+  collection_identity: artifacts/step5c_collection_identity.json
+  query_ladder: artifacts/step5c_query_ladder.csv
+  geometry_temporal_audit: artifacts/step5c_geometry_temporal_audit.json
+  repaired_plan: artifacts/step5c_repaired_discovery_plan.json
+  step4_regression: artifacts/step5c_step4_candidate_regression.csv
+  equivalence: artifacts/step5c_candidate_equivalence.csv
+  tiny_pilot: artifacts/step5c_tiny_discovery_pilot.csv
+  validation: artifacts/step5c_repaired_cache_validation.json
+  request_metrics: artifacts/step5c_request_metrics.json

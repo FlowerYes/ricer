@@ -329,7 +329,7 @@ def test_grouped_zero_result_mismatch_is_a_hard_scientific_gate() -> None:
     metrics = json.loads(
         (ROOT / "artifacts/step5_grouped_discovery_metrics.json").read_text()
     )
-    assert validation["status"] == "invalid_zero_result_mismatch"
+    assert validation["status"] == "INVALID_QUERY_SEMANTICS"
     assert validation["step4_expected_candidate_rows_with_reuse"] == 10021
     assert validation["grouped_candidate_rows_with_reuse"] == 0
     assert set(validation["group_record_counts"].values()) == {0}

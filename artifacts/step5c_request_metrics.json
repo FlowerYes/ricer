@@ -1,0 +1,117 @@
+{
+  "current_run": {
+    "backoff_seconds": 0.0,
+    "cache_hit_groups": 25,
+    "cache_miss_groups": 4,
+    "http_429_count": 0,
+    "page_count": 8,
+    "request_count": 8,
+    "retry_count": 0,
+    "successful_request_count": 8,
+    "throttle_wait_seconds": 69.99438658601139
+  },
+  "group_timings": [
+    {
+      "elapsed_seconds": 0.0001101950037991628,
+      "group_id": "year_2013_spatial_station_04",
+      "record_count": 16
+    },
+    {
+      "elapsed_seconds": 3.908699727617204e-05,
+      "group_id": "year_2013_spatial_station_08",
+      "record_count": 3
+    },
+    {
+      "elapsed_seconds": 6.11080031376332e-05,
+      "group_id": "year_2014_spatial_station_08",
+      "record_count": 12
+    },
+    {
+      "elapsed_seconds": 0.00029348999669309705,
+      "group_id": "year_2014_spatial_station_12",
+      "record_count": 62
+    },
+    {
+      "elapsed_seconds": 0.00010808499791892245,
+      "group_id": "year_2014_spatial_station_25",
+      "record_count": 24
+    },
+    {
+      "elapsed_seconds": 8.597799751441926e-05,
+      "group_id": "year_2015_spatial_station_04",
+      "record_count": 20
+    },
+    {
+      "elapsed_seconds": 3.822000144282356e-05,
+      "group_id": "year_2015_spatial_station_08",
+      "record_count": 5
+    },
+    {
+      "elapsed_seconds": 9.106699872063473e-05,
+      "group_id": "year_2015_spatial_station_12",
+      "record_count": 17
+    },
+    {
+      "elapsed_seconds": 9.037300333147869e-05,
+      "group_id": "year_2016_spatial_station_12",
+      "record_count": 21
+    },
+    {
+      "elapsed_seconds": 0.00017367400141665712,
+      "group_id": "year_2017_spatial_station_08",
+      "record_count": 43
+    },
+    {
+      "elapsed_seconds": 0.0001057010013028048,
+      "group_id": "year_2017_spatial_station_25",
+      "record_count": 27
+    },
+    {
+      "elapsed_seconds": 0.00022956199973123148,
+      "group_id": "year_2018_spatial_station_04",
+      "record_count": 39
+    },
+    {
+      "elapsed_seconds": 0.051470770995365456,
+      "group_id": "year_2018_spatial_station_25",
+      "record_count": 69
+    },
+    {
+      "elapsed_seconds": 0.0002448899977025576,
+      "group_id": "year_2020_spatial_station_04",
+      "record_count": 28
+    },
+    {
+      "elapsed_seconds": 0.0007537260025856085,
+      "group_id": "year_2020_spatial_station_08",
+      "record_count": 188
+    },
+    {
+      "elapsed_seconds": 0.0002671250040293671,
+      "group_id": "year_2020_spatial_station_12",
+      "record_count": 62
+    },
+    {
+      "elapsed_seconds": 0.0022061720010242425,
+      "group_id": "year_2020_spatial_station_25",
+      "record_count": 552
+    }
+  ],
+  "http_status_summary": {
+    "200": 146,
+    "400": 3,
+    "429": 0
+  },
+  "prior_diagnostic_requests": {
+    "stages": {
+      "first_year_spatial_run_with_product_id_time_fixture_bug": 56,
+      "initial_identity_ladder_and_spatial_diagnostics": 19,
+      "stopped_all_year_bbox_fixture_and_page_requests": 66
+    },
+    "status_200": 138,
+    "status_400": 3,
+    "status_429": 0,
+    "total": 141
+  },
+  "total_request_count": 149
+}
