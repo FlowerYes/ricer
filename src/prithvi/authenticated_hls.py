@@ -15,7 +15,7 @@ import random
 import stat
 import tempfile
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time as dt_time, timedelta, timezone
 from pathlib import Path
@@ -106,6 +106,8 @@ class AssetReadMetrics:
     bytes_returned_to_rasterio: int = 0
     range_cache_hits: int = 0
     range_cache_misses: int = 0
+    persistent_cache_hit: bool = False
+    persistent_cache_miss: bool = False
 
 
 @dataclass(frozen=True)
@@ -602,9 +604,42 @@ def evaluate_candidate(
         "cache_type": str(retrieval_config["fsspec_cache_type"]),
     }
     size = int(contract["chip_height"])
-    fmask, transform, crs, fmask_metrics = read_remote_window(
-        filesystem, candidate.assets["Fmask"], observation, size, int(contract["qa_policy"]["fill_value"]), **kwargs
-    )
+    cache_directory = retrieval_config.get("fmask_window_cache_directory")
+    cache_path = None
+    if cache_directory:
+        cache_path = Path(str(cache_directory)) / f"{stable_provenance_key(candidate, observation, int(contract['contract_version']))}.npz"
+    if cache_path is not None and cache_path.exists():
+        cache_started = time.perf_counter()
+        with np.load(cache_path, allow_pickle=False) as cached:
+            fmask = cached["fmask"]
+            transform = Affine(*cached["transform"].astype(float).tolist())
+            crs = rasterio.crs.CRS.from_string(str(cached["crs"].item()))
+        if fmask.shape != (size, size) or fmask.dtype != np.uint8:
+            raise ValueError("Persistent Fmask cache failed shape/dtype validation")
+        fmask_metrics = AssetReadMetrics(
+            time.perf_counter() - cache_started,
+            0,
+            size,
+            size,
+            bytes_returned_to_rasterio=int(fmask.nbytes),
+            persistent_cache_hit=True,
+        )
+    else:
+        fmask, transform, crs, fmask_metrics = read_remote_window(
+            filesystem, candidate.assets["Fmask"], observation, size, int(contract["qa_policy"]["fill_value"]), **kwargs
+        )
+        fmask_metrics = replace(fmask_metrics, persistent_cache_miss=cache_path is not None)
+        if cache_path is not None:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = cache_path.with_suffix(cache_path.suffix + ".tmp")
+            with temporary.open("wb") as handle:
+                np.savez_compressed(
+                    handle,
+                    fmask=fmask.astype(np.uint8, copy=False),
+                    transform=np.asarray(tuple(transform)[:6], dtype=np.float64),
+                    crs=np.asarray(crs.to_string()),
+                )
+            temporary.replace(cache_path)
     qa_started = time.perf_counter()
     preliminary, _ = fmask_statistics(fmask, fill_value=int(contract["qa_policy"]["fill_value"]))
     qa_seconds = time.perf_counter() - qa_started

@@ -1,315 +1,314 @@
-# Step 5 — Authenticated Fmask pilot (grouped CMR response failed validation)
+# Step 5 — Authenticated pixel-level Fmask pilot
 
 ## Executive summary
 
-Earthdata authentication previously succeeded non-persistently, and a real protected
-HLS Fmask window plus all six matching 224×224 band windows were retrieved
-successfully. This continuation replaced the one-query-per-row catalog design with
-eight resumable annual MultiPoint groups. Offline planning reduced expected catalog
-requests from 480 to 13 (97.29%). Exact per-row point-footprint intersection and
-`[D-90,D)` filtering occur locally before the unchanged selector, so eligibility is
-not broadened.
+Earthdata authentication succeeded non-persistently. The repaired, Step-5C-validated
+target-year × spatial-group BBox discovery completed for all 480 frozen TRAIN rows,
+then exact local Point/`[D-90,D)` filtering restored the scientific query. The
+population pass made real authenticated 224×224 HLS Fmask reads only until each
+deterministic T4 outcome was fixed; the separate bounded pilot performed all six-band
+reads and full spectral/grid validation.
 
-After the cooldown, the two required single-request probes returned HTTP 200 in 1.219
-and 1.850 seconds, with exactly 10 seconds between them. Neither exposed a
-`Retry-After` or rate-limit header, and both returned zero results. The grouped job
-then resumed with those two results cached and made six new sequential requests at a
-10-second minimum cadence. All six returned 200, with zero 429s and zero retries.
+- Step 4 proxy T4 coverage: **68.36%**
+- Step 5 design-weighted Fmask-qualified T4 coverage: **74.25%**
+- absolute difference: **+5.89 percentage points**
+- relative difference: **+8.61%**
+- unweighted bounded-sample result: **343/480 (71.46%)**
+- approximate weighted 95% interval: **[69.81%, 78.24%]**
+- proxy/Fmask agreement across 4,774 operationally evaluated candidates: **78.74%**
+- fire minus background weighted coverage: **+1.77 percentage points**
+- full-chip/Prithvi pilot: **48 rows, 192-D**
+- EO contract decision: **APPROVED**
 
-All eight annual groups nevertheless returned zero records, contradicting 10,021
-S30/L30 candidates preserved in the Step 4 sample columns. The empty response was
-therefore rejected by a scientific validation gate rather than interpreted as
-archive absence. Catalog access stopped without starting Fmask retrieval.
-
-Consequently, none of the 480 frozen TRAIN rows has a complete CMR-discovered
-candidate set. Proxy error rates, real T4 coverage, availability bias, the 32–64 row
-embedding pilot, and a final EO contract decision cannot be produced without
-fabricating missing evidence. Step 5 is not complete, `eo_contract_v1` is unchanged,
-and Step 6 has not started.
+The 480 rows are a bounded, stratified validation sample; these estimates are not
+exact outcomes for all 934,586 source rows.
 
 ## Authentication status
 
-**Earthdata authentication: SUCCESS.** The official Earthaccess environment strategy
-was used with `persist=False`. No `.netrc` was created, no credential was written to a
-project file, and no token, cookie, authorization header, or sensitive URL was
-logged. The transient environment was cleared after the final attempt. The temporary
-mode-0600 GDAL header file was deleted; zero Step-5 header files remained in `/tmp`.
+**Earthdata authentication: SUCCESS.** Earthaccess used an in-memory environment
+strategy with `persist=False`. No `.netrc`, project credential file, token, cookie,
+authorization header, or sensitive signed URL was retained. The temporary mode-0600
+GDAL header file was removed after each authenticated process.
 
 ## 480-row sample design
 
-The existing deterministic sample remains unchanged and contains only primary-TRAIN
-rows:
-
-- 480 rows and 480 unique source IDs;
-- 253 controls and 227 fire rows;
-- all years 2013–2020, all four seasons, and all 20 spatial groups;
-- 209 L30-dominant, 74 transition, and 197 S30-available rows;
-- 295 Step-4 proxy-qualified and 185 proxy-rejected rows;
-- SHA-256 `002b0521e1134d0589ed9ccaa39144f26122be03adfbf1687a459c5554b44696`.
-
-The immutable source SHA-256 was reverified as
+The unchanged deterministic sample has 480 unique primary-TRAIN rows: 227
+fire and 253 background rows, all years 2013–2020,
+all seasons, 20 spatial groups, all three frozen sensor eras, and both Step-4 proxy
+outcomes. The immutable source SHA-256 remained
 `266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e`.
-`configs/eo_contract_v1.yaml` still parses with the frozen policy.
 
 ## NASA access behavior
 
-Protected LP DAAC asset access succeeded. Public CMR STAC was no longer rate-limited
-in this continuation, but returned scientifically inconsistent empty results. The
-replacement design uses one reusable session, one worker, ten seconds between grouped
-requests, 1,000-item pages, page-level atomic checkpoints,
-exponential backoff with jitter, bounded retries, and stable non-secret metadata.
-There are eight annual groups; each query is limited to that year's sample points and
-the union of their frozen lookback intervals. No identity or endpoint was rotated.
-
-## Old versus grouped CMR request estimate
-
-| Design | Expected requests | Immediate root groups | Estimated reduction |
-|---|---:|---:|---:|
-| Independent row searches | 480 | 480 | — |
-| Annual MultiPoint groups with pagination | 13 | 8 | 467 requests / 97.29% |
-
-The estimate was calculated and saved before contacting CMR. The service returned one
-empty page for each group. Those pages are cached but invalid for scientific use.
+The full repaired cache completed 139/139
+groups and materialized 480 exact row caches.
+It used one worker, a reusable session, atomic resumable pages, stable public metadata,
+and a 10-second minimum request cadence. No endpoint or identity rotation occurred.
 
 ## HTTP 429/backoff statistics
 
-| Attempt | Requests | HTTP 429 | Retries | Pages | Backoff |
-|---|---:|---:|---:|---:|---:|
-| Initial conservative attempt | 6 | 6 | 6 | 0 | about 32.89 s |
-| Final cooldown attempt | 8 | 8 | 8 | 0 | 93.8716 s |
-| Grouped-design attempt | 8 | 8 | 8 | 0 | 93.4280 s |
-| Cooldown probes | 2 | 0 | 0 | 2 empty | 10.0000 s cadence wait |
-| Resumed uncached groups | 6 | 0 | 0 | 6 empty | 49.9962 s throttle wait |
-| Earlier attempts only | 22 | 22 | 22 | 0 | about 220.19 s backoff |
-
-Both probes used one worker, no concurrency, and no automatic retry. Probe 1 had
-status 200, 1.219-second latency, and zero results; probe 2 had status 200,
-1.850-second latency, and zero results. `Retry-After` and relevant rate-limit headers
-were absent in both. The completed grouped run recorded eight cached groups, six new
-successful requests, zero new 429s, zero retries, and zero candidates. A validation
-artifact records the contradiction with the 10,021 Step 4 candidates.
+The full repaired run made 441 requests / 441
+pages, with **0 HTTP 429 responses**, **0
+retries**, 0.000s backoff, and
+4397.369s deliberate throttle wait.
 
 ## Actual local Fmask method
 
-The protected-read validation used native GDAL `/vsicurl` byte ranges with a
-short-lived authorization-header file outside the project. Fmask was read first on
-the frozen native 224×224 grid. Fill=255 and HLS Fmask bits 0–4 were rejected; bit-5
-water remained allowed. Spectral nodata was combined with Fmask validity, and the
-unchanged acceptance thresholds were valid fraction ≥0.90 and cloud fraction ≤0.10.
-
-One previously documented stable S30 product for TRAIN source row 591083 was used
-only to validate the protected pixel path without issuing another catalog lookup. It
-returned a 6×224×224 chip, valid fraction 1.0, cloud fraction 0.0, and an accepted QA
-decision. This is a systems measurement, not a 480-row study result.
+Each relevant candidate used an authenticated native-grid 224×224 Fmask COG window.
+Fill=255 and bits 0–4 (cirrus, cloud, adjacent, shadow, snow/ice) were rejected; water
+bit 5 remained eligible. The frozen limits were valid fraction ≥0.90 and local cloud
+fraction ≤0.10, with identical logic for both labels and both sensors. Evaluation
+stopped only when later candidates could no longer change the deterministic T4 result.
+The full-chip pilot then required all six canonical bands, shared native grid, and
+spectral non-nodata validity under the unchanged v1 contract.
 
 ## Proxy vs Fmask comparison
 
-Not measured. Candidate discovery failed before any frozen-sample row could be
-compared. The output placeholder contains zero rows.
+| Proxy | Fmask ACCEPT | Fmask REJECT |
+|---|---|---|
+| ACCEPT | 1388 | 384 |
+| REJECT | 631 | 2371 |
 
 ## Proxy agreement rate
 
-Not measured; no valid comparison denominator exists.
+**78.74%** across 4,774 comparable candidate frames.
 
 ## Proxy false-accept rate
 
-Not measured; no valid comparison denominator exists.
+**21.67%** among proxy-accepted evaluated frames.
 
 ## Proxy false-reject rate
 
-Not measured; no valid comparison denominator exists.
+**21.02%** among proxy-rejected evaluated frames.
+Granule/local cloud Pearson and Spearman correlations were
+0.768 and 0.781;
+granule cloud metadata remains a planning proxy, not truth.
 
 ## Step 4 proxy T4 coverage
 
-**68.36%.** This remains a granule-cloud metadata planning estimate for the Step 4
-1,002-row TRAIN study.
+**68.36%.**
 
 ## Step 5 actual Fmask T4 coverage
 
-Not measured. The requested absolute and relative differences from 68.36% therefore
-cannot be calculated.
+**74.25% design-weighted** and **71.46%
+unweighted (343/480)**. The weighted estimate
+restores the Step-4 1,002-row design-stratum mixture after deliberate oversampling of
+proxy-rejected cases.
 
 ## Statistical uncertainty
 
-No interval is reported because zero of the 480 rows has a complete actual-Fmask
-outcome. An interval around a fabricated or partial denominator would be misleading.
+Approximate weighted Wilson 95% interval: **[69.81%, 78.24%]**;
+Kish effective sample size 411.2. It quantifies bounded-sample
+uncertainty, not archive-wide certainty.
 
 ## Coverage by target class
 
-Not measured. The planned denominators are 253 background and 227 fire rows; no
-class-level actual-Fmask numerator exists.
+| value | sample_rows | t4_successes | weighted coverage | 95% CI |
+|---|---|---|---|---|
+| 0 | 253 | 177 | 73.49% | [67.24%, 78.92%] |
+| 1 | 227 | 166 | 75.26% | [68.82%, 80.75%] |
+
+Fire minus background weighted coverage is **+1.77 percentage points**.
+This is the measured class-retention difference; no target-specific correction was applied.
 
 ## Coverage by year
 
-Not measured. Every year from 2013 through 2020 is represented in the sample.
+| value | sample_rows | t4_successes | weighted coverage | 95% CI |
+|---|---|---|---|---|
+| 2013 | 68 | 29 | 32.71% | [22.20%, 45.30%] |
+| 2014 | 76 | 45 | 53.54% | [41.81%, 64.89%] |
+| 2015 | 75 | 36 | 42.03% | [31.12%, 53.79%] |
+| 2016 | 64 | 49 | 77.82% | [65.11%, 86.83%] |
+| 2017 | 55 | 51 | 96.83% | [87.42%, 99.26%] |
+| 2018 | 52 | 46 | 92.50% | [81.08%, 97.26%] |
+| 2019 | 42 | 41 | 99.20% | [89.92%, 99.94%] |
+| 2020 | 48 | 46 | 98.52% | [89.43%, 99.81%] |
 
 ## Coverage by season
 
-Not measured. Autumn/spring/summer/winter denominators are 123/120/123/114.
+| value | sample_rows | t4_successes | weighted coverage | 95% CI |
+|---|---|---|---|---|
+| autumn | 123 | 97 | 81.98% | [73.55%, 88.16%] |
+| spring | 120 | 79 | 65.75% | [56.13%, 74.22%] |
+| summer | 123 | 88 | 75.06% | [66.04%, 82.32%] |
+| winter | 114 | 79 | 73.98% | [64.50%, 81.64%] |
 
 ## Coverage by spatial group
 
-Not measured. All 20 primary-TRAIN spatial groups are represented.
+| value | sample_rows | t4_successes | weighted coverage | 95% CI |
+|---|---|---|---|---|
+| station_00 | 25 | 14 | 58.02% | [37.35%, 76.22%] |
+| station_01 | 11 | 11 | 100.00% | [72.64%, 100.00%] |
+| station_02 | 14 | 10 | 76.86% | [47.61%, 92.39%] |
+| station_04 | 40 | 36 | 92.07% | [78.22%, 97.40%] |
+| station_08 | 23 | 18 | 76.30% | [54.70%, 89.56%] |
+| station_10 | 27 | 21 | 75.60% | [55.99%, 88.29%] |
+| station_11 | 33 | 27 | 83.85% | [66.66%, 93.09%] |
+| station_12 | 33 | 24 | 74.88% | [56.72%, 87.14%] |
+| station_13 | 5 | 2 | 30.68% | [6.93%, 72.44%] |
+| station_14 | 27 | 24 | 90.49% | [72.11%, 97.22%] |
+| station_15 | 25 | 18 | 74.54% | [53.29%, 88.26%] |
+| station_16 | 34 | 18 | 52.44% | [34.83%, 69.47%] |
+| station_19 | 19 | 12 | 63.13% | [39.39%, 81.85%] |
+| station_20 | 30 | 24 | 84.42% | [66.74%, 93.60%] |
+| station_21 | 20 | 9 | 52.74% | [30.61%, 73.85%] |
+| station_23 | 6 | 3 | 37.38% | [10.71%, 74.82%] |
+| station_25 | 22 | 14 | 72.73% | [50.30%, 87.54%] |
+| station_26 | 30 | 20 | 69.93% | [50.56%, 84.09%] |
+| station_27 | 34 | 20 | 61.31% | [43.31%, 76.67%] |
+| station_28 | 22 | 18 | 88.26% | [66.84%, 96.56%] |
 
 ## Coverage by sensor era
 
-Not measured. L30-dominant/transition/S30-available denominators are 209/74/197.
+| value | sample_rows | t4_successes | weighted coverage | 95% CI |
+|---|---|---|---|---|
+| l30_dominant | 209 | 107 | 43.58% | [36.66%, 50.77%] |
+| s30_available | 197 | 184 | 96.84% | [93.10%, 98.58%] |
+| transition | 74 | 52 | 71.73% | [59.62%, 81.34%] |
 
 ## S30/L30 usage
 
-Not measured. The frozen S30-first/L30-fallback selector remains implemented and
-unit-tested, but it cannot run without catalog candidates.
+Among 343 successful sample rows: S30-only=207,
+L30-only=107, mixed=29;
+136 (39.65%) required L30 fallback. Unavailable
+rows=137. Selection remained S30-first with L30 used
+only to fill an incomplete stack.
 
 ## Sensor-era confounding assessment
 
-Step 4's proxy evidence still flags a substantial year/sensor-era gradient. Actual
-Fmask did not supply enough observations to confirm, attenuate, or amplify it. Sensor
-era remains a likely unresolved confound.
+The weighted era coverage range is **53.25 percentage points**. This is
+direct evidence that acquisition era must remain an explicit cohort descriptor and
+potential confound in future EO modeling; it was not corrected through labels or QA.
 
 ## Catalog latency
 
-The two controlled probe latencies were 1.219 and 1.850 seconds. The six remaining
-requests succeeded, but their pages were empty and the complete response set failed
-scientific validation; it is therefore not a valid discovery-throughput benchmark.
+Controlled Step-5C catalog requests with recorded numeric timings: median 0.650s; p90 0.928s; p95 0.952s.
+The full cache's dominant intentional overhead was the 10-second cadence
+(4397.4s total). All 480 population rows were
+metadata-cache hits, so their row-level catalog query latency was zero.
 
 ## Raster retrieval latency
 
-For the single protected systems validation, Fmask took 4.281 seconds and the
-two-worker six-band phase took 13.235 seconds. Total window-to-chip wall time was
-17.517 seconds. Approximate host-interface receive traffic was 2,270,631 bytes. One
-frame is insufficient for median, p90, or p95 population estimates.
+Population Fmask per-row: median 29.291s; p90
+65.066s; p95 85.747s.
+Bounded full-chip Fmask: median 0.002s; p90 0.002s; p95 0.002s.
+Bounded six-band reads: median 50.013s; p90 52.381s; p95 52.930s.
 
 ## QA latency
 
-Instrumented in the runner, but no frozen-sample latency distribution exists. The
-single check was negligible relative to network reads and is not promoted to a
-population statistic.
+Population per-row QA: median 0.002464s; p90
+0.005540s; p95 0.006898s.
 
 ## Preprocessing latency
 
-Not measured for a complete T4 sequence.
+median 0.035s; p90 0.057s; p95 0.058s across 48 T4 rows.
 
 ## Prithvi latency
 
-Not measured in Step 5 because no CMR-discovered row reached T4.
+median 0.003s; p90 0.003s; p95 0.003s end-to-end frozen encoder inference per T4 row.
+Embedding serialization took 0.001s.
 
 ## Cache behavior
 
-All eight grouped pages were cached with zero granule records; two were probe cache
-hits and six were cache misses. Because this contradicts Step 4, the runner now
-requires a separate `validated` grouped-discovery artifact before authentication or
-Fmask work and refuses these caches. The
-The implementation writes each successful page atomically, resumes from the saved
-pagination position, consolidates stable product/collection/time/geometry/asset
-identity, rejects temporary or sensitive asset URLs, and deterministically generates
-the existing per-row cache format after all eight groups complete. Cache determinism,
-stable HLS tile identity, and grouped-versus-independent local filtering are tested.
+Population metadata cache: 480 hits,
+0 misses. Persistent Fmask window cache:
+0 hits and
+4774 misses. Fmask window traffic was
+254.85 MiB; bounded full-chip traffic
+was 422.37 MiB.
+Stable product IDs and checksums, rather than signed URLs, anchor reproducibility.
 
 ## Original storage estimate
 
-Step 4 estimated approximately 607 GB for compressed permanent chips across the
-projected EO-served primary-TRAIN cohort. A raw per-row six-band-plus-Fmask T4 layout
-would be about 898 GB. These remain planning estimates, not measured Step 5 totals.
+Step 4 estimated **565.02 GiB**
+(approximately 607 GB decimal) for a permanent raster cache.
 
 ## Revised storage estimates
 
-| Strategy | Permanent storage | Peak working storage | Network/recompute implication |
-|---|---:|---:|---|
-| A — naive permanent raster cache | about 898 GB raw | about 898 GB | one retrieval, highest permanence |
-| B — compressed chip cache | about 607 GB planning baseline | about 607 GB | one retrieval; compression assumptions remain unvalidated |
-| C — temporary rasters + permanent embeddings | about 264 MB embedding payload plus provenance | bounded T4 workspace | raster retrieval repeats if provenance must be reverified |
-| D — shared acquisition/tile cache | unknown until reuse is measured | policy-dependent | can reduce transfer and files when windows share blocks |
-| E — bounded LRU + remote windows | bounded configurable cache plus about 264 MB embeddings | cache limit | lowest permanent disk, potentially repeated network cost |
+| strategy | estimated_permanent_bytes | estimated_peak_working_bytes | estimated_initial_network_bytes | estimated_files |
+|---|---|---|---|---|
+| A_naive_uncompressed_per_row_rasters | 899.15 GiB | 899.15 GiB | 3.11 TiB | 2960200 |
+| B_lossless_compressed_chip_cache | 610.94 GiB | 610.94 GiB | 3.11 TiB | 2960200 |
+| C_temporary_rasters_permanent_embeddings | 271.01 MiB | 1.69 MiB | 3.11 TiB | 1 |
+| D_shared_exact_product_window_cache | 610.94 GiB | 610.94 GiB | 3.11 TiB | 2960200 |
+| E_bounded_LRU_plus_embeddings | 271.01 MiB | 1.69 MiB | 3.11 TiB | 1 |
 
-The 607 GB estimate is clearly avoidable as permanent storage if validated embeddings
-and provenance are retained, but Step 5 cannot determine how pessimistic it is for
-network traffic or shared-block caching. A 192-D float32 embedding payload is 768
-bytes per row before Parquet/provenance overhead.
+Under observed compression, the original estimate is **realistic** for a
+permanent compressed-cache strategy (revised Strategy B
+610.94 GiB), but it is
+**avoidable as permanent storage** with verified temporary rasters plus permanent
+embeddings/provenance or a bounded LRU. Network retrieval and recomputation are only
+partially avoidable.
 
 ## Reuse opportunities
 
-Not measured for actual selected frames. The analysis code is ready to count product,
-date, tile, location, identical-center, overlapping-window, and nearby-window reuse,
-but no CMR candidate or selected-frame manifest was produced.
+The 480-row selected manifest has 1372 frame requests,
+1248 unique granules, 111
+granules shared by multiple rows, 19
+approximate overlapping same-granule pairs, and 1029
+repeated centers. Across all primary-TRAIN rows, the cheap location-only analysis found
+476,959 unique centers among
+476,978 rows
+(0.00% exact-center reuse potential).
 
 ## End-to-end T4 pilot
 
-Not run. `artifacts/step5_t4_embeddings.parquet` is absent. The successful single
-frame cannot be hand-promoted into a deterministic 32–64 row T4 pilot.
+The deterministic pilot completed 48 TRAIN rows from source
+row through cached metadata, frozen Fmask T4 selection, four full six-band native chips,
+preprocessing, Tiny-TL inference, spatial-token mean pooling excluding CLS, and
+provenance serialization. It attempted 48
+rows and recorded 0 full-chip failures.
 
 ## Embedding validation
 
-No Step 5 embeddings exist, so 192-D finiteness, variance, distinctness, deterministic
-repeat inference, and source mapping cannot be claimed for this pilot.
+Output dimension=192; all finite=True;
+all row variances positive=True; unique
+embeddings=48/48;
+repeat max absolute difference=0.
+No label was passed into retrieval, preprocessing, or encoder inference, and no
+separability or classifier metric was computed.
 
 ## Reproducibility results
 
-Source/sample selection, Fmask decoding, and pure temporal selection are deterministic
-under tests. Scientific retrieval/selection/embedding reproducibility was not run
-because no successful T4 row exists.
+Repeated rows=8; product IDs, acquisition dates, frame order,
+QA selection, chip/Fmask checksums, and preprocessing all matched:
+True.
+Maximum repeat/stored embedding differences were
+0 and
+0.
 
 ## EO contract decision
 
-**Decision gate not reached.** None of APPROVED, APPROVED WITH MINOR REVISION, or NOT
-APPROVED is issued without the required 480-row actual-Fmask evidence. The v1 contract
-is unchanged and is not cleared for Step 6 by this run. The successful authenticated
-window shows no narrow contract defect and therefore does not justify a v1.1 change.
+**APPROVED.** The unchanged v1 policy produced a complete bounded Fmask study, at least 32 fully validated T4 rows, finite 192-D embeddings, and a successful repeat run. `configs/eo_contract_v1.yaml` was not modified.
 
 ## EO eligibility rule
 
-`configs/eo_eligibility_v1.yaml` defines the deterministic future rule. Eligibility
-requires the named split, valid coordinate/date, archive coverage, candidates within
-`[D-90,D)`, fixed S30 preference/L30 fallback, four distinct acquisitions separated
-by at least five days, required six bands plus Fmask on a shared grid, and the frozen
-QA thresholds. It never depends on `is_fire`, predictions, embeddings, or downstream
+`configs/eo_eligibility_v1.yaml` requires split membership, valid coordinates/date,
+archive coverage, strict pre-D timing, frozen sensor preference/fallback, frozen QA,
+four unique ≥5-day-spaced frames, all required assets on one grid, and chronological
+order. It forbids dependence on `is_fire`, predictions, embedding values, or downstream
 performance.
 
 ## Proposed matched Step 6 experiment
 
-Design only; not run. On one frozen EO-eligible manifest, compare Model A (approved
-tabular features → XGBoost), Model B (frozen 192-D Prithvi T4 embedding → XGBoost),
-and Model C (their combination → XGBoost), with identical rows and identical primary
-splits for A/B/C. Model D may be tabular-only on all leakage-safe rows to quantify the
-EO-eligibility cost, but is not a direct representation comparator.
+Design only; not run. Models A (approved tabular → XGBoost), B (frozen 192-D T4
+embedding → XGBoost), and C (their combination → XGBoost) must use exactly the same
+EO-eligible source rows and unchanged primary split assignments. Model D may use all
+leakage-safe tabular rows only to quantify the EO-eligibility cost; it is not a direct
+representation comparator. No classifier was trained in Step 5.
 
 ## Remaining blockers
 
-1. Resolve the semantic mismatch between eight empty HTTP-200 grouped responses and
-   the preserved 10,021 Step 4 per-row candidates without changing the grouped design.
-2. Revalidate the grouped response before the checkpointed actual-Fmask run; do not
-   restart or resample it.
-3. Produce the proxy comparison, true availability/bias/reuse estimates, and timing
-   distributions from completed rows.
-4. Run the deterministic 32–64 row T4 embedding and reproducibility pilots.
-5. Only then issue one final EO contract status and consider Step 6 approval.
+No blocker remains for this bounded Step 5 decision. Full TRAIN/validation/test raster
+retrieval, classifier training, and any Step 6 execution remain intentionally outside
+scope and require explicit approval.
 
 ## Files created/modified
 
-Created or updated in this continuation:
-
-- `artifacts/step5_rate_limit_blocker.json`
-- `artifacts/step5_grouped_discovery_plan.json`
-- `artifacts/step5_grouped_discovery_metrics.json`
-- `artifacts/step5_grouped_discovery_validation.json`
-- `artifacts/step5_grouped_cmr_probe_1.json`
-- `artifacts/step5_grouped_cmr_probe_2.json`
-- `artifacts/step5_cmr_group_cache/` (eight empty-response group checkpoints)
-- `artifacts/step5_cmr_metadata_cache/` (480 invalidated empty row checkpoints)
-- `artifacts/step5_grouped_rate_limit_blocker.json`
-- `artifacts/step5_protected_window_benchmark.json`
-- `configs/eo_eligibility_v1.yaml`
-- `configs/step5_fmask_pilot.yaml`
-- `reports/proxy_vs_fmask_analysis.md`
-- `reports/step5_fmask_availability_bias.md`
-- `reports/step5_authenticated_fmask_pilot.md`
-- `scripts/analyze_step5_authenticated_results.py`
-- `scripts/build_step5_grouped_metadata_cache.py`
-- `scripts/run_step5_authenticated_pilot.py`
-- `scripts/verify_step5_reproducibility.py`
-- `src/prithvi/authenticated_hls.py`
-- `src/prithvi/grouped_cmr.py`
-- `src/prithvi/multitemporal.py`
-
-Not created because of the hard stop: populated proxy/Fmask comparison data,
-populated true-T4 availability, the candidate Fmask audit, selected-frame cache,
-Step 5 embeddings, and retrieval/embedding reproducibility results.
+Key outputs include `artifacts/proxy_vs_fmask.csv`,
+`artifacts/step5_true_t4_availability.csv`, `artifacts/step5_true_t4_frames.csv`,
+`artifacts/step5_t4_embeddings.parquet`, `artifacts/step5_reproducibility.json`,
+latency/reuse/storage/bias summaries, the full repaired metadata caches, the two
+supporting analysis reports, this report, the staged runners, tests, and the approved
+eligibility specification. Historical invalid MultiPoint caches remain preserved and
+explicitly marked invalid for auditability.

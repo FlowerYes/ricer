@@ -1,60 +1,35 @@
-# Step 5 proxy-versus-Fmask analysis — grouped CMR response failed validation
+# Step 5 proxy-versus-Fmask analysis
 
-## Status
+## Scope
 
-Earthdata authentication and protected HLS window access previously succeeded. After
-the cooldown, two one-request probes returned HTTP 200 with zero results in 1.219 and
-1.850 seconds, separated by exactly 10 seconds. The resumed eight-group job then used
-those two cached probe results and made six new sequential requests at a 10-second
-minimum cadence. All six returned HTTP 200; there were no 429s or retries.
+This authenticated comparison uses only the frozen 480-row primary-TRAIN sample.
+Granule `eo:cloud_cover` is a planning proxy; local HLS Fmask under the frozen
+bit and threshold rule is the population QA criterion in this comparison.
+Six-band spectral/grid validity is measured separately in the bounded embedding pilot.
 
-Every group nevertheless returned zero records. That result conflicts with the
-preserved Step 4 evidence of 10,021 per-row S30/L30 candidates on this sample. The
-grouped output therefore failed a new scientific validation gate and is not treated
-as archive absence. No proxy confusion matrix is reported.
+## Comparison matrix
 
-## Bounded comparison sample
+| Proxy | Fmask ACCEPT | Fmask REJECT |
+|---|---|---|
+| ACCEPT | 1388 | 384 |
+| REJECT | 631 | 2371 |
 
-`artifacts/step5_fmask_sample.csv` contains 480 deterministic primary-TRAIN rows:
+- comparable candidate frames: 4,774
+- agreement rate: 78.7390%
+- proxy false-accept rate: 21.6704%
+- proxy false-reject rate: 21.0193%
 
-- 253 control and 227 fire rows;
-- every training year from 2013 through 2020;
-- 123 autumn, 120 spring, 123 summer, and 114 winter rows;
-- all 20 TRAIN spatial groups;
-- 209 L30-dominant, 74 transition, and 197 S30-available rows;
-- 295 proxy-qualified and 185 proxy-rejected rows.
+False acceptance is `proxy ACCEPT / Fmask REJECT` among all proxy-accepted frames.
+False rejection is `proxy REJECT / Fmask ACCEPT` among all proxy-rejected frames.
 
-## Frozen comparison definition
+## Continuous cloud comparison
 
-For every candidate, the unchanged comparison is proxy accept/Fmask accept, proxy
-accept/Fmask reject, proxy reject/Fmask accept, or proxy reject/Fmask reject. Fmask
-fill is 255; bits 0–4 are rejected; bit-5 water remains allowed; all six bands are
-required; valid fraction must be at least 0.90; and cloud fraction must be no more
-than 0.10. The QA implementation does not accept the target label.
+- pairs with both values: 4,774
+- Pearson correlation: 0.7682
+- Spearman correlation: 0.7809
+- median granule cloud: 23.000%
+- median local Fmask cloud: 12.880%
+- median absolute difference: 10.000 percentage points
 
-## Protected-window validation
-
-One previously documented stable S30 product for TRAIN source row 591083 was used to
-validate protected access without another catalog lookup. The native Fmask window
-took 4.281 seconds; the two-worker six-band phase took 13.235 seconds; total wall time
-was 17.517 seconds. The result had shape 6×224×224, valid fraction 1.0, cloud fraction
-0.0, and passed the frozen rule. Approximate interface receive traffic was 2,270,631
-bytes. These measurements establish access mechanics only.
-
-## Rates withheld
-
-- agreement rate: not measured;
-- false-accept rate: not measured;
-- false-reject rate: not measured;
-- granule-cloud/local-cloud correlation: not measured.
-
-The output placeholders contain zero comparable rows. Step 4's 68.36% proxy estimate
-is not relabeled as actual Fmask availability.
-
-## NASA access outcome and blocker
-
-This continuation made eight logically distinct grouped queries: two probes promoted
-to cache and six new requests. All returned 200, with zero new 429s, zero retries,
-six new pages, and 49.996 seconds of enforced inter-request wait. The blocker is now
-query-result validity, not throttling. No more catalog requests were issued after the
-zero-versus-10,021 contradiction was established.
+These descriptive correlations do not make granule metadata ground truth and do not
+measure predictive performance.

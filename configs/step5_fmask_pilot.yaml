@@ -1,5 +1,6 @@
 step_version: 5
 status: approved_bounded_step5_execution
+contract_decision: APPROVED
 random_seed: 20260815
 source_parquet: fire_dataset_v1.0.0.parquet
 source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
@@ -60,6 +61,7 @@ retrieval:
   read_six_bands_only_after_fmask_can_pass: true
   population_fmask_only: true
   stop_after_deterministic_t4: true
+  fmask_window_cache_directory: artifacts/step5_fmask_window_cache
   asset_read_workers: 2
   save_only_selected_frames: true
   cache_directory: artifacts/eo_step5_cache

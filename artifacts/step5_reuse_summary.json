@@ -1,0 +1,28 @@
+{
+  "acquisition_dates_used_by_multiple_rows": 347,
+  "granule_request_reuse_fraction": 0.09037900874635574,
+  "granules_requested_by_multiple_rows": 111,
+  "identical_centers_across_requests": 1029,
+  "identical_product_center_reuse_fraction": 0.0,
+  "maximum_rows_per_granule": 3,
+  "overlap_method": "local equirectangular center offsets compared with the frozen 6.72 km chip width",
+  "primary_train_location_only": {
+    "exact_center_reuse_fraction": 3.9834122328441524e-05,
+    "maximum_rows_per_center": 2,
+    "maximum_rows_per_spatial_group": 68240,
+    "rows_at_reused_centers": 38,
+    "train_rows": 476978,
+    "unique_centers": 476959,
+    "unique_spatial_groups": 20
+  },
+  "same_granule_approx_overlapping_chip_pairs": 19,
+  "same_granule_pairs_within_6_72km": 15,
+  "same_granule_row_pairs": 137,
+  "same_station_frame_requests": 158,
+  "selected_frame_requests": 1372,
+  "tiles_used_by_multiple_rows": 37,
+  "unique_acquisition_dates": 723,
+  "unique_granules": 1248,
+  "unique_product_center_keys": 1372,
+  "unique_tiles": 41
+}

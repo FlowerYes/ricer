@@ -1,0 +1,6 @@
+strategy,estimated_permanent_bytes,estimated_peak_working_bytes,estimated_files,estimated_initial_network_bytes,network_interpretation
+A_naive_uncompressed_per_row_rasters,965451468800,965451468800,2960200,3414135738845,at least observed block/range traffic; permanent raw storage is larger
+B_lossless_compressed_chip_cache,655993517558,655993517558,2960200,3414135738845,COG block traffic measured separately; compressed output is not wire bytes
+C_temporary_rasters_permanent_embeddings,284179200,1772836,1,3414135738845,one verified extraction pass; raster retrieval required again to recompute
+D_shared_exact_product_window_cache,655993517558,655993517558,2960200,3414135738845,only exact product/center reuse applied; nearby block reuse is additional but unquantified
+E_bounded_LRU_plus_embeddings,284179200,1772836,1,3414135738845,permanent storage small; peak cache is a chosen operational bound

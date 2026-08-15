@@ -1,0 +1,3573 @@
+{
+  "page_index": 2,
+  "query_hash": "faf14dc3f524cdee8b280b250aa4a46df8f743544c4073cb76e1877a2e438fce",
+  "records": [
+    {
+      "acquisition_time": "2020-09-21T11:32:16.336000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020265T112119.v2.0/HLS.S30.T29SMS.2020265T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 26.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020265T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020265T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-21T11:32:28.142000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020265T112119.v2.0/HLS.S30.T29SMR.2020265T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020265T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020265T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-23T11:22:24.212000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020267T110801.v2.0/HLS.S30.T29SMS.2020267T110801.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2048041,
+        32.4489623,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2048041,
+              32.4489623
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.941474,
+              33.4392907
+            ],
+            [
+              -9.2048041,
+              32.4489623
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 100.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020267T110801.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020267T110801.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-23T11:22:37.333000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020267T110801.v2.0/HLS.S30.T29SMR.2020267T110801.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4401684,
+        31.5460092,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4401684,
+              31.5460092
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1816816,
+              32.537224
+            ],
+            [
+              -9.4401684,
+              31.5460092
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 65.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020267T110801.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020267T110801.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-26T11:32:19.579000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020270T112121.v2.0/HLS.S30.T29SMS.2020270T112121.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 28.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020270T112121.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020270T112121.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-26T11:32:33.992000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020270T112121.v2.0/HLS.S30.T29SMR.2020270T112121.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 14.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020270T112121.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020270T112121.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-28T11:22:22.061000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020272T110739.v2.0/HLS.S30.T29SMS.2020272T110739.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.1987398,
+        32.448972,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.1987398,
+              32.448972
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9363105,
+              33.4384763
+            ],
+            [
+              -9.1987398,
+              32.448972
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 1.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020272T110739.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020272T110739.v2.0"
+    },
+    {
+      "acquisition_time": "2020-09-28T11:22:35.151000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020272T110739.v2.0/HLS.S30.T29SMR.2020272T110739.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4347955,
+        31.5460276,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4347955,
+              31.5460276
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1756114,
+              32.5372326
+            ],
+            [
+              -9.4347955,
+              31.5460276
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020272T110739.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020272T110739.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-01T11:32:17.414000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020275T112119.v2.0/HLS.S30.T29SMS.2020275T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 30.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020275T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020275T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-01T11:32:31.847000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020275T112119.v2.0/HLS.S30.T29SMR.2020275T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020275T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020275T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-03T11:22:24.800000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020277T110911.v2.0/HLS.S30.T29SMS.2020277T110911.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2051232,
+        32.4489617,
+        -8.8949972,
+        33.4395619
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2051232,
+              32.4489617
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9427648,
+              33.4395619
+            ],
+            [
+              -9.2051232,
+              32.4489617
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 35.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020277T110911.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020277T110911.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-03T11:22:37.944000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020277T110911.v2.0/HLS.S30.T29SMR.2020277T110911.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4414326,
+        31.5460048,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4414326,
+              31.5460048
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1816816,
+              32.537224
+            ],
+            [
+              -9.4414326,
+              31.5460048
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 77.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020277T110911.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020277T110911.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-06T11:10:15.431000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020280T111015.v2.0/HLS.L30.T29SMS.2020280T111015.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0713085,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -9.9655146,
+              33.4358166
+            ],
+            [
+              -10.0713085,
+              33.0350275
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 41.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.L30.T29SMS.2020280T111015.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMS.2020280T111015.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-06T11:10:15.431000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020280T111015.v2.0/HLS.L30.T29SMR.2020280T111015.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 69.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.L30.T29SMR.2020280T111015.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMR.2020280T111015.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-06T11:32:20.019000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020280T112121.v2.0/HLS.S30.T29SMS.2020280T112121.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 34.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020280T112121.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020280T112121.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-06T11:32:34.431000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020280T112121.v2.0/HLS.S30.T29SMR.2020280T112121.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 33.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020280T112121.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020280T112121.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-08T11:22:22.749000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020282T110849.v2.0/HLS.S30.T29SMS.2020282T110849.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2012932,
+        32.4489679,
+        -8.8949972,
+        33.4395597
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2012932,
+              32.4489679
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9382463,
+              33.4395597
+            ],
+            [
+              -9.2012932,
+              32.4489679
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 49.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020282T110849.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020282T110849.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-08T11:22:35.835000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020282T110849.v2.0/HLS.S30.T29SMR.2020282T110849.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4382721,
+        31.5460157,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4382721,
+              31.5460157
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1781673,
+              32.537229
+            ],
+            [
+              -9.4382721,
+              31.5460157
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 1.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020282T110849.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020282T110849.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-11T11:32:17.896000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020285T112119.v2.0/HLS.S30.T29SMS.2020285T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8961615,
+        33.4389916
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8975799,
+              33.4389916
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 21.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020285T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020285T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-11T11:32:32.314000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020285T112119.v2.0/HLS.S30.T29SMR.2020285T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020285T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020285T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-13T11:22:24.789000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020287T111021.v2.0/HLS.S30.T29SMS.2020287T111021.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2063999,
+        32.4489597,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2063999,
+              32.4489597
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9437333,
+              33.4392917
+            ],
+            [
+              -9.2063999,
+              32.4489597
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 2.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020287T111021.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020287T111021.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-13T11:22:37.939000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020287T111021.v2.0/HLS.S30.T29SMR.2020287T111021.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4430129,
+        31.5459994,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4430129,
+              31.5459994
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.183278,
+              32.5366804
+            ],
+            [
+              -9.4430129,
+              31.5459994
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020287T111021.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020287T111021.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-16T11:32:19.869000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020290T112121.v2.0/HLS.S30.T29SMS.2020290T112121.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 91.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020290T112121.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020290T112121.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-16T11:32:34.288000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020290T112121.v2.0/HLS.S30.T29SMR.2020290T112121.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 69.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020290T112121.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020290T112121.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-18T11:22:22.805000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020292T110959.v2.0/HLS.S30.T29SMS.2020292T110959.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2012932,
+        32.4489679,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2012932,
+              32.4489679
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9388928,
+              33.4382071
+            ],
+            [
+              -9.2012932,
+              32.4489679
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 1.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020292T110959.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020292T110959.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-18T11:22:35.899000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020292T110959.v2.0/HLS.S30.T29SMR.2020292T110959.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4385881,
+        31.5460146,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4385881,
+              31.5460146
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1781668,
+              32.5369584
+            ],
+            [
+              -9.4385881,
+              31.5460146
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 6.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020292T110959.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020292T110959.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-21T11:32:17.784000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020295T112119.v2.0/HLS.S30.T29SMS.2020295T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 89.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020295T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020295T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-21T11:32:32.202000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020295T112119.v2.0/HLS.S30.T29SMR.2020295T112119.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 99.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020295T112119.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020295T112119.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-22T11:10:15.980000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020296T111015.v2.0/HLS.L30.T29SMR.2020296T111015.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 67.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.L30.T29SMR.2020296T111015.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMR.2020296T111015.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-22T11:10:15.980000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020296T111015.v2.0/HLS.L30.T29SMS.2020296T111015.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0712234,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -9.9635785,
+              33.4358316
+            ],
+            [
+              -10.0712234,
+              33.0279928
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 38.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.L30.T29SMS.2020296T111015.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMS.2020296T111015.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-23T11:22:24.343000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020297T111131.v2.0/HLS.S30.T29SMS.2020297T111131.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2076766,
+        32.4489576,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2076766,
+              32.4489576
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9453481,
+              33.4376689
+            ],
+            [
+              -9.2076766,
+              32.4489576
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 18.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020297T111131.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020297T111131.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-23T11:22:37.493000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020297T111131.v2.0/HLS.S30.T29SMR.2020297T111131.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.443645,
+        31.5459972,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.443645,
+              31.5459972
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1845564,
+              32.5369492
+            ],
+            [
+              -9.443645,
+              31.5459972
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 9.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020297T111131.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020297T111131.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-26T11:32:19.462000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020300T112151.v2.0/HLS.S30.T29SMS.2020300T112151.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 44.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020300T112151.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020300T112151.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-26T11:32:33.881000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020300T112151.v2.0/HLS.S30.T29SMR.2020300T112151.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 43.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020300T112151.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020300T112151.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-28T11:22:22.216000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020302T111159.v2.0/HLS.S30.T29SMS.2020302T111159.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2006548,
+        32.4489689,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2006548,
+              32.4489689
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9382474,
+              33.4379361
+            ],
+            [
+              -9.2006548,
+              32.4489689
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 1.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020302T111159.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020302T111159.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-28T11:22:35.309000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020302T111159.v2.0/HLS.S30.T29SMR.2020302T111159.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4363758,
+        31.5460222,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4363758,
+              31.5460222
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1772088,
+              32.5372304
+            ],
+            [
+              -9.4363758,
+              31.5460222
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 33.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020302T111159.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020302T111159.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-31T11:32:17.016000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020305T112219.v2.0/HLS.S30.T29SMS.2020305T112219.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 27.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020305T112219.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020305T112219.v2.0"
+    },
+    {
+      "acquisition_time": "2020-10-31T11:32:31.439000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020305T112219.v2.0/HLS.S30.T29SMR.2020305T112219.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 8.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020305T112219.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020305T112219.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-02T11:22:23.962000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020307T111231.v2.0/HLS.S30.T29SMS.2020307T111231.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.208315,
+        32.4489565,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.208315,
+              32.4489565
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9459931,
+              33.4384809
+            ],
+            [
+              -9.208315,
+              32.4489565
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 26.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020307T111231.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020307T111231.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-02T11:22:37.121000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020307T111231.v2.0/HLS.S30.T29SMR.2020307T111231.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4445932,
+        31.5459939,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4445932,
+              31.5459939
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.185196,
+              32.5372189
+            ],
+            [
+              -9.4445932,
+              31.5459939
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020307T111231.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020307T111231.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-07T11:22:20.957000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020312T111249.v2.0/HLS.S30.T29SMS.2020312T111249.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.1993781,
+        32.448971,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.1993781,
+              32.448971
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9363104,
+              33.4387469
+            ],
+            [
+              -9.1993781,
+              32.448971
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 50.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020312T111249.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020312T111249.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-07T11:22:34.036000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020312T111249.v2.0/HLS.S30.T29SMR.2020312T111249.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4360597,
+        31.5460233,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4360597,
+              31.5460233
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1759309,
+              32.5372322
+            ],
+            [
+              -9.4360597,
+              31.5460233
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 14.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020312T111249.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020312T111249.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-10T11:32:15.487000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020315T112309.v2.0/HLS.S30.T29SMS.2020315T112309.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 9.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020315T112309.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020315T112309.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-10T11:32:29.929000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020315T112309.v2.0/HLS.S30.T29SMR.2020315T112309.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020315T112309.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020315T112309.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-15T11:32:17.548000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020320T112341.v2.0/HLS.S30.T29SMS.2020320T112341.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 32.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020320T112341.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020320T112341.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-15T11:32:31.956000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020320T112341.v2.0/HLS.S30.T29SMR.2020320T112341.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 27.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020320T112341.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020320T112341.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-17T11:22:19.874000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020322T111339.v2.0/HLS.S30.T29SMS.2020322T111339.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.1981014,
+        32.448973,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.1981014,
+              32.448973
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9363105,
+              33.4384763
+            ],
+            [
+              -9.1981014,
+              32.448973
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 1.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020322T111339.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020322T111339.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-17T11:22:32.966000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020322T111339.v2.0/HLS.S30.T29SMR.2020322T111339.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4357437,
+        31.5460244,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4357437,
+              31.5460244
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1752909,
+              32.5366918
+            ],
+            [
+              -9.4357437,
+              31.5460244
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 6.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020322T111339.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020322T111339.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-20T11:32:14.765000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020325T112359.v2.0/HLS.S30.T29SMS.2020325T112359.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 38.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020325T112359.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020325T112359.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-20T11:32:29.191000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020325T112359.v2.0/HLS.S30.T29SMR.2020325T112359.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020325T112359.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020325T112359.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-22T11:22:20.983000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020327T111401.v2.0/HLS.S30.T29SMS.2020327T111401.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2076766,
+        32.4489576,
+        -8.8949972,
+        33.4395627
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2076766,
+              32.4489576
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9447014,
+              33.4395627
+            ],
+            [
+              -9.2076766,
+              32.4489576
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 55.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020327T111401.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020327T111401.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-22T11:22:34.129000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020327T111401.v2.0/HLS.S30.T29SMR.2020327T111401.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4430129,
+        31.5459994,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4430129,
+              31.5459994
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1842375,
+              32.5372203
+            ],
+            [
+              -9.4430129,
+              31.5459994
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020327T111401.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020327T111401.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-23T11:10:15.466000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020328T111015.v2.0/HLS.L30.T29SMS.2020328T111015.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0709257,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -9.9571246,
+              33.4358816
+            ],
+            [
+              -10.0709257,
+              33.0033716
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 73.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.L30.T29SMS.2020328T111015.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMS.2020328T111015.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-23T11:10:15.466000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020328T111015.v2.0/HLS.L30.T29SMR.2020328T111015.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 35.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.L30.T29SMR.2020328T111015.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMR.2020328T111015.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-25T11:32:15.436000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020330T112411.v2.0/HLS.S30.T29SMS.2020330T112411.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 69.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020330T112411.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020330T112411.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-25T11:32:29.858000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020330T112411.v2.0/HLS.S30.T29SMR.2020330T112411.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 7.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020330T112411.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020330T112411.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-27T11:22:18.987000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020332T111419.v2.0/HLS.S30.T29SMS.2020332T111419.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.1996973,
+        32.4489705,
+        -8.8949972,
+        33.439559
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.1996973,
+              32.4489705
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9369553,
+              33.439559
+            ],
+            [
+              -9.1996973,
+              32.4489705
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 51.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020332T111419.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020332T111419.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-27T11:22:32.074000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020332T111419.v2.0/HLS.S30.T29SMR.2020332T111419.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4354276,
+        31.5460254,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4354276,
+              31.5460254
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1765699,
+              32.5372313
+            ],
+            [
+              -9.4354276,
+              31.5460254
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 47.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020332T111419.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020332T111419.v2.0"
+    },
+    {
+      "acquisition_time": "2020-11-30T11:32:28.075000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020335T112429.v2.0/HLS.S30.T29SMR.2020335T112429.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 87.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020335T112429.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020335T112429.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-02T11:22:18.350000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020337T111431.v2.0/HLS.S30.T29SMS.2020337T111431.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2019315,
+        32.4489669,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2019315,
+              32.4489669
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9395377,
+              33.4390191
+            ],
+            [
+              -9.2019315,
+              32.4489669
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 11.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020337T111431.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020337T111431.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-02T11:22:31.469000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020337T111431.v2.0/HLS.S30.T29SMR.2020337T111431.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.43764,
+        31.5460179,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.43764,
+              31.5460179
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1791247,
+              32.5366864
+            ],
+            [
+              -9.43764,
+              31.5460179
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 10.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020337T111431.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020337T111431.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-05T11:32:12.465000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020340T112441.v2.0/HLS.S30.T29SMS.2020340T112441.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 39.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020340T112441.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020340T112441.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-05T11:32:26.885000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020340T112441.v2.0/HLS.S30.T29SMR.2020340T112441.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 40.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020340T112441.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020340T112441.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-07T11:22:17.191000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020342T111439.v2.0/HLS.S30.T29SMS.2020342T111439.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.2000165,
+        32.44897,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.2000165,
+              32.44897
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9376014,
+              33.4387476
+            ],
+            [
+              -9.2000165,
+              32.44897
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 16.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020342T111439.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020342T111439.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-07T11:22:30.288000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020342T111439.v2.0/HLS.S30.T29SMR.2020342T111439.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4363758,
+        31.5460222,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4363758,
+              31.5460222
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1768883,
+              32.5366896
+            ],
+            [
+              -9.4363758,
+              31.5460222
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 0.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020342T111439.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020342T111439.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-09T11:10:17.083000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMS.2020344T111017.v2.0/HLS.L30.T29SMS.2020344T111017.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0715542,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -9.9713231,
+              33.4357712
+            ],
+            [
+              -10.0715542,
+              33.0553196
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 10.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.L30.T29SMS.2020344T111017.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMS.2020344T111017.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-09T11:10:17.083000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.B04.tif",
+        "B05": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.B05.tif",
+        "B06": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.B06.tif",
+        "B07": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.B07.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSL30.020/HLS.L30.T29SMR.2020344T111017.v2.0/HLS.L30.T29SMR.2020344T111017.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSL30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 1.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.L30.T29SMR.2020344T111017.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSL30_2.0/items/HLS.L30.T29SMR.2020344T111017.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-10T11:32:11.561000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020345T112449.v2.0/HLS.S30.T29SMS.2020345T112449.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0761965,
+        32.4446318,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0642667,
+              32.4446318
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -10.0761965,
+              33.4349055
+            ],
+            [
+              -10.0642667,
+              32.4446318
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 16.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020345T112449.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020345T112449.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-10T11:32:25.983000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020345T112449.v2.0/HLS.S30.T29SMR.2020345T112449.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -10.0653057,
+        31.5424238,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -10.0538973,
+              31.5424238
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -10.0653057,
+              32.532843
+            ],
+            [
+              -10.0538973,
+              31.5424238
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 11.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020345T112449.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020345T112449.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-12T11:22:15.931000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMS.2020347T111451.v2.0/HLS.S30.T29SMS.2020347T111451.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.1904413,
+        32.4489848,
+        -8.8949972,
+        33.4395306
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.1904413,
+              32.4489848
+            ],
+            [
+              -8.8961615,
+              32.449086
+            ],
+            [
+              -8.8949972,
+              33.4395306
+            ],
+            [
+              -8.9292094,
+              33.4392843
+            ],
+            [
+              -9.1904413,
+              32.4489848
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 100.0,
+      "hls_tile": "T29SMS",
+      "product_id": "HLS.S30.T29SMS.2020347T111451.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMS.2020347T111451.v2.0"
+    },
+    {
+      "acquisition_time": "2020-12-12T11:22:29.009000+00:00",
+      "assets": {
+        "B02": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.B02.tif",
+        "B03": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.B03.tif",
+        "B04": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.B04.tif",
+        "B11": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.B11.tif",
+        "B12": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.B12.tif",
+        "B8A": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.B8A.tif",
+        "Fmask": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/HLSS30.020/HLS.S30.T29SMR.2020347T111451.v2.0/HLS.S30.T29SMR.2020347T111451.v2.0.Fmask.tif"
+      },
+      "bbox": [
+        -9.4275263,
+        31.5460521,
+        -8.8960601,
+        32.5373123
+      ],
+      "collection": "HLSS30_2.0",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -9.4275263,
+              31.5460521
+            ],
+            [
+              -8.8971734,
+              31.5467254
+            ],
+            [
+              -8.8960601,
+              32.5373123
+            ],
+            [
+              -9.1669853,
+              32.5372444
+            ],
+            [
+              -9.4275263,
+              31.5460521
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "granule_cloud_percent": 73.0,
+      "hls_tile": "T29SMR",
+      "product_id": "HLS.S30.T29SMR.2020347T111451.v2.0",
+      "stable_item_url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0/items/HLS.S30.T29SMR.2020347T111451.v2.0"
+    }
+  ],
+  "schema_version": 1
+}

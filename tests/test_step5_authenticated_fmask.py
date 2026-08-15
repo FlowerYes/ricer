@@ -148,7 +148,7 @@ def test_fmask_threshold_logic_is_fixed_and_label_free() -> None:
     assert "is_fire" not in Observation.__dataclass_fields__
 
 
-def test_population_fmask_pass_never_reads_spectral_bands(monkeypatch) -> None:
+def test_population_fmask_pass_never_reads_spectral_bands_and_reuses_cache(monkeypatch, tmp_path: Path) -> None:
     contract = load_yaml("configs/eo_contract_v1.yaml")
     assets = {name: f"https://example.test/{name}.tif" for name in required_assets(contract, "HLSS30_2.0")}
     candidate = HLSCandidate(
@@ -166,26 +166,39 @@ def test_population_fmask_pass_never_reads_spectral_bands(monkeypatch) -> None:
         return (
             np.zeros((size, size), dtype=np.uint8),
             rasterio.Affine.identity(),
-            "EPSG:32630",
+            rasterio.crs.CRS.from_epsg(32630),
             AssetReadMetrics(0.01, 1024, size, size),
         )
 
     monkeypatch.setattr(authenticated_hls, "read_remote_window", fake_read)
+    retrieval = {
+        "fsspec_block_size_bytes": 262144,
+        "fsspec_cache_type": "blockcache",
+        "population_fmask_only": True,
+        "read_six_bands_only_after_fmask_can_pass": True,
+        "fmask_window_cache_directory": str(tmp_path),
+    }
     result = evaluate_candidate(
         candidate,
         Observation(1, 31.0, -6.0, "2020-06-01"),
         contract,
         object(),
-        {
-            "fsspec_block_size_bytes": 262144,
-            "fsspec_cache_type": "blockcache",
-            "population_fmask_only": True,
-            "read_six_bands_only_after_fmask_can_pass": True,
-        },
+        retrieval,
     )
     assert result.accepted is True
     assert result.chip is None
     assert result.six_band_bytes_read_by_client == 0
+    assert calls == ["Fmask"]
+    repeated = evaluate_candidate(
+        candidate,
+        Observation(1, 31.0, -6.0, "2020-06-01"),
+        contract,
+        object(),
+        retrieval,
+    )
+    assert repeated.accepted is True
+    assert repeated.fmask_read.persistent_cache_hit is True
+    assert repeated.fmask_read.bytes_read_by_client == 0
     assert calls == ["Fmask"]
 
 
@@ -396,3 +409,83 @@ def test_grouped_zero_result_mismatch_is_a_hard_scientific_gate() -> None:
     assert metrics["run_metrics"]["successful_request_count"] == 6
     assert metrics["run_metrics"]["http_429_count"] == 0
     assert metrics["run_metrics"]["retry_count"] == 0
+
+
+def test_completed_population_t4_artifacts_obey_frozen_temporal_and_qa_contract() -> None:
+    availability = pd.read_csv(ROOT / "artifacts/step5_true_t4_availability.csv")
+    frames = pd.read_csv(ROOT / "artifacts/step5_true_t4_frames.csv")
+    assert len(availability) == 480
+    assert availability.source_row_id.nunique() == 480
+    assert set(availability.qa_evidence_level) == {"fmask_only"}
+    assert int(availability.t4_available.sum()) == 343
+    assert set(availability.usable_frame_category) <= {"0", "1", "2", "3", "4+"}
+    successful = availability.loc[availability.t4_available]
+    assert (successful.selected_frame_count == 4).all()
+
+    assert len(frames) == 48 * 4
+    assert frames.source_row_id.nunique() == 48
+    assert (frames.groupby("source_row_id").size() == 4).all()
+    assert (frames.groupby("source_row_id").product_id.nunique() == 4).all()
+    assert (frames.valid_fraction >= 0.90).all()
+    assert (frames.cloud_fraction <= 0.10).all()
+    assert frames.local_chip.map(lambda value: (ROOT / value).is_file()).all()
+    assert frames.local_fmask.map(lambda value: (ROOT / value).is_file()).all()
+
+    for group in frames.groupby("source_row_id", sort=False):
+        ordered = group[1].sort_values("frame_index")
+        acquisitions = pd.to_datetime(ordered.eo_acquisition_date)
+        target = pd.Timestamp(ordered.target_date.iloc[0])
+        assert ordered.frame_index.tolist() == [0, 1, 2, 3]
+        assert acquisitions.is_monotonic_increasing
+        assert acquisitions.nunique() == 4
+        assert (acquisitions < target).all()
+        assert ((target - acquisitions).dt.days <= 90).all()
+        assert (acquisitions.diff().dropna().dt.days >= 5).all()
+
+
+def test_completed_embeddings_and_reproducibility_are_valid() -> None:
+    table = pq.read_table(ROOT / "artifacts/step5_t4_embeddings.parquet").to_pandas()
+    matrix = np.stack(table.t4_embedding)
+    assert table.source_row_id.nunique() == len(table) == 48
+    assert matrix.shape == (48, 192)
+    assert np.isfinite(matrix).all()
+    assert (matrix.var(axis=1) > 0).all()
+    assert np.unique(matrix, axis=0).shape[0] == 48
+
+    reproducibility = json.loads(
+        (ROOT / "artifacts/step5_reproducibility.json").read_text()
+    )
+    assert reproducibility["rows"] == 8
+    for key in [
+        "all_product_ids_match",
+        "all_acquisition_dates_match",
+        "all_frame_orders_match",
+        "all_qa_selections_match",
+        "all_chip_checksums_match",
+        "all_fmask_checksums_match",
+        "all_preprocessing_exact",
+        "all_metadata_cache_hits",
+    ]:
+        assert reproducibility[key] is True
+    assert reproducibility["repeat_embedding_max_abs_difference"] == 0.0
+    assert reproducibility["stored_embedding_max_abs_difference"] == 0.0
+
+
+def test_repaired_catalog_completion_and_contract_approval_are_evidence_backed() -> None:
+    metrics = json.loads(
+        (ROOT / "artifacts/step5_full_repaired_discovery_metrics.json").read_text()
+    )
+    validation = json.loads(
+        (ROOT / "artifacts/step5_full_repaired_discovery_validation.json").read_text()
+    )
+    summary = json.loads((ROOT / "artifacts/step5_summary_metrics.json").read_text())
+    assert metrics["status"] == "grouped_discovery_complete"
+    assert metrics["completed_groups"] == metrics["total_groups"] == 139
+    assert metrics["run_metrics"]["request_count"] == 441
+    assert metrics["run_metrics"]["http_429_count"] == 0
+    assert metrics["run_metrics"]["retry_count"] == 0
+    assert validation["status"] == "validated"
+    assert summary["sample_rows"] == 480
+    assert summary["embedding"]["rows"] == 48
+    assert load_yaml("configs/step5_fmask_pilot.yaml")["contract_decision"] == "APPROVED"
+    assert load_yaml("configs/eo_eligibility_v1.yaml")["status"] == "approved_after_step5_authenticated_evidence"

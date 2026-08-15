@@ -247,7 +247,7 @@ def process_observation(
             continue
         evaluated_rows.append(evaluated)
         stats = evaluated.statistics
-        fmask_tested = evaluated.fmask_read.bytes_read_by_client > 0
+        fmask_tested = evaluated.fmask_read.bytes_read_by_client > 0 or evaluated.fmask_read.persistent_cache_hit
         audit.append(
             base
             | {
@@ -276,6 +276,8 @@ def process_observation(
                 "fmask_bytes_returned_to_rasterio": evaluated.fmask_read.bytes_returned_to_rasterio,
                 "fmask_range_cache_hits": evaluated.fmask_read.range_cache_hits,
                 "fmask_range_cache_misses": evaluated.fmask_read.range_cache_misses,
+                "fmask_persistent_cache_hit": evaluated.fmask_read.persistent_cache_hit,
+                "fmask_persistent_cache_miss": evaluated.fmask_read.persistent_cache_miss,
                 "six_band_read_seconds": evaluated.six_band_read_seconds,
                 "six_band_bytes_read_by_client": evaluated.six_band_bytes_read_by_client,
                 "six_band_bytes_returned_to_rasterio": evaluated.six_band_bytes_returned_to_rasterio,
@@ -356,6 +358,8 @@ def process_observation(
         "fmask_bytes_read_by_client": sum(int(row.get("fmask_bytes_read_by_client", 0)) for row in audit),
         "six_band_bytes_read_by_client": sum(int(row.get("six_band_bytes_read_by_client", 0)) for row in audit),
         "fmask_range_cache_misses": sum(int(row.get("fmask_range_cache_misses", 0)) for row in audit),
+        "fmask_persistent_cache_hits": sum(bool(row.get("fmask_persistent_cache_hit", False)) for row in audit),
+        "fmask_persistent_cache_misses": sum(bool(row.get("fmask_persistent_cache_miss", False)) for row in audit),
         "six_band_range_cache_misses": sum(int(row.get("six_band_range_cache_misses", 0)) for row in audit),
         "row_processing_seconds_before_cache": time.perf_counter() - row_started,
     }
