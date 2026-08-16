@@ -49,7 +49,9 @@ class AuthenticatedRasterAccess:
             "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
             "GDAL_HTTP_MULTIRANGE": "YES",
             "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
-            "CPL_VSIL_CURL_CACHE_SIZE": 16 * 1024 * 1024,
+            # Process-local URL/range cache only; this improves adjacent-window reuse
+            # without persisting protected assets or changing scientific content.
+            "CPL_VSIL_CURL_CACHE_SIZE": 256 * 1024 * 1024,
         }
 
     def close(self) -> None:
@@ -142,6 +144,8 @@ class EvaluatedCandidate:
     six_band_bytes_returned_to_rasterio: int = 0
     six_band_range_cache_hits: int = 0
     six_band_range_cache_misses: int = 0
+    six_band_persistent_cache_hit: bool = False
+    six_band_persistent_cache_miss: bool = False
 
 
 class CountingReader:
@@ -614,6 +618,7 @@ def evaluate_candidate(
             fmask = cached["fmask"]
             transform = Affine(*cached["transform"].astype(float).tolist())
             crs = rasterio.crs.CRS.from_string(str(cached["crs"].item()))
+        cache_path.touch()
         if fmask.shape != (size, size) or fmask.dtype != np.uint8:
             raise ValueError("Persistent Fmask cache failed shape/dtype validation")
         fmask_metrics = AssetReadMetrics(
@@ -668,6 +673,15 @@ def evaluate_candidate(
     band_cache_hits = 0
     band_cache_misses = 0
     nodata = int(contract["nodata_value"])
+    band_cache_path = None
+    band_cache_directory = retrieval_config.get("six_band_window_cache_directory")
+    if band_cache_directory:
+        band_cache_path = Path(str(band_cache_directory)) / (
+            stable_provenance_key(candidate, observation, int(contract["contract_version"])) + ".npz"
+        )
+    band_cache_hit = False
+    band_cache_miss = band_cache_path is not None
+
     def read_band(asset: str) -> tuple[str, np.ndarray, AssetReadMetrics]:
         band, _, _, metrics = read_remote_window(
             filesystem, candidate.assets[asset], observation, size, nodata,
@@ -675,27 +689,55 @@ def evaluate_candidate(
         )
         return asset, band, metrics
 
-    workers = max(1, int(retrieval_config.get("asset_read_workers", 1)))
     band_started = time.perf_counter()
-    network_before = _network_received_bytes()
-    if workers == 1:
-        results = [read_band(asset) for asset in band_names]
-    else:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = {asset: pool.submit(read_band, asset) for asset in band_names}
-            results = [futures[asset].result() for asset in band_names]
-    network_after = _network_received_bytes()
-    for asset, band, metrics in results:
-        arrays.append(band.astype(np.int16, copy=False))
-        spectral_valid &= np.isfinite(band) & (band != nodata)
+    if band_cache_path is not None and band_cache_path.exists():
+        try:
+            with np.load(band_cache_path, allow_pickle=False) as cached:
+                cached_data = cached["data"]
+                cached_assets = cached["band_assets"].astype(str).tolist()
+            band_cache_path.touch()
+            if cached_data.shape != (6, size, size) or cached_data.dtype != np.int16:
+                raise ValueError("Persistent six-band cache failed shape/dtype validation")
+            if cached_assets != band_names:
+                raise ValueError("Persistent six-band cache failed frozen band-order validation")
+            arrays = [cached_data[index] for index in range(6)]
+            band_returned_bytes = int(cached_data.nbytes)
+            band_cache_hit = True
+            band_cache_miss = False
+        except (OSError, ValueError, KeyError):
+            band_cache_path.unlink(missing_ok=True)
+    if not band_cache_hit:
+        workers = max(1, int(retrieval_config.get("asset_read_workers", 1)))
+        network_before = _network_received_bytes()
         if workers == 1:
-            band_bytes += metrics.bytes_read_by_client
-        band_returned_bytes += metrics.bytes_returned_to_rasterio
-        band_cache_hits += metrics.range_cache_hits
-        band_cache_misses += metrics.range_cache_misses
+            results = [read_band(asset) for asset in band_names]
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {asset: pool.submit(read_band, asset) for asset in band_names}
+                results = [futures[asset].result() for asset in band_names]
+        network_after = _network_received_bytes()
+        for asset, band, metrics in results:
+            arrays.append(band.astype(np.int16, copy=False))
+            if workers == 1:
+                band_bytes += metrics.bytes_read_by_client
+            band_returned_bytes += metrics.bytes_returned_to_rasterio
+            band_cache_hits += metrics.range_cache_hits
+            band_cache_misses += metrics.range_cache_misses
+        if workers > 1:
+            band_bytes = max(0, network_after - network_before)
+        if band_cache_path is not None:
+            band_cache_path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = band_cache_path.with_suffix(band_cache_path.suffix + ".tmp")
+            with temporary.open("wb") as handle:
+                np.savez_compressed(
+                    handle,
+                    data=np.stack(arrays).astype(np.int16, copy=False),
+                    band_assets=np.asarray(band_names),
+                )
+            temporary.replace(band_cache_path)
+    for band in arrays:
+        spectral_valid &= np.isfinite(band) & (band != nodata)
     band_seconds = time.perf_counter() - band_started
-    if workers > 1:
-        band_bytes = max(0, network_after - network_before)
     qa_started = time.perf_counter()
     stats, valid = fmask_statistics(
         fmask, spectral_valid, fill_value=int(contract["qa_policy"]["fill_value"])
@@ -732,6 +774,8 @@ def evaluate_candidate(
         band_returned_bytes,
         band_cache_hits,
         band_cache_misses,
+        band_cache_hit,
+        band_cache_miss,
     )
 
 

@@ -1,0 +1,99 @@
+step_version: 6
+status: authorized_retrieval_pre_model
+random_seed: 20260815
+
+source_parquet: fire_dataset_v1.0.0.parquet
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+primary_split: artifacts/splits/spatiotemporal_primary.csv
+research_contract: configs/research_contract.yaml
+feature_policy: configs/feature_policy.yaml
+eo_contract: configs/eo_contract_v1.yaml
+eo_eligibility: configs/eo_eligibility_v1.yaml
+step3_config: configs/step3_prithvi.yaml
+
+population:
+  included_splits: [train, validation, test]
+  expected_rows: 503143
+  output: artifacts/step6/retrieval_population.parquet
+  contains_target_label: false
+  sensor_eras:
+    l30_dominant:
+      start: '2013-01-01'
+      end_exclusive: '2015-11-28'
+    transition:
+      start: '2015-11-28'
+      end_exclusive: '2017-01-01'
+    s30_available:
+      start: '2017-01-01'
+      end_exclusive: '2023-01-01'
+
+state:
+  database: artifacts/step6/retrieval_state.sqlite
+  schema_version: 1
+  terminal_statuses: [terminal_ineligible, embedding_complete]
+  transient_statuses: [pending_fmask, retryable_failure]
+  maximum_total_row_attempts: 3
+  sqlite_journal_mode: WAL
+  sqlite_synchronous: FULL
+
+catalog:
+  endpoint: https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+  client_id: wildfire-prithvi-step6
+  collections: [HLSS30_2.0, HLSL30_2.0]
+  request_timeout_seconds: 60
+  max_retries: 8
+  grouped_page_size: 1000
+  minimum_seconds_between_grouped_requests: 10.0
+  bbox_padding_degrees: 0.0001
+  grouped_cache_directory: artifacts/step6/grouped_cmr_cache
+  grouped_plan_output: artifacts/step6/grouped_cmr_plan.json
+  grouped_metrics_output: artifacts/step6/grouped_cmr_metrics.json
+  grouped_access_metrics_output: artifacts/step6/grouped_cmr_access_metrics.json
+  grouped_blocker_output: artifacts/step6/grouped_cmr_rate_limit_blocker.json
+  repaired_equivalence_validation: artifacts/step5c_repaired_cache_validation.json
+
+retrieval:
+  access_method: Earthaccess in-memory login plus native GDAL authenticated COG range reads
+  fsspec_block_size_bytes: 262144
+  fsspec_cache_type: blockcache
+  read_six_bands_only_after_fmask_can_pass: true
+  population_fmask_only: false
+  stop_after_deterministic_t4: true
+  asset_read_workers: 2
+  bounded_cache_root: /home/rouardaouivm4677/.cache/wildfire-prithvi-step6
+  fmask_window_cache_directory: /home/rouardaouivm4677/.cache/wildfire-prithvi-step6/fmask
+  six_band_window_cache_directory: /home/rouardaouivm4677/.cache/wildfire-prithvi-step6/six_band_windows
+  bounded_raster_cache_directory: /home/rouardaouivm4677/.cache/wildfire-prithvi-step6/selected
+  bounded_cache_max_bytes: 21474836480
+  seed_step5_fmask_cache: artifacts/step5_fmask_window_cache
+  seed_step5_embeddings: artifacts/step5_t4_embeddings.parquet
+  seed_step5_frames: artifacts/step5_true_t4_frames.csv
+  checkpoint_every_rows: 1
+  maximum_rows_per_process: 512
+  processing_order: split_then_spatial_group_then_target_date_then_source_row_id
+
+outputs:
+  embeddings: artifacts/step6/prithvi_embeddings.parquet
+  provenance: artifacts/step6/eo_provenance.parquet
+  matched_cohort: artifacts/step6/matched_cohort.csv
+  development_cohort: artifacts/step6/matched_development_cohort.parquet
+  retrieval_metrics: artifacts/step6/retrieval_metrics.json
+  feature_manifest: artifacts/step6/feature_manifest.json
+  xgb_trials: artifacts/step6/xgb_trials.csv
+  validation_metrics: artifacts/step6/validation_metrics.csv
+  test_metrics: artifacts/step6/test_metrics.csv
+  paired_differences: artifacts/step6/paired_differences.csv
+  predictions_test: artifacts/step6/predictions_test.parquet
+  test_calibration: artifacts/step6/test_calibration.csv
+  robustness: artifacts/step6/robustness.csv
+  feature_importance: artifacts/step6/feature_importance.csv
+  confusion_matrices: artifacts/step6/confusion_matrices.csv
+  final_models: configs/step6_final_models.yaml
+  report: reports/step6_matched_model_benchmark.md
+
+modeling_gate:
+  require_all_population_rows_terminal: true
+  require_embedding_dimension: 192
+  require_identical_abc_rows: true
+  forbid_test_evaluation_before_final_models_hash: true
+  grouped_bootstrap_replicates: 2000
