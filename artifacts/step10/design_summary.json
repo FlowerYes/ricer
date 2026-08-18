@@ -1,0 +1,73 @@
+{
+  "component_rule": "same-label 10 km / 14 days; inverse-size weight normalized within split/class",
+  "counts": {
+    "test": {
+      "components": 217,
+      "positives": 2199,
+      "rows": 4398,
+      "supergroups": 6
+    },
+    "train": {
+      "components": 235,
+      "positives": 2369,
+      "rows": 4738,
+      "supergroups": 6
+    },
+    "validation": {
+      "components": 113,
+      "positives": 946,
+      "rows": 1892,
+      "supergroups": 6
+    }
+  },
+  "cross_split_component_count": 0,
+  "embargoes": {
+    "train_validation_days": 14,
+    "validation_test_days": 31
+  },
+  "embedding_sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+  "entire_exploratory_cohort_excluded": 19117,
+  "eo_contract_sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+  "feature_policy_sha256": "82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10",
+  "matching": "within split/stratum; exact year-month, then year-season, then year; nearest static context",
+  "provenance_sha256": "2e04fb3acd59b4995047e0625aa9951597d054a98847d6269b8c71c99c22b0ba",
+  "remaining_eligible_before_design": 84951,
+  "row_hashes": {
+    "test": "cd99cf9b62cd825795b5459a4210490ffa2d8279348deac772dcd1cce0548432",
+    "train": "7a1a13080023ae961e193ede4206033b112b138aee253b4e057c996ae1fd232c",
+    "validation": "798ecf9e88bf23d6f432d36437ae311fa0adf66b285a132f2760f4c8560b6143"
+  },
+  "source_rows_2020plus_with_embeddings": 104068,
+  "status": "confirmatory_split_frozen_before_modeling",
+  "stratum": "1.5-degree geographic grid plus TRAIN-derived sea-distance quartile",
+  "test_performance_inspected": false,
+  "test_supergroups": [
+    "g19_-5",
+    "g20_-5",
+    "g20_-6",
+    "g21_-6",
+    "g22_-4",
+    "g23_-2"
+  ],
+  "time_windows": {
+    "test": "from 2021-02-01",
+    "train": "through 2020-08-31",
+    "validation": "2020-09-15 through 2020-12-31"
+  },
+  "train_supergroups": [
+    "g19_-7",
+    "g21_-4",
+    "g21_-5",
+    "g21_-7",
+    "g22_-6",
+    "g23_-4"
+  ],
+  "validation_supergroups": [
+    "g18_-8",
+    "g20_-7",
+    "g21_-3",
+    "g22_-3",
+    "g22_-5",
+    "g23_-3"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "byte_measurement_caveat": "Per-read host RX deltas overlap under concurrency; recorded bytes are approximate and may be inflated.",
+  "candidate_products_per_row": {
+    "max": 51,
+    "mean": 10.465140478668054,
+    "median": 9.0,
+    "p90": 21.0
+  },
+  "checkpoint_wall_rows_per_hour": 3192.23323195643,
+  "completed_production_rows": 961,
+  "exact_chip_cache_hits": 0,
+  "fmask": {
+    "estimated_bytes": 4505140789,
+    "estimation_basis": {
+      "HLSL30_2.0": {
+        "mean": 860828.9744318182,
+        "median": 699026.0,
+        "n": 352,
+        "p90": 1736970.7000000002
+      },
+      "HLSS30_2.0": {
+        "mean": 706353.216101695,
+        "median": 600854.5,
+        "n": 2832,
+        "p90": 1265631.3000000003
+      }
+    },
+    "logical_windows": 6741,
+    "remote_asset_opens": 6741,
+    "useful_224x224_bytes": 338236416
+  },
+  "fmask_evaluations": {
+    "eligible_mean": 8.341288782816228,
+    "eligible_median": 8.0,
+    "terminal_mean": 5.988929889298893,
+    "terminal_median": 5.0
+  },
+  "reads_every_plausible_acquisition": false,
+  "recorded_bytes": 52023860286,
+  "recorded_bytes_per_completed_row": 54135130.37044745,
+  "recorded_to_useful_byte_ratio": 20.977796108532562,
+  "reported_problem_snapshot_rows_per_hour": 49.7,
+  "requests_per_completed_row": 29.222684703433924,
+  "root_cause": "E_combination_B_and_C",
+  "root_cause_detail": "Candidate-level Fmask qualification is followed by six-band retrieval for every Fmask-acceptable candidate before spacing yields T4. There is no evidence of duplicate post-T4 reads; zero exact-cache hits reflect mostly unique product/window identities.",
+  "six_band": {
+    "candidate_bundles_read": 3557,
+    "estimated_bytes": 47518719497,
+    "logical_windows": 21342,
+    "remote_asset_opens": 21342,
+    "useful_224x224_bytes": 2141712384
+  },
+  "stac_item_resolution_requests": 0,
+  "stops_after_exact_t4": true,
+  "total_logical_remote_asset_opens": 28083,
+  "useful_bytes": 2479948800
+}

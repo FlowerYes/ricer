@@ -1,0 +1,53 @@
+{
+  "component_rule": {
+    "days": 14,
+    "distance_km": 10,
+    "same_label": true
+  },
+  "counts": {
+    "test": {
+      "components": 303,
+      "fine_cells": 19,
+      "positives": 6383,
+      "rows": 12539
+    },
+    "train": {
+      "components": 538,
+      "fine_cells": 43,
+      "positives": 42381,
+      "rows": 77916
+    },
+    "validation": {
+      "components": 219,
+      "fine_cells": 11,
+      "positives": 1413,
+      "rows": 3273
+    }
+  },
+  "effective_sample_size": {
+    "test": 1006.1529501098138,
+    "train": 1975.3680024401006,
+    "validation": 659.7487127339148
+  },
+  "eligible_embeddings": 104068,
+  "embargo_rows_excluded": 2483,
+  "embedding_sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+  "eo_contract_sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+  "feature_policy_sha256": "82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10",
+  "row_hashes": {
+    "test": "07a137890c139b35da681d9c524cf3c9a76f2837a73b4a96e87dc2eb21909181",
+    "train": "f36375be99fe99e4c05d34cc542eba303cd04648a296d1938610c25d873ebb69",
+    "validation": "4df62db31d05d83b7d037fa354d99fddeffcc36e795d06c772bf289d75632e8f"
+  },
+  "spent_test_rows_excluded": 7857,
+  "status": "split_frozen_before_modeling",
+  "test_metrics_opened": false,
+  "time_windows": {
+    "test_start": "2021-08-01",
+    "train_end": "2020-12-31",
+    "validation": [
+      "2021-02-01",
+      "2021-06-30"
+    ]
+  }
+}

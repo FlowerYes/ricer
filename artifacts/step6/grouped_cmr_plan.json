@@ -1,0 +1,4696 @@
+{
+  "estimated_request_reduction_count": 502992,
+  "estimated_request_reduction_fraction": 0.9996998865133769,
+  "groups": [
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_00",
+      "latitude_max": 28.89361000061035,
+      "latitude_min": 27.136735916137695,
+      "longitude_max": -9.565784454345703,
+      "longitude_min": -12.035531044006348,
+      "query": {
+        "bbox": [
+          -12.035631044006347,
+          27.136635916137696,
+          -9.565684454345703,
+          28.89371000061035
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "5a8426f92ed47968a66eeac0d4af35015c97276df3ac2277c6a2b77375a59071",
+      "query_start": "2012-11-02",
+      "source_row_count": 4773,
+      "spatial_group": "station_00",
+      "target_year": 2013,
+      "unique_point_count": 4773
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_02",
+      "latitude_max": 29.517671585083008,
+      "latitude_min": 29.137365341186523,
+      "longitude_max": -9.74660873413086,
+      "longitude_min": -10.3557710647583,
+      "query": {
+        "bbox": [
+          -10.3558710647583,
+          29.137265341186524,
+          -9.74650873413086,
+          29.517771585083008
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "e5210e37bac110e977d2d2c347152c6084bcf3fbddf6456d7b5c97f3e96e3fa7",
+      "query_start": "2012-11-02",
+      "source_row_count": 218,
+      "spatial_group": "station_02",
+      "target_year": 2013,
+      "unique_point_count": 218
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_04",
+      "latitude_max": 30.713611602783203,
+      "latitude_min": 30.188852310180664,
+      "longitude_max": -9.029632568359375,
+      "longitude_min": -9.471763610839844,
+      "query": {
+        "bbox": [
+          -9.471863610839844,
+          30.188752310180664,
+          -9.029532568359375,
+          30.713711602783203
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-03T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "f46fb499820ecda12ff0c46de7864566803b55673458686125ae814c46bfd135",
+      "query_start": "2012-11-03",
+      "source_row_count": 4854,
+      "spatial_group": "station_04",
+      "target_year": 2013,
+      "unique_point_count": 4854
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_08",
+      "latitude_max": 31.832143783569336,
+      "latitude_min": 30.883577346801758,
+      "longitude_max": -8.922574043273926,
+      "longitude_min": -9.804977416992188,
+      "query": {
+        "bbox": [
+          -9.805077416992187,
+          30.883477346801758,
+          -8.922474043273926,
+          31.832243783569336
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-21T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "312873dde89e8a063d1523ba3e5cddfedfe92f6db94c755d3f0dc13356b2e78f",
+      "query_start": "2012-11-21",
+      "source_row_count": 1563,
+      "spatial_group": "station_08",
+      "target_year": 2013,
+      "unique_point_count": 1563
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_10",
+      "latitude_max": 32.757625579833984,
+      "latitude_min": 30.65407371520996,
+      "longitude_max": -3.018683910369873,
+      "longitude_min": -5.321114540100098,
+      "query": {
+        "bbox": [
+          -5.321214540100097,
+          30.65397371520996,
+          -3.018583910369873,
+          32.75772557983399
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "a78305d37a96b2a7fec89b37864fad92795767423e31cedfb11ae5eff46e52aa",
+      "query_start": "2012-11-02",
+      "source_row_count": 4674,
+      "spatial_group": "station_10",
+      "target_year": 2013,
+      "unique_point_count": 4674
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_11",
+      "latitude_max": 32.83193588256836,
+      "latitude_min": 31.6466064453125,
+      "longitude_max": -8.50261116027832,
+      "longitude_min": -9.493743896484375,
+      "query": {
+        "bbox": [
+          -9.493843896484375,
+          31.6465064453125,
+          -8.50251116027832,
+          32.83203588256836
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "e06db7ae65ec24416e2bf9dd1705033010ac06c153dd05c061fe0362aea87a43",
+      "query_start": "2012-11-02",
+      "source_row_count": 1600,
+      "spatial_group": "station_11",
+      "target_year": 2013,
+      "unique_point_count": 1600
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_12",
+      "latitude_max": 32.61116409301758,
+      "latitude_min": 31.427804946899414,
+      "longitude_max": -5.469962120056152,
+      "longitude_min": -7.127664089202881,
+      "query": {
+        "bbox": [
+          -7.127764089202881,
+          31.427704946899414,
+          -5.469862120056153,
+          32.61126409301758
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "fd000533d3416b5737d2f325d439027febe0a7ae0f96ed1b443934ef75668c1c",
+      "query_start": "2012-11-02",
+      "source_row_count": 3458,
+      "spatial_group": "station_12",
+      "target_year": 2013,
+      "unique_point_count": 3458
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_13",
+      "latitude_max": 33.29483413696289,
+      "latitude_min": 32.013607025146484,
+      "longitude_max": -5.44230318069458,
+      "longitude_min": -6.669837951660156,
+      "query": {
+        "bbox": [
+          -6.669937951660156,
+          32.01350702514648,
+          -5.44220318069458,
+          33.294934136962894
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-16T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "ab034cd148948207aec567631e5d1ecfee8f09ebd4be6eb6282108101a4d5f02",
+      "query_start": "2012-11-16",
+      "source_row_count": 3306,
+      "spatial_group": "station_13",
+      "target_year": 2013,
+      "unique_point_count": 3306
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_14",
+      "latitude_max": 33.36124801635742,
+      "latitude_min": 32.05990219116211,
+      "longitude_max": -3.3215525150299072,
+      "longitude_min": -5.525259494781494,
+      "query": {
+        "bbox": [
+          -5.525359494781494,
+          32.059802191162106,
+          -3.321452515029907,
+          33.361348016357425
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "2aa0d77064ba22d2d0bdd22c10410f53d7e6e664d3e315f82116bdcbaa50b503",
+      "query_start": "2012-11-02",
+      "source_row_count": 4589,
+      "spatial_group": "station_14",
+      "target_year": 2013,
+      "unique_point_count": 4589
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_15",
+      "latitude_max": 33.44637680053711,
+      "latitude_min": 33.16644287109375,
+      "longitude_max": -7.5144362449646,
+      "longitude_min": -8.04404354095459,
+      "query": {
+        "bbox": [
+          -8.04414354095459,
+          33.16634287109375,
+          -7.5143362449646,
+          33.44647680053711
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "afd3a9d885417a31466aa36621ff183424b1f84c6349f24c717aca6c5eb4cbaf",
+      "query_start": "2012-11-02",
+      "source_row_count": 3743,
+      "spatial_group": "station_15",
+      "target_year": 2013,
+      "unique_point_count": 3743
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_16",
+      "latitude_max": 33.68959045410156,
+      "latitude_min": 33.37672805786133,
+      "longitude_max": -7.55243444442749,
+      "longitude_min": -8.117157936096191,
+      "query": {
+        "bbox": [
+          -8.117257936096191,
+          33.376628057861325,
+          -7.5523344444274905,
+          33.689690454101566
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-19T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "d798a70924d6f1872ca966154b8ac4f69ec82e10c0b83ac31179d1a0bd77fb85",
+      "query_start": "2012-11-19",
+      "source_row_count": 809,
+      "spatial_group": "station_16",
+      "target_year": 2013,
+      "unique_point_count": 809
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_19",
+      "latitude_max": 34.20811462402344,
+      "latitude_min": 33.44572830200195,
+      "longitude_max": -6.214863300323486,
+      "longitude_min": -6.88247537612915,
+      "query": {
+        "bbox": [
+          -6.88257537612915,
+          33.44562830200195,
+          -6.214763300323487,
+          34.20821462402344
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "da960341be376463bb279fcbb3618b5a1fa64d895f8b0792dad6c65692a078b2",
+      "query_start": "2012-11-02",
+      "source_row_count": 1345,
+      "spatial_group": "station_19",
+      "target_year": 2013,
+      "unique_point_count": 1345
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_20",
+      "latitude_max": 34.71520233154297,
+      "latitude_min": 33.61723327636719,
+      "longitude_max": -3.8509132862091064,
+      "longitude_min": -4.156077861785889,
+      "query": {
+        "bbox": [
+          -4.156177861785888,
+          33.617133276367184,
+          -3.8508132862091062,
+          34.71530233154297
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "6f0a5ab9a0b1fd10f1fa343b2be3793f30975af4e75f505e519763df803aef74",
+      "query_start": "2012-11-02",
+      "source_row_count": 999,
+      "spatial_group": "station_20",
+      "target_year": 2013,
+      "unique_point_count": 999
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_21",
+      "latitude_max": 34.5758056640625,
+      "latitude_min": 34.14569854736328,
+      "longitude_max": -6.59240198135376,
+      "longitude_min": -6.608127117156982,
+      "query": {
+        "bbox": [
+          -6.608227117156982,
+          34.14559854736328,
+          -6.59230198135376,
+          34.5759056640625
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-10T00:00:00+00:00/2013-12-29T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-29",
+      "query_hash": "11e6f4f239f02424e3429b36c54d848538b3e4b237204cde12870f21a62fba3f",
+      "query_start": "2012-11-10",
+      "source_row_count": 25,
+      "spatial_group": "station_21",
+      "target_year": 2013,
+      "unique_point_count": 25
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_23",
+      "latitude_max": 35.33050537109375,
+      "latitude_min": 34.37742614746094,
+      "longitude_max": -2.3981711864471436,
+      "longitude_min": -3.539120674133301,
+      "query": {
+        "bbox": [
+          -3.539220674133301,
+          34.377326147460934,
+          -2.3980711864471433,
+          35.33060537109375
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-08T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "f97f36e9b224285b870b46c8eb620bdfa85d3c6847fbdfdbbe6b3012a28d9b3a",
+      "query_start": "2012-11-08",
+      "source_row_count": 4613,
+      "spatial_group": "station_23",
+      "target_year": 2013,
+      "unique_point_count": 4613
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_25",
+      "latitude_max": 35.37761306762695,
+      "latitude_min": 34.61252212524414,
+      "longitude_max": -4.604369163513184,
+      "longitude_min": -5.648349285125732,
+      "query": {
+        "bbox": [
+          -5.648449285125732,
+          34.61242212524414,
+          -4.604269163513184,
+          35.377713067626956
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-01-11T00:00:00+00:00/2013-04-15T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-04-15",
+      "query_hash": "dccaef17115b12504694ad736ab9b7dd47a3c285b0a38b3a578700bc37e7de95",
+      "query_start": "2013-01-11",
+      "source_row_count": 73,
+      "spatial_group": "station_25",
+      "target_year": 2013,
+      "unique_point_count": 73
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_26",
+      "latitude_max": 35.3989372253418,
+      "latitude_min": 34.699825286865234,
+      "longitude_max": -3.343463182449341,
+      "longitude_min": -4.569273948669434,
+      "query": {
+        "bbox": [
+          -4.569373948669433,
+          34.69972528686523,
+          -3.3433631824493406,
+          35.3990372253418
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "ee075afbe5a3b7d376665504b1d07279654fca8f01167f56739ffcda065c1af2",
+      "query_start": "2012-11-02",
+      "source_row_count": 3371,
+      "spatial_group": "station_26",
+      "target_year": 2013,
+      "unique_point_count": 3371
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_27",
+      "latitude_max": 35.9068603515625,
+      "latitude_min": 35.37168884277344,
+      "longitude_max": -4.7137227058410645,
+      "longitude_min": -5.696313381195068,
+      "query": {
+        "bbox": [
+          -5.696413381195068,
+          35.371588842773434,
+          -4.713622705841065,
+          35.9069603515625
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-02T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "d299ea84d37ce403fe263dcddb3ca40af4284c5c773221c8af7ca1cc1a8354ff",
+      "query_start": "2012-11-02",
+      "source_row_count": 2113,
+      "spatial_group": "station_27",
+      "target_year": 2013,
+      "unique_point_count": 2113
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2013_spatial_station_28",
+      "latitude_max": 35.78123092651367,
+      "latitude_min": 35.34282302856445,
+      "longitude_max": -5.677507400512695,
+      "longitude_min": -6.0764479637146,
+      "query": {
+        "bbox": [
+          -6.076547963714599,
+          35.34272302856445,
+          -5.6774074005126955,
+          35.781330926513675
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2012-11-05T00:00:00+00:00/2013-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2013-12-31",
+      "query_hash": "0f32595cb105ee7ee88bf4ef9867f3d2d0bd544c72b818ef33b05034f1c12b9f",
+      "query_start": "2012-11-05",
+      "source_row_count": 1608,
+      "spatial_group": "station_28",
+      "target_year": 2013,
+      "unique_point_count": 1608
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_00",
+      "latitude_max": 28.90615463256836,
+      "latitude_min": 27.13514518737793,
+      "longitude_max": -9.557366371154785,
+      "longitude_min": -12.035126686096191,
+      "query": {
+        "bbox": [
+          -12.035226686096191,
+          27.13504518737793,
+          -9.557266371154785,
+          28.90625463256836
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "eefbb493a3759ac80bed62a94fd82e6bd06dfd2aabd182f61e8c4802427e1879",
+      "query_start": "2013-10-03",
+      "source_row_count": 5002,
+      "spatial_group": "station_00",
+      "target_year": 2014,
+      "unique_point_count": 5002
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_02",
+      "latitude_max": 29.515199661254883,
+      "latitude_min": 29.15618896484375,
+      "longitude_max": -9.762091636657715,
+      "longitude_min": -10.319632530212402,
+      "query": {
+        "bbox": [
+          -10.319732530212402,
+          29.15608896484375,
+          -9.761991636657715,
+          29.515299661254883
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-04T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "34cb2ba36c58f39993533f6b722a3dea4fea7f8e37adc01a4679a62727b2ac13",
+      "query_start": "2013-10-04",
+      "source_row_count": 252,
+      "spatial_group": "station_02",
+      "target_year": 2014,
+      "unique_point_count": 252
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_04",
+      "latitude_max": 30.813806533813477,
+      "latitude_min": 30.175212860107422,
+      "longitude_max": -9.024848937988281,
+      "longitude_min": -9.473737716674805,
+      "query": {
+        "bbox": [
+          -9.473837716674804,
+          30.175112860107422,
+          -9.024748937988281,
+          30.813906533813476
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-10T00:00:00+00:00/2014-12-28T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-28",
+      "query_hash": "4a802b4705282fdf4c8d3d933429fc6b177a05476db9f28b34ac5091e6c52a3d",
+      "query_start": "2013-10-10",
+      "source_row_count": 2663,
+      "spatial_group": "station_04",
+      "target_year": 2014,
+      "unique_point_count": 2663
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_08",
+      "latitude_max": 31.833633422851562,
+      "latitude_min": 30.88233184814453,
+      "longitude_max": -8.923425674438477,
+      "longitude_min": -9.804835319519043,
+      "query": {
+        "bbox": [
+          -9.804935319519043,
+          30.88223184814453,
+          -8.923325674438477,
+          31.833733422851562
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "10b03348ede8d311146784c6f49b484213ffc672db23650687721ff9035d5076",
+      "query_start": "2013-10-03",
+      "source_row_count": 1769,
+      "spatial_group": "station_08",
+      "target_year": 2014,
+      "unique_point_count": 1769
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_10",
+      "latitude_max": 32.689571380615234,
+      "latitude_min": 30.66868019104004,
+      "longitude_max": -3.0148444175720215,
+      "longitude_min": -5.323720455169678,
+      "query": {
+        "bbox": [
+          -5.3238204551696775,
+          30.66858019104004,
+          -3.0147444175720213,
+          32.68967138061524
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "10c0cb93e4f8469621e867c9915253145b23cd5c626312959a28b5c7986418e2",
+      "query_start": "2013-10-03",
+      "source_row_count": 6105,
+      "spatial_group": "station_10",
+      "target_year": 2014,
+      "unique_point_count": 6105
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_11",
+      "latitude_max": 32.83884811401367,
+      "latitude_min": 31.648590087890625,
+      "longitude_max": -8.504899024963379,
+      "longitude_min": -9.492602348327637,
+      "query": {
+        "bbox": [
+          -9.492702348327636,
+          31.648490087890625,
+          -8.50479902496338,
+          32.838948114013675
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "730214eeff3719bf6cc330c778eaa20b49416d6c4aecd7241d648c7661d8c7b5",
+      "query_start": "2013-10-03",
+      "source_row_count": 1961,
+      "spatial_group": "station_11",
+      "target_year": 2014,
+      "unique_point_count": 1961
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_12",
+      "latitude_max": 32.60325622558594,
+      "latitude_min": 31.427753448486328,
+      "longitude_max": -5.48207426071167,
+      "longitude_min": -7.130209445953369,
+      "query": {
+        "bbox": [
+          -7.130309445953369,
+          31.42765344848633,
+          -5.48197426071167,
+          32.60335622558594
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "07a3e788c2cdc8bf0fc5b336fb995ae50a4cd4887cc0b19f15e931a88e1a4a57",
+      "query_start": "2013-10-03",
+      "source_row_count": 2861,
+      "spatial_group": "station_12",
+      "target_year": 2014,
+      "unique_point_count": 2861
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_13",
+      "latitude_max": 33.304439544677734,
+      "latitude_min": 32.007530212402344,
+      "longitude_max": -5.437403678894043,
+      "longitude_min": -6.666997909545898,
+      "query": {
+        "bbox": [
+          -6.667097909545898,
+          32.00743021240234,
+          -5.437303678894043,
+          33.30453954467774
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-07T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-07",
+      "query_hash": "51ef3beb9c4dbb6864d87fa5d093edd333a7121eeeb22dec978022f7cac82e45",
+      "query_start": "2013-10-03",
+      "source_row_count": 3522,
+      "spatial_group": "station_13",
+      "target_year": 2014,
+      "unique_point_count": 3522
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_14",
+      "latitude_max": 33.35607147216797,
+      "latitude_min": 32.05824661254883,
+      "longitude_max": -3.325911283493042,
+      "longitude_min": -5.536980628967285,
+      "query": {
+        "bbox": [
+          -5.537080628967285,
+          32.058146612548825,
+          -3.325811283493042,
+          33.35617147216797
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "a3b85a74e80824fd5bf8b719acb9caf748e0bbae964e2e4c2efdd13a6ce737ef",
+      "query_start": "2013-10-03",
+      "source_row_count": 4497,
+      "spatial_group": "station_14",
+      "target_year": 2014,
+      "unique_point_count": 4497
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_15",
+      "latitude_max": 33.44457244873047,
+      "latitude_min": 33.16107177734375,
+      "longitude_max": -7.51636266708374,
+      "longitude_min": -8.05245590209961,
+      "query": {
+        "bbox": [
+          -8.05255590209961,
+          33.16097177734375,
+          -7.5162626670837405,
+          33.44467244873047
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "aa1cc7cd42a6a2291d433b77ff4db59b4e52898b1a19700e11e438feb10c2635",
+      "query_start": "2013-10-03",
+      "source_row_count": 4095,
+      "spatial_group": "station_15",
+      "target_year": 2014,
+      "unique_point_count": 4095
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_16",
+      "latitude_max": 33.71719741821289,
+      "latitude_min": 33.3592643737793,
+      "longitude_max": -7.548678398132324,
+      "longitude_min": -8.088606834411621,
+      "query": {
+        "bbox": [
+          -8.08870683441162,
+          33.359164373779294,
+          -7.5485783981323245,
+          33.717297418212894
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-30",
+      "query_hash": "a91ce6742af1b7acc9c3a8061290c037248807d1a69f9e75b04564ca4d67e8a1",
+      "query_start": "2013-10-03",
+      "source_row_count": 937,
+      "spatial_group": "station_16",
+      "target_year": 2014,
+      "unique_point_count": 937
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_19",
+      "latitude_max": 34.21858215332031,
+      "latitude_min": 33.44108963012695,
+      "longitude_max": -6.222989559173584,
+      "longitude_min": -6.874281406402588,
+      "query": {
+        "bbox": [
+          -6.874381406402588,
+          33.44098963012695,
+          -6.222889559173584,
+          34.218682153320316
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-28T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-28",
+      "query_hash": "ebeee207a290169e93c38619911e9e7f44c3d8d3b37d8165ea785e69c8c52ba7",
+      "query_start": "2013-10-03",
+      "source_row_count": 1114,
+      "spatial_group": "station_19",
+      "target_year": 2014,
+      "unique_point_count": 1114
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_20",
+      "latitude_max": 34.720420837402344,
+      "latitude_min": 33.64167022705078,
+      "longitude_max": -3.8512868881225586,
+      "longitude_min": -4.1549530029296875,
+      "query": {
+        "bbox": [
+          -4.155053002929687,
+          33.64157022705078,
+          -3.8511868881225584,
+          34.72052083740235
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "8f56038fa43ea437370a0663a1c9a13b8168bc86c83631a4ee1f50436374f417",
+      "query_start": "2013-10-03",
+      "source_row_count": 326,
+      "spatial_group": "station_20",
+      "target_year": 2014,
+      "unique_point_count": 326
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_21",
+      "latitude_max": 34.50450134277344,
+      "latitude_min": 34.15361785888672,
+      "longitude_max": -6.591724872589111,
+      "longitude_min": -6.608038425445557,
+      "query": {
+        "bbox": [
+          -6.608138425445556,
+          34.153517858886715,
+          -6.591624872589112,
+          34.50460134277344
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-11-05T00:00:00+00:00/2014-12-28T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-28",
+      "query_hash": "2b44ba83ff5819884d35e151287c617188057134662606855cc9b8ff2ccb0c02",
+      "query_start": "2013-11-05",
+      "source_row_count": 58,
+      "spatial_group": "station_21",
+      "target_year": 2014,
+      "unique_point_count": 58
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_23",
+      "latitude_max": 35.31810760498047,
+      "latitude_min": 34.40709686279297,
+      "longitude_max": -2.414397716522217,
+      "longitude_min": -3.543069362640381,
+      "query": {
+        "bbox": [
+          -3.543169362640381,
+          34.406996862792965,
+          -2.4142977165222166,
+          35.31820760498047
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-04-06T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-04-06",
+      "query_hash": "9c1c88bac62c8bb5be6baf51bd9d84d573b17b7d761ddd4ef7ce3aa264c7cbd9",
+      "query_start": "2013-10-03",
+      "source_row_count": 684,
+      "spatial_group": "station_23",
+      "target_year": 2014,
+      "unique_point_count": 684
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_25",
+      "latitude_max": 35.391021728515625,
+      "latitude_min": 34.55601119995117,
+      "longitude_max": -4.5700459480285645,
+      "longitude_min": -5.702171325683594,
+      "query": {
+        "bbox": [
+          -5.7022713256835935,
+          34.55591119995117,
+          -4.569945948028565,
+          35.39112172851563
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-11-07T00:00:00+00:00/2014-12-01T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-01",
+      "query_hash": "09b43e165af376f4283d7602eea0822e359039f4ec4e1e7dc5caf56159f13693",
+      "query_start": "2013-11-07",
+      "source_row_count": 6105,
+      "spatial_group": "station_25",
+      "target_year": 2014,
+      "unique_point_count": 6105
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_26",
+      "latitude_max": 35.3902587890625,
+      "latitude_min": 34.691627502441406,
+      "longitude_max": -3.3503518104553223,
+      "longitude_min": -4.5690388679504395,
+      "query": {
+        "bbox": [
+          -4.569138867950439,
+          34.6915275024414,
+          -3.350251810455322,
+          35.3903587890625
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-31",
+      "query_hash": "2ed1460e52fa2468c1e6b178b028c0488c48dd452afcf0ab2f86ac510fb90b79",
+      "query_start": "2013-10-03",
+      "source_row_count": 4165,
+      "spatial_group": "station_26",
+      "target_year": 2014,
+      "unique_point_count": 4165
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_27",
+      "latitude_max": 35.89554214477539,
+      "latitude_min": 35.372528076171875,
+      "longitude_max": -4.727810382843018,
+      "longitude_min": -5.689280033111572,
+      "query": {
+        "bbox": [
+          -5.689380033111572,
+          35.37242807617187,
+          -4.727710382843018,
+          35.895642144775394
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-30",
+      "query_hash": "25eb00f3a06d7ea9392deeabf6928acca333a8df7a7e16e2ee337396ebfb70e9",
+      "query_start": "2013-10-03",
+      "source_row_count": 3727,
+      "spatial_group": "station_27",
+      "target_year": 2014,
+      "unique_point_count": 3727
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2014_spatial_station_28",
+      "latitude_max": 35.75333786010742,
+      "latitude_min": 35.36761474609375,
+      "longitude_max": -5.688414096832275,
+      "longitude_min": -6.06907844543457,
+      "query": {
+        "bbox": [
+          -6.06917844543457,
+          35.36751474609375,
+          -5.688314096832276,
+          35.753437860107425
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2013-10-03T00:00:00+00:00/2014-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2014-12-30",
+      "query_hash": "d8a6d263866d852bc01e13cbabb99520aa730d3ba9a65d63db6f8852a959eecf",
+      "query_start": "2013-10-03",
+      "source_row_count": 1028,
+      "spatial_group": "station_28",
+      "target_year": 2014,
+      "unique_point_count": 1028
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_00",
+      "latitude_max": 28.908058166503906,
+      "latitude_min": 27.148012161254883,
+      "longitude_max": -9.574470520019531,
+      "longitude_min": -12.037558555603027,
+      "query": {
+        "bbox": [
+          -12.037658555603027,
+          27.147912161254883,
+          -9.574370520019531,
+          28.908158166503906
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "caf61bcafebc77385ea989a0bdb51b48a043a62e6d54b4fb97094ce6d66428df",
+      "query_start": "2014-10-03",
+      "source_row_count": 5598,
+      "spatial_group": "station_00",
+      "target_year": 2015,
+      "unique_point_count": 5598
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_02",
+      "latitude_max": 29.51932716369629,
+      "latitude_min": 29.14549446105957,
+      "longitude_max": -9.750004768371582,
+      "longitude_min": -10.34840202331543,
+      "query": {
+        "bbox": [
+          -10.34850202331543,
+          29.14539446105957,
+          -9.749904768371582,
+          29.51942716369629
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "368b37bf20b591c0ced70f131d2e3cea728904d5ba6f8f5d117ac720a5562b82",
+      "query_start": "2014-10-03",
+      "source_row_count": 285,
+      "spatial_group": "station_02",
+      "target_year": 2015,
+      "unique_point_count": 285
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_04",
+      "latitude_max": 30.730066299438477,
+      "latitude_min": 30.183502197265625,
+      "longitude_max": -9.03106689453125,
+      "longitude_min": -9.478494644165039,
+      "query": {
+        "bbox": [
+          -9.478594644165039,
+          30.183402197265625,
+          -9.03096689453125,
+          30.730166299438476
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-29T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-29",
+      "query_hash": "c920789f3ec47edd52f99e2d977343594b5495101d0b30f423314d849ac418da",
+      "query_start": "2014-10-03",
+      "source_row_count": 2007,
+      "spatial_group": "station_04",
+      "target_year": 2015,
+      "unique_point_count": 2007
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_08",
+      "latitude_max": 31.832786560058594,
+      "latitude_min": 30.88157081604004,
+      "longitude_max": -8.92521858215332,
+      "longitude_min": -9.803242683410645,
+      "query": {
+        "bbox": [
+          -9.803342683410644,
+          30.88147081604004,
+          -8.92511858215332,
+          31.832886560058594
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "16d0fd70001041c9f05bcf415b00cc1eccf661798794f1619547fd7fe03c597d",
+      "query_start": "2014-10-03",
+      "source_row_count": 1720,
+      "spatial_group": "station_08",
+      "target_year": 2015,
+      "unique_point_count": 1720
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_10",
+      "latitude_max": 32.706912994384766,
+      "latitude_min": 30.53443717956543,
+      "longitude_max": -3.018354892730713,
+      "longitude_min": -5.33085298538208,
+      "query": {
+        "bbox": [
+          -5.33095298538208,
+          30.53433717956543,
+          -3.0182548927307127,
+          32.70701299438477
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "d394507242d59865d6f841b9741905529959159d71c8a76433727e402cee1dd3",
+      "query_start": "2014-10-03",
+      "source_row_count": 6336,
+      "spatial_group": "station_10",
+      "target_year": 2015,
+      "unique_point_count": 6336
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_11",
+      "latitude_max": 32.83267593383789,
+      "latitude_min": 31.64784812927246,
+      "longitude_max": -8.508211135864258,
+      "longitude_min": -9.49952507019043,
+      "query": {
+        "bbox": [
+          -9.49962507019043,
+          31.64774812927246,
+          -8.508111135864258,
+          32.832775933837894
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "31e23a565676030fd94a3b70ffcc5285d21cafa3baa56c4cde3827bd49cc4a37",
+      "query_start": "2014-10-03",
+      "source_row_count": 3278,
+      "spatial_group": "station_11",
+      "target_year": 2015,
+      "unique_point_count": 3278
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_12",
+      "latitude_max": 32.590240478515625,
+      "latitude_min": 31.429298400878906,
+      "longitude_max": -5.479681968688965,
+      "longitude_min": -7.1219892501831055,
+      "query": {
+        "bbox": [
+          -7.122089250183105,
+          31.429198400878906,
+          -5.479581968688965,
+          32.59034047851563
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-09-11T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-09-11",
+      "query_hash": "069f61099303e38ea16f7d63759cb2ae336924dff7b1d737430972fcbe4b40de",
+      "query_start": "2014-10-03",
+      "source_row_count": 2415,
+      "spatial_group": "station_12",
+      "target_year": 2015,
+      "unique_point_count": 2415
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_14",
+      "latitude_max": 33.36151123046875,
+      "latitude_min": 32.052574157714844,
+      "longitude_max": -3.3234689235687256,
+      "longitude_min": -5.5301008224487305,
+      "query": {
+        "bbox": [
+          -5.53020082244873,
+          32.05247415771484,
+          -3.3233689235687254,
+          33.36161123046875
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "b7d4055fc960b64f757d1f5bd7a19b0da8a6fbfbed43f2e73337c295144cf5c2",
+      "query_start": "2014-10-03",
+      "source_row_count": 5187,
+      "spatial_group": "station_14",
+      "target_year": 2015,
+      "unique_point_count": 5187
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_15",
+      "latitude_max": 33.452964782714844,
+      "latitude_min": 33.159507751464844,
+      "longitude_max": -7.5109124183654785,
+      "longitude_min": -8.056836128234863,
+      "query": {
+        "bbox": [
+          -8.056936128234863,
+          33.15940775146484,
+          -7.510812418365479,
+          33.45306478271485
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "aa41e9fe7b8eb79c5e3353b17507c49d78e19eb813ffc8fcc3d418a37bfb0c9f",
+      "query_start": "2014-10-03",
+      "source_row_count": 4597,
+      "spatial_group": "station_15",
+      "target_year": 2015,
+      "unique_point_count": 4597
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_16",
+      "latitude_max": 33.681575775146484,
+      "latitude_min": 33.35519790649414,
+      "longitude_max": -7.553633689880371,
+      "longitude_min": -8.120575904846191,
+      "query": {
+        "bbox": [
+          -8.120675904846191,
+          33.35509790649414,
+          -7.553533689880371,
+          33.68167577514649
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-04T00:00:00+00:00/2015-12-27T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-27",
+      "query_hash": "af01f0e5e3d0dbfe72dd09fb1b60943bc4cf357866982941b5b958b1a29f20a1",
+      "query_start": "2014-10-04",
+      "source_row_count": 1112,
+      "spatial_group": "station_16",
+      "target_year": 2015,
+      "unique_point_count": 1112
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_19",
+      "latitude_max": 34.226890563964844,
+      "latitude_min": 33.453819274902344,
+      "longitude_max": -6.211137771606445,
+      "longitude_min": -6.866903305053711,
+      "query": {
+        "bbox": [
+          -6.867003305053711,
+          33.45371927490234,
+          -6.2110377716064455,
+          34.22699056396485
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "72b4711d8460f61a59ff1839a50971cd9941e1d55bb000b52e0bd63c95bb5303",
+      "query_start": "2014-10-03",
+      "source_row_count": 1275,
+      "spatial_group": "station_19",
+      "target_year": 2015,
+      "unique_point_count": 1275
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_20",
+      "latitude_max": 34.71806335449219,
+      "latitude_min": 33.62080764770508,
+      "longitude_max": -3.845021963119507,
+      "longitude_min": -4.155394077301025,
+      "query": {
+        "bbox": [
+          -4.155494077301025,
+          33.620707647705075,
+          -3.8449219631195066,
+          34.71816335449219
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-04T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "8c25392bbfe33d1fcb0821209e8fc719a2c901be7f891ccb57cfdf990f67fb0a",
+      "query_start": "2014-10-04",
+      "source_row_count": 599,
+      "spatial_group": "station_20",
+      "target_year": 2015,
+      "unique_point_count": 599
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_21",
+      "latitude_max": 34.595314025878906,
+      "latitude_min": 34.1986198425293,
+      "longitude_max": -6.592365741729736,
+      "longitude_min": -6.609713077545166,
+      "query": {
+        "bbox": [
+          -6.609813077545166,
+          34.198519842529294,
+          -6.592265741729737,
+          34.59541402587891
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-09T00:00:00+00:00/2015-12-24T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-24",
+      "query_hash": "72694d7295367b9d128f0c25492bbbbc335eb9d0e351ff411937f19b517f7813",
+      "query_start": "2014-10-09",
+      "source_row_count": 90,
+      "spatial_group": "station_21",
+      "target_year": 2015,
+      "unique_point_count": 90
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_25",
+      "latitude_max": 35.3921012878418,
+      "latitude_min": 34.5560417175293,
+      "longitude_max": -4.569073677062988,
+      "longitude_min": -5.701215744018555,
+      "query": {
+        "bbox": [
+          -5.7013157440185545,
+          34.555941717529294,
+          -4.5689736770629885,
+          35.3922012878418
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-12T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "25a306503c2b8dd39ed326a11232d24e22367f7d7f50f5440de454904e11d4ee",
+      "query_start": "2014-10-12",
+      "source_row_count": 8173,
+      "spatial_group": "station_25",
+      "target_year": 2015,
+      "unique_point_count": 8173
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_26",
+      "latitude_max": 35.38980484008789,
+      "latitude_min": 34.69037628173828,
+      "longitude_max": -3.356203079223633,
+      "longitude_min": -4.569880485534668,
+      "query": {
+        "bbox": [
+          -4.569980485534668,
+          34.69027628173828,
+          -3.3561030792236326,
+          35.389904840087894
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "8487cc4c27094f3a940e50f5088b955b06f437512874a1a5fc559c4e99ee90e1",
+      "query_start": "2014-10-03",
+      "source_row_count": 2648,
+      "spatial_group": "station_26",
+      "target_year": 2015,
+      "unique_point_count": 2648
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_27",
+      "latitude_max": 35.861976623535156,
+      "latitude_min": 35.375282287597656,
+      "longitude_max": -4.725748538970947,
+      "longitude_min": -5.683681964874268,
+      "query": {
+        "bbox": [
+          -5.683781964874267,
+          35.37518228759765,
+          -4.7256485389709475,
+          35.86207662353516
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-03T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "9d210f3c90b317b8f90d88234f5dccad87543a384bfd4781247181ce70eeb2c7",
+      "query_start": "2014-10-03",
+      "source_row_count": 4946,
+      "spatial_group": "station_27",
+      "target_year": 2015,
+      "unique_point_count": 4946
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2015_spatial_station_28",
+      "latitude_max": 35.75398635864258,
+      "latitude_min": 35.34571075439453,
+      "longitude_max": -5.675853729248047,
+      "longitude_min": -6.076015472412109,
+      "query": {
+        "bbox": [
+          -6.076115472412109,
+          35.34561075439453,
+          -5.675753729248047,
+          35.75408635864258
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2014-10-06T00:00:00+00:00/2015-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2015-12-30",
+      "query_hash": "173cab34187fcdb0693ffa3cc11181261b37052ad3494b4983a2f1ee46a1463c",
+      "query_start": "2014-10-06",
+      "source_row_count": 898,
+      "spatial_group": "station_28",
+      "target_year": 2015,
+      "unique_point_count": 898
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_00",
+      "latitude_max": 28.90821075439453,
+      "latitude_min": 27.131187438964844,
+      "longitude_max": -9.555441856384277,
+      "longitude_min": -12.034618377685547,
+      "query": {
+        "bbox": [
+          -12.034718377685547,
+          27.131087438964844,
+          -9.555341856384278,
+          28.90831075439453
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "d5ce58a6f00e2d9e64be2c7ea236fa2615ac5727f08614631a682f613c27d98b",
+      "query_start": "2015-10-18",
+      "source_row_count": 5129,
+      "spatial_group": "station_00",
+      "target_year": 2016,
+      "unique_point_count": 5129
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_01",
+      "latitude_max": 29.279634475708008,
+      "latitude_min": 27.09479331970215,
+      "longitude_max": -8.666017532348633,
+      "longitude_min": -10.736448287963867,
+      "query": {
+        "bbox": [
+          -10.736548287963867,
+          27.09469331970215,
+          -8.665917532348633,
+          29.279734475708008
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-11-02T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "dd21c7689a4067c1b1e1dfe4718294ccf263e9871c245134718c7e767273c85f",
+      "query_start": "2015-11-02",
+      "source_row_count": 7550,
+      "spatial_group": "station_01",
+      "target_year": 2016,
+      "unique_point_count": 7550
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_02",
+      "latitude_max": 29.51641082763672,
+      "latitude_min": 29.1591739654541,
+      "longitude_max": -9.759023666381836,
+      "longitude_min": -10.322053909301758,
+      "query": {
+        "bbox": [
+          -10.322153909301758,
+          29.159073965454102,
+          -9.758923666381836,
+          29.51651082763672
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-29T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-29",
+      "query_hash": "58e85cf0a6ee9bc614a369dd27b9a212de0f41219a3949f99881c3ba5d3aa07c",
+      "query_start": "2015-10-18",
+      "source_row_count": 231,
+      "spatial_group": "station_02",
+      "target_year": 2016,
+      "unique_point_count": 231
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_04",
+      "latitude_max": 30.716293334960938,
+      "latitude_min": 30.20267105102539,
+      "longitude_max": -9.036994934082031,
+      "longitude_min": -9.477563858032227,
+      "query": {
+        "bbox": [
+          -9.477663858032226,
+          30.20257105102539,
+          -9.036894934082031,
+          30.716393334960937
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "f1e5a60a165e34c7b52bbc26d6b8d73110bd0d8129a4cbc2bd5c7284ca071cf1",
+      "query_start": "2015-10-18",
+      "source_row_count": 2622,
+      "spatial_group": "station_04",
+      "target_year": 2016,
+      "unique_point_count": 2622
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_08",
+      "latitude_max": 31.838499069213867,
+      "latitude_min": 30.88805389404297,
+      "longitude_max": -8.927539825439453,
+      "longitude_min": -9.80069637298584,
+      "query": {
+        "bbox": [
+          -9.80079637298584,
+          30.88795389404297,
+          -8.927439825439453,
+          31.838599069213867
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "5b3aa4c7062100749a03ac33aa18db36529998cde81928baf5a4823a2bc668d0",
+      "query_start": "2015-10-18",
+      "source_row_count": 1522,
+      "spatial_group": "station_08",
+      "target_year": 2016,
+      "unique_point_count": 1522
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_10",
+      "latitude_max": 32.700111389160156,
+      "latitude_min": 30.66030502319336,
+      "longitude_max": -3.0305335521698,
+      "longitude_min": -5.3096771240234375,
+      "query": {
+        "bbox": [
+          -5.309777124023437,
+          30.66020502319336,
+          -3.0304335521697996,
+          32.70021138916016
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "7ede12c7bbcbc5d49b7f17388c6d73d8ce6d74445acfbe7240265ed4b00a2f2e",
+      "query_start": "2015-10-18",
+      "source_row_count": 5680,
+      "spatial_group": "station_10",
+      "target_year": 2016,
+      "unique_point_count": 5680
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_11",
+      "latitude_max": 32.81342697143555,
+      "latitude_min": 31.641277313232422,
+      "longitude_max": -8.503766059875488,
+      "longitude_min": -9.502686500549316,
+      "query": {
+        "bbox": [
+          -9.502786500549316,
+          31.641177313232422,
+          -8.503666059875489,
+          32.81352697143555
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "3ec2b0f166a7b3906fb643810672a6aa5618a5182ca62a634cce4f711c7cb55e",
+      "query_start": "2015-10-18",
+      "source_row_count": 2077,
+      "spatial_group": "station_11",
+      "target_year": 2016,
+      "unique_point_count": 2077
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_12",
+      "latitude_max": 32.60360336303711,
+      "latitude_min": 31.43231773376465,
+      "longitude_max": -5.455981254577637,
+      "longitude_min": -7.125307083129883,
+      "query": {
+        "bbox": [
+          -7.125407083129883,
+          31.43221773376465,
+          -5.455881254577637,
+          32.60370336303711
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-03-09T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "028211568f745a6821cf1e358238fa6021a243cc88e12b90243bd770c82d7bdc",
+      "query_start": "2016-03-09",
+      "source_row_count": 2102,
+      "spatial_group": "station_12",
+      "target_year": 2016,
+      "unique_point_count": 2102
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_14",
+      "latitude_max": 33.357364654541016,
+      "latitude_min": 32.06258773803711,
+      "longitude_max": -3.3214046955108643,
+      "longitude_min": -5.540046215057373,
+      "query": {
+        "bbox": [
+          -5.540146215057373,
+          32.062487738037106,
+          -3.321304695510864,
+          33.35746465454102
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "c7a231c284d252f6ec4f6b1cf5a25d7a8906b386f432633c36ae17830a3831fa",
+      "query_start": "2015-10-18",
+      "source_row_count": 4174,
+      "spatial_group": "station_14",
+      "target_year": 2016,
+      "unique_point_count": 4174
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_15",
+      "latitude_max": 33.45576477050781,
+      "latitude_min": 33.1630859375,
+      "longitude_max": -7.507361888885498,
+      "longitude_min": -8.043795585632324,
+      "query": {
+        "bbox": [
+          -8.043895585632324,
+          33.1629859375,
+          -7.507261888885498,
+          33.455864770507816
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-20T00:00:00+00:00/2016-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-30",
+      "query_hash": "2aea9f93611ab0dbf1fb01316880796fc073e121056621285b7057fa45c6061c",
+      "query_start": "2015-10-20",
+      "source_row_count": 5037,
+      "spatial_group": "station_15",
+      "target_year": 2016,
+      "unique_point_count": 5037
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_16",
+      "latitude_max": 33.700401306152344,
+      "latitude_min": 33.353538513183594,
+      "longitude_max": -7.573551177978516,
+      "longitude_min": -8.124029159545898,
+      "query": {
+        "bbox": [
+          -8.124129159545898,
+          33.35343851318359,
+          -7.573451177978516,
+          33.70050130615235
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "3da6ad93c10e4054ef20f2b04e6cba0930028445085190d986158ab75f35c3eb",
+      "query_start": "2015-10-18",
+      "source_row_count": 499,
+      "spatial_group": "station_16",
+      "target_year": 2016,
+      "unique_point_count": 499
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_19",
+      "latitude_max": 34.226749420166016,
+      "latitude_min": 33.47237014770508,
+      "longitude_max": -6.213334083557129,
+      "longitude_min": -6.88141393661499,
+      "query": {
+        "bbox": [
+          -6.88151393661499,
+          33.472270147705075,
+          -6.213234083557129,
+          34.22684942016602
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-30",
+      "query_hash": "e7c29ebea22898d4e2307c80121e128319504d362bcc5fce15749b5938d7fa18",
+      "query_start": "2015-10-18",
+      "source_row_count": 803,
+      "spatial_group": "station_19",
+      "target_year": 2016,
+      "unique_point_count": 803
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_20",
+      "latitude_max": 34.717437744140625,
+      "latitude_min": 33.68376541137695,
+      "longitude_max": -3.8544647693634033,
+      "longitude_min": -4.1589741706848145,
+      "query": {
+        "bbox": [
+          -4.159074170684814,
+          33.68366541137695,
+          -3.854364769363403,
+          34.71753774414063
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "320cc939a9e2c34ddb0f9d76030e386ca8da5a6154a2c372121cabc8d9800a23",
+      "query_start": "2015-10-18",
+      "source_row_count": 1292,
+      "spatial_group": "station_20",
+      "target_year": 2016,
+      "unique_point_count": 1292
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_21",
+      "latitude_max": 34.51816940307617,
+      "latitude_min": 34.15102005004883,
+      "longitude_max": -6.591660022735596,
+      "longitude_min": -6.610533714294434,
+      "query": {
+        "bbox": [
+          -6.610633714294433,
+          34.150920050048825,
+          -6.591560022735596,
+          34.518269403076175
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-11-06T00:00:00+00:00/2016-12-29T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-29",
+      "query_hash": "5b253d24d3b255e807f25adf8b4c9986deaff9727de969c4bf5196e7eca565fe",
+      "query_start": "2015-11-06",
+      "source_row_count": 52,
+      "spatial_group": "station_21",
+      "target_year": 2016,
+      "unique_point_count": 52
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_25",
+      "latitude_max": 35.39725875854492,
+      "latitude_min": 34.570919036865234,
+      "longitude_max": -4.5732502937316895,
+      "longitude_min": -5.702268123626709,
+      "query": {
+        "bbox": [
+          -5.702368123626709,
+          34.57081903686523,
+          -4.57315029373169,
+          35.397358758544925
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "056a8ec7cc73f5df81a3803bc1364095eeec7bf390524f79c51d1326f27abbca",
+      "query_start": "2015-10-18",
+      "source_row_count": 11919,
+      "spatial_group": "station_25",
+      "target_year": 2016,
+      "unique_point_count": 11919
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_26",
+      "latitude_max": 35.397098541259766,
+      "latitude_min": 34.68901443481445,
+      "longitude_max": -3.351541757583618,
+      "longitude_min": -4.567271709442139,
+      "query": {
+        "bbox": [
+          -4.567371709442138,
+          34.68891443481445,
+          -3.351441757583618,
+          35.39719854125977
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "ea11d5e4086ad84d94331924c594f564ab65361b6ab3fa317fa570fc2ccb2876",
+      "query_start": "2015-10-18",
+      "source_row_count": 4267,
+      "spatial_group": "station_26",
+      "target_year": 2016,
+      "unique_point_count": 4267
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_27",
+      "latitude_max": 35.91529083251953,
+      "latitude_min": 35.3713493347168,
+      "longitude_max": -4.713597297668457,
+      "longitude_min": -5.699309825897217,
+      "query": {
+        "bbox": [
+          -5.699409825897217,
+          35.371249334716794,
+          -4.713497297668457,
+          35.915390832519535
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-18T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "3269fa72f0adc4935cb37cc8ca05478f77e49816fcb58d66ed6c1b72f58dca72",
+      "query_start": "2015-10-18",
+      "source_row_count": 5284,
+      "spatial_group": "station_27",
+      "target_year": 2016,
+      "unique_point_count": 5284
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2016_spatial_station_28",
+      "latitude_max": 35.761924743652344,
+      "latitude_min": 35.37861633300781,
+      "longitude_max": -5.6837077140808105,
+      "longitude_min": -6.079748153686523,
+      "query": {
+        "bbox": [
+          -6.079848153686523,
+          35.37851633300781,
+          -5.683607714080811,
+          35.76202474365235
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2015-10-19T00:00:00+00:00/2016-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2016-12-31",
+      "query_hash": "8454cfc465b2a62ee10d3e1eafdf4d27fa71e20bbd2731d1930439c4c0c58e1b",
+      "query_start": "2015-10-19",
+      "source_row_count": 1990,
+      "spatial_group": "station_28",
+      "target_year": 2016,
+      "unique_point_count": 1990
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_00",
+      "latitude_max": 28.904752731323242,
+      "latitude_min": 27.153823852539062,
+      "longitude_max": -9.569670677185059,
+      "longitude_min": -12.036224365234375,
+      "query": {
+        "bbox": [
+          -12.036324365234375,
+          27.153723852539063,
+          -9.569570677185059,
+          28.904852731323242
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "c8643cb6051151043f9a3f2f8aa22ea8f757e98c3c7a30903d64322d77562982",
+      "query_start": "2016-10-19",
+      "source_row_count": 5311,
+      "spatial_group": "station_00",
+      "target_year": 2017,
+      "unique_point_count": 5311
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_01",
+      "latitude_max": 29.27947235107422,
+      "latitude_min": 27.085872650146484,
+      "longitude_max": -8.661114692687988,
+      "longitude_min": -10.73006534576416,
+      "query": {
+        "bbox": [
+          -10.73016534576416,
+          27.085772650146485,
+          -8.661014692687989,
+          29.27957235107422
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "9c4d45afd09e789cf51996dda5bb7dd0c71dcc62ea44718d6737366d5a2ef561",
+      "query_start": "2016-10-19",
+      "source_row_count": 8184,
+      "spatial_group": "station_01",
+      "target_year": 2017,
+      "unique_point_count": 8184
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_02",
+      "latitude_max": 29.51314353942871,
+      "latitude_min": 29.13988494873047,
+      "longitude_max": -9.739862442016602,
+      "longitude_min": -10.350027084350586,
+      "query": {
+        "bbox": [
+          -10.350127084350586,
+          29.13978494873047,
+          -9.739762442016602,
+          29.51324353942871
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-28T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-28",
+      "query_hash": "f6a9a9063c5461164976f1a87bd0229d6a51d556a737619c9b43c91fc6b4986e",
+      "query_start": "2016-10-19",
+      "source_row_count": 226,
+      "spatial_group": "station_02",
+      "target_year": 2017,
+      "unique_point_count": 226
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_04",
+      "latitude_max": 30.710752487182617,
+      "latitude_min": 30.19481658935547,
+      "longitude_max": -9.034820556640625,
+      "longitude_min": -9.47671890258789,
+      "query": {
+        "bbox": [
+          -9.47681890258789,
+          30.19471658935547,
+          -9.034720556640625,
+          30.710852487182617
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-04T00:00:00+00:00/2017-12-27T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-27",
+      "query_hash": "0ed9baf0b39f723d61049ee843ecda3118c30a6401f5cce3a3f256e74aa44522",
+      "query_start": "2016-10-04",
+      "source_row_count": 3095,
+      "spatial_group": "station_04",
+      "target_year": 2017,
+      "unique_point_count": 3095
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_08",
+      "latitude_max": 31.837413787841797,
+      "latitude_min": 30.881563186645508,
+      "longitude_max": -8.913326263427734,
+      "longitude_min": -9.801275253295898,
+      "query": {
+        "bbox": [
+          -9.801375253295898,
+          30.881463186645508,
+          -8.913226263427735,
+          31.837513787841797
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "2a8dc501f17533aabb362e6215ccfe3088c197c848063b432e0ecd9b3a907810",
+      "query_start": "2016-10-19",
+      "source_row_count": 1521,
+      "spatial_group": "station_08",
+      "target_year": 2017,
+      "unique_point_count": 1521
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_10",
+      "latitude_max": 32.69491195678711,
+      "latitude_min": 30.660808563232422,
+      "longitude_max": -3.013597011566162,
+      "longitude_min": -5.3173136711120605,
+      "query": {
+        "bbox": [
+          -5.31741367111206,
+          30.660708563232422,
+          -3.013497011566162,
+          32.69501195678711
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "65864555d0cfab47b3f66560a1914782178928875e0a07d2c33553e59537f0aa",
+      "query_start": "2016-10-19",
+      "source_row_count": 6034,
+      "spatial_group": "station_10",
+      "target_year": 2017,
+      "unique_point_count": 6034
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_11",
+      "latitude_max": 32.83393478393555,
+      "latitude_min": 31.65196418762207,
+      "longitude_max": -8.519948959350586,
+      "longitude_min": -9.506547927856445,
+      "query": {
+        "bbox": [
+          -9.506647927856445,
+          31.65186418762207,
+          -8.519848959350586,
+          32.83403478393555
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "51cc6d9d986fed9243d0b4b76ae11c5655c572127a76566d70937ed02c31333b",
+      "query_start": "2016-10-19",
+      "source_row_count": 2712,
+      "spatial_group": "station_11",
+      "target_year": 2017,
+      "unique_point_count": 2712
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_12",
+      "latitude_max": 32.61745071411133,
+      "latitude_min": 31.423248291015625,
+      "longitude_max": -5.470073223114014,
+      "longitude_min": -7.126251220703125,
+      "query": {
+        "bbox": [
+          -7.126351220703125,
+          31.423148291015625,
+          -5.469973223114014,
+          32.61755071411133
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "cc878550aa8a6f7c21096c0efd607eb84e7eb42bb7a72db692bb07857a725fed",
+      "query_start": "2016-10-19",
+      "source_row_count": 5417,
+      "spatial_group": "station_12",
+      "target_year": 2017,
+      "unique_point_count": 5417
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_14",
+      "latitude_max": 33.357765197753906,
+      "latitude_min": 32.055660247802734,
+      "longitude_max": -3.322805404663086,
+      "longitude_min": -5.524295806884766,
+      "query": {
+        "bbox": [
+          -5.524395806884765,
+          32.05556024780273,
+          -3.3227054046630857,
+          33.35786519775391
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "7556e8f004b680c8c4964451b6a23d78f1aa6399bf393a29b1df389b78a0fffc",
+      "query_start": "2016-10-19",
+      "source_row_count": 5486,
+      "spatial_group": "station_14",
+      "target_year": 2017,
+      "unique_point_count": 5486
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_15",
+      "latitude_max": 33.45647048950195,
+      "latitude_min": 33.166748046875,
+      "longitude_max": -7.508201599121094,
+      "longitude_min": -8.053354263305664,
+      "query": {
+        "bbox": [
+          -8.053454263305664,
+          33.166648046875,
+          -7.508101599121094,
+          33.456570489501956
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-28T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-28",
+      "query_hash": "261b5c95d2011958c36067b00149f9b4b70bf3dded27e77528d5af2ce3c0fab1",
+      "query_start": "2016-10-19",
+      "source_row_count": 5443,
+      "spatial_group": "station_15",
+      "target_year": 2017,
+      "unique_point_count": 5443
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_16",
+      "latitude_max": 33.71722412109375,
+      "latitude_min": 33.36536407470703,
+      "longitude_max": -7.555301189422607,
+      "longitude_min": -8.120065689086914,
+      "query": {
+        "bbox": [
+          -8.120165689086914,
+          33.36526407470703,
+          -7.555201189422608,
+          33.71732412109375
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "11ce2900ee0ce88e6144203064622404e19b226e9e1e2b08a6086cbeeb8b8542",
+      "query_start": "2016-10-19",
+      "source_row_count": 1213,
+      "spatial_group": "station_16",
+      "target_year": 2017,
+      "unique_point_count": 1213
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_19",
+      "latitude_max": 34.21875,
+      "latitude_min": 33.4338264465332,
+      "longitude_max": -6.208860397338867,
+      "longitude_min": -6.8800950050354,
+      "query": {
+        "bbox": [
+          -6.8801950050354,
+          33.4337264465332,
+          -6.208760397338867,
+          34.21885
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-29T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-29",
+      "query_hash": "b871d01e45ddd81d724b785bd0812a22f2d53ec817895fc438dc7eed1e752a46",
+      "query_start": "2016-10-19",
+      "source_row_count": 1274,
+      "spatial_group": "station_19",
+      "target_year": 2017,
+      "unique_point_count": 1274
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_20",
+      "latitude_max": 34.70882797241211,
+      "latitude_min": 33.60276794433594,
+      "longitude_max": -3.850043773651123,
+      "longitude_min": -4.154027462005615,
+      "query": {
+        "bbox": [
+          -4.154127462005615,
+          33.602667944335934,
+          -3.849943773651123,
+          34.70892797241211
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "3c441ee9d05b4c320d5b9baffb7be4589326d04256561b9db854e920c5ded21e",
+      "query_start": "2016-10-19",
+      "source_row_count": 1630,
+      "spatial_group": "station_20",
+      "target_year": 2017,
+      "unique_point_count": 1630
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_21",
+      "latitude_max": 34.579654693603516,
+      "latitude_min": 34.162147521972656,
+      "longitude_max": -6.592004776000977,
+      "longitude_min": -6.607660293579102,
+      "query": {
+        "bbox": [
+          -6.607760293579101,
+          34.16204752197265,
+          -6.591904776000977,
+          34.57975469360352
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-13T00:00:00+00:00/2017-11-16T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-11-16",
+      "query_hash": "80de3e29f0d53b8e99ad444409c3860af6af2ee1ebd6839df8f5a7b4b9fd66ea",
+      "query_start": "2016-10-13",
+      "source_row_count": 15,
+      "spatial_group": "station_21",
+      "target_year": 2017,
+      "unique_point_count": 15
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_25",
+      "latitude_max": 35.39436340332031,
+      "latitude_min": 34.561614990234375,
+      "longitude_max": -4.567863464355469,
+      "longitude_min": -5.704156398773193,
+      "query": {
+        "bbox": [
+          -5.704256398773193,
+          34.56151499023437,
+          -4.567763464355469,
+          35.394463403320316
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "d6165c6dbc473f538a1e9d9fa06285c7d28fa996b2c66a4e1fbe8014d55be216",
+      "query_start": "2016-10-19",
+      "source_row_count": 11134,
+      "spatial_group": "station_25",
+      "target_year": 2017,
+      "unique_point_count": 11133
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_26",
+      "latitude_max": 35.39649963378906,
+      "latitude_min": 34.693092346191406,
+      "longitude_max": -3.357426643371582,
+      "longitude_min": -4.568703651428223,
+      "query": {
+        "bbox": [
+          -4.568803651428222,
+          34.6929923461914,
+          -3.357326643371582,
+          35.396599633789066
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "604f4fd64839348c9bc9bac45686a987b87765c18f68246bb3ed45f154973286",
+      "query_start": "2016-10-19",
+      "source_row_count": 2704,
+      "spatial_group": "station_26",
+      "target_year": 2017,
+      "unique_point_count": 2704
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_27",
+      "latitude_max": 35.870948791503906,
+      "latitude_min": 35.36517333984375,
+      "longitude_max": -4.726056098937988,
+      "longitude_min": -5.704862594604492,
+      "query": {
+        "bbox": [
+          -5.704962594604492,
+          35.36507333984375,
+          -4.7259560989379885,
+          35.87104879150391
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-19T00:00:00+00:00/2017-12-29T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-29",
+      "query_hash": "d097ea2bb63a6ca886f683a1339ce6228e8d24ed76de43c5ce17905e49b514b9",
+      "query_start": "2016-10-19",
+      "source_row_count": 2291,
+      "spatial_group": "station_27",
+      "target_year": 2017,
+      "unique_point_count": 2291
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2017_spatial_station_28",
+      "latitude_max": 35.797088623046875,
+      "latitude_min": 35.376800537109375,
+      "longitude_max": -5.685258388519287,
+      "longitude_min": -6.062515735626221,
+      "query": {
+        "bbox": [
+          -6.0626157356262205,
+          35.37670053710937,
+          -5.685158388519287,
+          35.79718862304688
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2016-10-20T00:00:00+00:00/2017-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2017-12-30",
+      "query_hash": "7c83d18717b312711119d06cd3c5b24622d46eb2f68ac0160f2c7608d0209ceb",
+      "query_start": "2016-10-20",
+      "source_row_count": 2976,
+      "spatial_group": "station_28",
+      "target_year": 2017,
+      "unique_point_count": 2976
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_00",
+      "latitude_max": 28.896484375,
+      "latitude_min": 27.138694763183594,
+      "longitude_max": -9.583839416503906,
+      "longitude_min": -12.044235229492188,
+      "query": {
+        "bbox": [
+          -12.044335229492187,
+          27.138594763183594,
+          -9.583739416503906,
+          28.896584375
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "4394c7a64a47644f7cc50a46a232a6489f22cbe7b50787c0a6e1cf2928c82861",
+      "query_start": "2017-10-18",
+      "source_row_count": 4671,
+      "spatial_group": "station_00",
+      "target_year": 2018,
+      "unique_point_count": 4671
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_01",
+      "latitude_max": 29.277854919433594,
+      "latitude_min": 27.08418846130371,
+      "longitude_max": -8.6410493850708,
+      "longitude_min": -10.696413040161133,
+      "query": {
+        "bbox": [
+          -10.696513040161133,
+          27.08408846130371,
+          -8.640949385070801,
+          29.277954919433594
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "c439ccfac48960cdeabbcbe9aeeb5746ace2c107c8fb7cb97b25df18913d1cee",
+      "query_start": "2017-10-18",
+      "source_row_count": 7124,
+      "spatial_group": "station_01",
+      "target_year": 2018,
+      "unique_point_count": 7124
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_02",
+      "latitude_max": 29.531782150268555,
+      "latitude_min": 29.14506721496582,
+      "longitude_max": -9.746179580688477,
+      "longitude_min": -10.346527099609375,
+      "query": {
+        "bbox": [
+          -10.346627099609375,
+          29.14496721496582,
+          -9.746079580688477,
+          29.531882150268554
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-20T00:00:00+00:00/2018-12-28T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-28",
+      "query_hash": "ebb4c342922e104c325963627b8ada74bce230273dc28cab58c8550324a1b1a6",
+      "query_start": "2017-10-20",
+      "source_row_count": 195,
+      "spatial_group": "station_02",
+      "target_year": 2018,
+      "unique_point_count": 195
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_04",
+      "latitude_max": 30.726213455200195,
+      "latitude_min": 30.184024810791016,
+      "longitude_max": -9.03768253326416,
+      "longitude_min": -9.475688934326172,
+      "query": {
+        "bbox": [
+          -9.475788934326172,
+          30.183924810791016,
+          -9.03758253326416,
+          30.726313455200195
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "a32246d2f40f467d6859ec1b3db6351ae7b95bb3a894a0c2288e004d9fe95f74",
+      "query_start": "2017-10-18",
+      "source_row_count": 3348,
+      "spatial_group": "station_04",
+      "target_year": 2018,
+      "unique_point_count": 3347
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_08",
+      "latitude_max": 31.853052139282227,
+      "latitude_min": 30.881174087524414,
+      "longitude_max": -8.914777755737305,
+      "longitude_min": -9.813176155090332,
+      "query": {
+        "bbox": [
+          -9.813276155090332,
+          30.881074087524414,
+          -8.914677755737305,
+          31.853152139282226
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "20fec4da5db9f98f700a85774b3ea0183690aa8fa08cdab3351e251617ea9058",
+      "query_start": "2017-10-18",
+      "source_row_count": 1762,
+      "spatial_group": "station_08",
+      "target_year": 2018,
+      "unique_point_count": 1762
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_10",
+      "latitude_max": 32.69073486328125,
+      "latitude_min": 30.665830612182617,
+      "longitude_max": -3.0124928951263428,
+      "longitude_min": -5.335758686065674,
+      "query": {
+        "bbox": [
+          -5.335858686065674,
+          30.665730612182617,
+          -3.0123928951263426,
+          32.69083486328125
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "93ed501fb3f7c4fc39dfa13672b404b95174c667f8e75e8ad73ca2efdc37dfef",
+      "query_start": "2017-10-18",
+      "source_row_count": 5542,
+      "spatial_group": "station_10",
+      "target_year": 2018,
+      "unique_point_count": 5542
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_11",
+      "latitude_max": 32.83477020263672,
+      "latitude_min": 31.663433074951172,
+      "longitude_max": -8.507359504699707,
+      "longitude_min": -9.503933906555176,
+      "query": {
+        "bbox": [
+          -9.504033906555176,
+          31.663333074951172,
+          -8.507259504699707,
+          32.83487020263672
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-18T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-18",
+      "query_hash": "2a340a0bcb41e35a116ce4e274dc3466400b16b6813dcd1ed8d31a979ee3628a",
+      "query_start": "2017-10-18",
+      "source_row_count": 2468,
+      "spatial_group": "station_11",
+      "target_year": 2018,
+      "unique_point_count": 2468
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_12",
+      "latitude_max": 32.612464904785156,
+      "latitude_min": 31.42782211303711,
+      "longitude_max": -5.459550857543945,
+      "longitude_min": -7.12754487991333,
+      "query": {
+        "bbox": [
+          -7.12764487991333,
+          31.42772211303711,
+          -5.4594508575439455,
+          32.61256490478516
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "2b61752b1735adfcff36104015378cd8f3d9573d2c6aa1a0db294084f66eb3ae",
+      "query_start": "2017-10-18",
+      "source_row_count": 3706,
+      "spatial_group": "station_12",
+      "target_year": 2018,
+      "unique_point_count": 3706
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_14",
+      "latitude_max": 33.364131927490234,
+      "latitude_min": 32.059452056884766,
+      "longitude_max": -3.326953411102295,
+      "longitude_min": -5.538148880004883,
+      "query": {
+        "bbox": [
+          -5.538248880004883,
+          32.05935205688476,
+          -3.3268534111022947,
+          33.36423192749024
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "f59a36dbef9093ddb25268c249d39ff628a1c51e7c4e9400d778fb09080fb662",
+      "query_start": "2017-10-18",
+      "source_row_count": 3862,
+      "spatial_group": "station_14",
+      "target_year": 2018,
+      "unique_point_count": 3862
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_15",
+      "latitude_max": 33.455780029296875,
+      "latitude_min": 33.16069030761719,
+      "longitude_max": -7.514708518981934,
+      "longitude_min": -8.05388069152832,
+      "query": {
+        "bbox": [
+          -8.05398069152832,
+          33.160590307617184,
+          -7.514608518981934,
+          33.45588002929688
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "8e4f3a0bb38f01f964ff7ad97484500f09375dd40f2098e6dd867f5d347d31ab",
+      "query_start": "2017-10-18",
+      "source_row_count": 3086,
+      "spatial_group": "station_15",
+      "target_year": 2018,
+      "unique_point_count": 3086
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_16",
+      "latitude_max": 33.696102142333984,
+      "latitude_min": 33.36994934082031,
+      "longitude_max": -7.548466682434082,
+      "longitude_min": -8.115224838256836,
+      "query": {
+        "bbox": [
+          -8.115324838256836,
+          33.36984934082031,
+          -7.548366682434082,
+          33.69620214233399
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-19T00:00:00+00:00/2018-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-30",
+      "query_hash": "2b5855b87d55591193a7758a9e7a07e034ae2059987a9a8035e49b6b4ec6f671",
+      "query_start": "2017-10-19",
+      "source_row_count": 1035,
+      "spatial_group": "station_16",
+      "target_year": 2018,
+      "unique_point_count": 1035
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_19",
+      "latitude_max": 34.213623046875,
+      "latitude_min": 33.4506721496582,
+      "longitude_max": -6.206297397613525,
+      "longitude_min": -6.88212776184082,
+      "query": {
+        "bbox": [
+          -6.88222776184082,
+          33.4505721496582,
+          -6.206197397613526,
+          34.213723046875
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "f7d3c67ce3a095ded5dd87ae33e96b656fb30d515a3fff76065821339cb977b5",
+      "query_start": "2017-10-18",
+      "source_row_count": 2525,
+      "spatial_group": "station_19",
+      "target_year": 2018,
+      "unique_point_count": 2525
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_20",
+      "latitude_max": 34.70862579345703,
+      "latitude_min": 33.61783218383789,
+      "longitude_max": -3.8532235622406006,
+      "longitude_min": -4.152487754821777,
+      "query": {
+        "bbox": [
+          -4.152587754821777,
+          33.61773218383789,
+          -3.8531235622406004,
+          34.708725793457035
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-18T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-18",
+      "query_hash": "578d3799a946026cd8857047b46ab592d94e1fc8f1aecdf271c9fbdcbc09bcf2",
+      "query_start": "2017-10-18",
+      "source_row_count": 347,
+      "spatial_group": "station_20",
+      "target_year": 2018,
+      "unique_point_count": 347
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_21",
+      "latitude_max": 34.55442428588867,
+      "latitude_min": 34.17061996459961,
+      "longitude_max": -6.592849254608154,
+      "longitude_min": -6.607577800750732,
+      "query": {
+        "bbox": [
+          -6.607677800750732,
+          34.170519964599606,
+          -6.5927492546081545,
+          34.554524285888675
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-11-02T00:00:00+00:00/2018-12-04T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-04",
+      "query_hash": "15683b4c4d32374483b6c96c15b95b1f4bb841305fb8b51e942cfd6f778f2ea7",
+      "query_start": "2017-11-02",
+      "source_row_count": 19,
+      "spatial_group": "station_21",
+      "target_year": 2018,
+      "unique_point_count": 19
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_25",
+      "latitude_max": 35.39529037475586,
+      "latitude_min": 34.56377029418945,
+      "longitude_max": -4.568633079528809,
+      "longitude_min": -5.705250263214111,
+      "query": {
+        "bbox": [
+          -5.705350263214111,
+          34.56367029418945,
+          -4.568533079528809,
+          35.39539037475586
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "bda126ea9ba4f7bb0ef0d98adbc246ed862c81d2faf9cf6166b3c441fe5d3a30",
+      "query_start": "2017-10-18",
+      "source_row_count": 5867,
+      "spatial_group": "station_25",
+      "target_year": 2018,
+      "unique_point_count": 5867
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_26",
+      "latitude_max": 35.39681625366211,
+      "latitude_min": 34.692108154296875,
+      "longitude_max": -3.3596689701080322,
+      "longitude_min": -4.570767879486084,
+      "query": {
+        "bbox": [
+          -4.570867879486084,
+          34.69200815429687,
+          -3.359568970108032,
+          35.39691625366211
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-18T00:00:00+00:00/2018-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-31",
+      "query_hash": "3872268adc68bc19abacc965e13724fc377ec929e9d856ba92bf8ce1702e9860",
+      "query_start": "2017-10-18",
+      "source_row_count": 2315,
+      "spatial_group": "station_26",
+      "target_year": 2018,
+      "unique_point_count": 2315
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_27",
+      "latitude_max": 35.887718200683594,
+      "latitude_min": 35.37150955200195,
+      "longitude_max": -4.730873107910156,
+      "longitude_min": -5.706436634063721,
+      "query": {
+        "bbox": [
+          -5.7065366340637205,
+          35.37140955200195,
+          -4.7307731079101565,
+          35.8878182006836
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-22T00:00:00+00:00/2018-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-30",
+      "query_hash": "77fd3d40cb15df73101ab4e440f43e7fd2606f65a6a36220f5f05aab1f6c29ef",
+      "query_start": "2017-10-22",
+      "source_row_count": 2475,
+      "spatial_group": "station_27",
+      "target_year": 2018,
+      "unique_point_count": 2475
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2018_spatial_station_28",
+      "latitude_max": 35.78890609741211,
+      "latitude_min": 35.37466812133789,
+      "longitude_max": -5.690493106842041,
+      "longitude_min": -6.070339679718018,
+      "query": {
+        "bbox": [
+          -6.070439679718017,
+          35.37456812133789,
+          -5.690393106842041,
+          35.78900609741211
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2017-10-20T00:00:00+00:00/2018-12-27T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2018-12-27",
+      "query_hash": "28473d558f357171c03a29a7053d5570292003f80b754d8426173b21494a2931",
+      "query_start": "2017-10-20",
+      "source_row_count": 1425,
+      "spatial_group": "station_28",
+      "target_year": 2018,
+      "unique_point_count": 1425
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_00",
+      "latitude_max": 28.892709732055664,
+      "latitude_min": 27.134796142578125,
+      "longitude_max": -9.563004493713379,
+      "longitude_min": -12.029068946838379,
+      "query": {
+        "bbox": [
+          -12.029168946838379,
+          27.134696142578125,
+          -9.56290449371338,
+          28.892809732055664
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "43f8f1110f3868025d6724395e7a8a7644e92c3ba67e6f6de13272aff59d810d",
+      "query_start": "2018-10-03",
+      "source_row_count": 5501,
+      "spatial_group": "station_00",
+      "target_year": 2019,
+      "unique_point_count": 5501
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_01",
+      "latitude_max": 29.270458221435547,
+      "latitude_min": 27.079391479492188,
+      "longitude_max": -8.668485641479492,
+      "longitude_min": -10.728610038757324,
+      "query": {
+        "bbox": [
+          -10.728710038757324,
+          27.079291479492188,
+          -8.668385641479492,
+          29.270558221435547
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "9056b26b32ebcff22874fe843237f2f31be463e020cfa15e2ce9eee9d5468912",
+      "query_start": "2018-10-03",
+      "source_row_count": 7691,
+      "spatial_group": "station_01",
+      "target_year": 2019,
+      "unique_point_count": 7691
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_02",
+      "latitude_max": 29.51099967956543,
+      "latitude_min": 29.1542911529541,
+      "longitude_max": -9.75032901763916,
+      "longitude_min": -10.323896408081055,
+      "query": {
+        "bbox": [
+          -10.323996408081054,
+          29.154191152954102,
+          -9.75022901763916,
+          29.51109967956543
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-04T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "cb5571d333cee31fd6320461cb83befbf86873fb250eb9c76e71fa20557f8a98",
+      "query_start": "2018-10-04",
+      "source_row_count": 281,
+      "spatial_group": "station_02",
+      "target_year": 2019,
+      "unique_point_count": 281
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_04",
+      "latitude_max": 30.708402633666992,
+      "latitude_min": 30.185029983520508,
+      "longitude_max": -9.044654846191406,
+      "longitude_min": -9.476302146911621,
+      "query": {
+        "bbox": [
+          -9.47640214691162,
+          30.184929983520508,
+          -9.044554846191406,
+          30.708502633666992
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "eab425735b0e903ac8846f5811e025d00a10f23dcf022230a9aee40be12923b8",
+      "query_start": "2018-10-03",
+      "source_row_count": 3310,
+      "spatial_group": "station_04",
+      "target_year": 2019,
+      "unique_point_count": 3310
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_08",
+      "latitude_max": 31.844541549682617,
+      "latitude_min": 30.887657165527344,
+      "longitude_max": -8.924400329589844,
+      "longitude_min": -9.82007122039795,
+      "query": {
+        "bbox": [
+          -9.820171220397949,
+          30.887557165527344,
+          -8.924300329589844,
+          31.844641549682617
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "6e4c081680934651638bfe727d47078fc19788996620c1196168654874177ce6",
+      "query_start": "2018-10-03",
+      "source_row_count": 1674,
+      "spatial_group": "station_08",
+      "target_year": 2019,
+      "unique_point_count": 1674
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_10",
+      "latitude_max": 32.70054244995117,
+      "latitude_min": 30.66349983215332,
+      "longitude_max": -3.0115530490875244,
+      "longitude_min": -5.340551853179932,
+      "query": {
+        "bbox": [
+          -5.340651853179931,
+          30.66339983215332,
+          -3.011453049087524,
+          32.700642449951175
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "dc59bd540aa3101b11397f86631124d865c7a5225d176621f733761500fe70ec",
+      "query_start": "2018-10-03",
+      "source_row_count": 6816,
+      "spatial_group": "station_10",
+      "target_year": 2019,
+      "unique_point_count": 6816
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_11",
+      "latitude_max": 32.835105895996094,
+      "latitude_min": 31.642187118530273,
+      "longitude_max": -8.501803398132324,
+      "longitude_min": -9.510696411132812,
+      "query": {
+        "bbox": [
+          -9.510796411132812,
+          31.642087118530274,
+          -8.501703398132324,
+          32.8352058959961
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-07T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "413173021046f021360b5d02212120ede233593cca67103707db30e7ab724cab",
+      "query_start": "2018-10-07",
+      "source_row_count": 3294,
+      "spatial_group": "station_11",
+      "target_year": 2019,
+      "unique_point_count": 3294
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_12",
+      "latitude_max": 32.60873794555664,
+      "latitude_min": 31.423124313354492,
+      "longitude_max": -5.465946197509766,
+      "longitude_min": -7.127384662628174,
+      "query": {
+        "bbox": [
+          -7.127484662628174,
+          31.423024313354492,
+          -5.465846197509766,
+          32.608837945556644
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "d7e5dd733cdf4e8b4d301c9c3f2518f7ed56a9f920513c941f54723bd17603c4",
+      "query_start": "2018-10-03",
+      "source_row_count": 5098,
+      "spatial_group": "station_12",
+      "target_year": 2019,
+      "unique_point_count": 5098
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_14",
+      "latitude_max": 33.36548614501953,
+      "latitude_min": 32.07679748535156,
+      "longitude_max": -3.323690414428711,
+      "longitude_min": -5.524598121643066,
+      "query": {
+        "bbox": [
+          -5.524698121643066,
+          32.07669748535156,
+          -3.3235904144287107,
+          33.365586145019535
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "bbb4de7523587216a530f47176b157cd1440a5162dd6b65ff2b5cb666f846a3c",
+      "query_start": "2018-10-03",
+      "source_row_count": 4867,
+      "spatial_group": "station_14",
+      "target_year": 2019,
+      "unique_point_count": 4867
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_15",
+      "latitude_max": 33.45538330078125,
+      "latitude_min": 33.159446716308594,
+      "longitude_max": -7.511719226837158,
+      "longitude_min": -8.057186126708984,
+      "query": {
+        "bbox": [
+          -8.057286126708984,
+          33.15934671630859,
+          -7.511619226837158,
+          33.45548330078125
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-05T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "9f33b27e37da9870ddf6aeccb027b38c5479814bac2ae8b684ae078af47797cc",
+      "query_start": "2018-10-05",
+      "source_row_count": 3784,
+      "spatial_group": "station_15",
+      "target_year": 2019,
+      "unique_point_count": 3784
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_16",
+      "latitude_max": 33.70034408569336,
+      "latitude_min": 33.360252380371094,
+      "longitude_max": -7.558722496032715,
+      "longitude_min": -8.110282897949219,
+      "query": {
+        "bbox": [
+          -8.110382897949219,
+          33.36015238037109,
+          -7.558622496032715,
+          33.70044408569336
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-04T00:00:00+00:00/2019-12-27T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-27",
+      "query_hash": "665fba992ed0ba61ac09f0426e8a0c0647ad4008a570db6e71d26fc75c5030ae",
+      "query_start": "2018-10-04",
+      "source_row_count": 1202,
+      "spatial_group": "station_16",
+      "target_year": 2019,
+      "unique_point_count": 1202
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_19",
+      "latitude_max": 34.21843338012695,
+      "latitude_min": 33.44062042236328,
+      "longitude_max": -6.216041088104248,
+      "longitude_min": -6.885010719299316,
+      "query": {
+        "bbox": [
+          -6.885110719299316,
+          33.44052042236328,
+          -6.215941088104248,
+          34.218533380126956
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-05T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "6e63cbb2661999a365b89e3141ed7eb769849768580ad123f0c7f0c201f5f596",
+      "query_start": "2018-10-05",
+      "source_row_count": 1272,
+      "spatial_group": "station_19",
+      "target_year": 2019,
+      "unique_point_count": 1272
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_20",
+      "latitude_max": 34.71392822265625,
+      "latitude_min": 33.66367721557617,
+      "longitude_max": -3.858367443084717,
+      "longitude_min": -4.154222011566162,
+      "query": {
+        "bbox": [
+          -4.154322011566162,
+          33.66357721557617,
+          -3.8582674430847166,
+          34.71402822265625
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-07T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "21bc6dfad746f56a114cf1ff3775e6651585c7d9eb93c6c7aa99fdd10cacb4d5",
+      "query_start": "2018-10-07",
+      "source_row_count": 3830,
+      "spatial_group": "station_20",
+      "target_year": 2019,
+      "unique_point_count": 3830
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_21",
+      "latitude_max": 34.58396530151367,
+      "latitude_min": 34.14447784423828,
+      "longitude_max": -6.592291355133057,
+      "longitude_min": -6.608189105987549,
+      "query": {
+        "bbox": [
+          -6.608289105987549,
+          34.14437784423828,
+          -6.592191355133057,
+          34.584065301513675
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-14T00:00:00+00:00/2019-12-21T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-21",
+      "query_hash": "e15b4399a5f8d217de5593eabbb5f08a33298560ea959e3813f06a2adca0607f",
+      "query_start": "2018-10-14",
+      "source_row_count": 64,
+      "spatial_group": "station_21",
+      "target_year": 2019,
+      "unique_point_count": 64
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_25",
+      "latitude_max": 35.39077377319336,
+      "latitude_min": 34.56295394897461,
+      "longitude_max": -4.568204879760742,
+      "longitude_min": -5.7059712409973145,
+      "query": {
+        "bbox": [
+          -5.706071240997314,
+          34.562853948974606,
+          -4.568104879760742,
+          35.39087377319336
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-05-26T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-05-26",
+      "query_hash": "6d64d8fed86dd6a8b55965f03f9da60f4a04f74d62f0fb22508d0fe1fef12363",
+      "query_start": "2018-10-03",
+      "source_row_count": 1481,
+      "spatial_group": "station_25",
+      "target_year": 2019,
+      "unique_point_count": 1481
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_26",
+      "latitude_max": 35.39418411254883,
+      "latitude_min": 34.68941116333008,
+      "longitude_max": -3.3534770011901855,
+      "longitude_min": -4.569201469421387,
+      "query": {
+        "bbox": [
+          -4.5693014694213865,
+          34.689311163330075,
+          -3.3533770011901853,
+          35.39428411254883
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "8ddb8da6ec44f351b7476500d82e35e4bc56462dbf5fc39391ab93949389621a",
+      "query_start": "2018-10-03",
+      "source_row_count": 7477,
+      "spatial_group": "station_26",
+      "target_year": 2019,
+      "unique_point_count": 7477
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_27",
+      "latitude_max": 35.863468170166016,
+      "latitude_min": 35.36992263793945,
+      "longitude_max": -4.712933540344238,
+      "longitude_min": -5.711226940155029,
+      "query": {
+        "bbox": [
+          -5.711326940155029,
+          35.36982263793945,
+          -4.7128335403442385,
+          35.86356817016602
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-03T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "f470e68d5c60fb5356949b06204f2194ec3dc18d8c74091a68decde16f2aa962",
+      "query_start": "2018-10-03",
+      "source_row_count": 4616,
+      "spatial_group": "station_27",
+      "target_year": 2019,
+      "unique_point_count": 4616
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2019_spatial_station_28",
+      "latitude_max": 35.769142150878906,
+      "latitude_min": 35.38852310180664,
+      "longitude_max": -5.676839351654053,
+      "longitude_min": -6.075064659118652,
+      "query": {
+        "bbox": [
+          -6.075164659118652,
+          35.38842310180664,
+          -5.676739351654053,
+          35.76924215087891
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2018-10-05T00:00:00+00:00/2019-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2019-12-31",
+      "query_hash": "401c87a71603d843b40b7416a5ff8e86b1b7399e33fc5919638a67f248028fd4",
+      "query_start": "2018-10-05",
+      "source_row_count": 1567,
+      "spatial_group": "station_28",
+      "target_year": 2019,
+      "unique_point_count": 1567
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_00",
+      "latitude_max": 28.89228630065918,
+      "latitude_min": 27.146480560302734,
+      "longitude_max": -9.577749252319336,
+      "longitude_min": -12.039714813232422,
+      "query": {
+        "bbox": [
+          -12.039814813232422,
+          27.146380560302735,
+          -9.577649252319336,
+          28.89238630065918
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "50e4f12246526358a9d6db0bc34a97490dd23c73f1ff24489d5c9b6340045e61",
+      "query_start": "2019-10-03",
+      "source_row_count": 5598,
+      "spatial_group": "station_00",
+      "target_year": 2020,
+      "unique_point_count": 5598
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_01",
+      "latitude_max": 29.27591896057129,
+      "latitude_min": 27.08810806274414,
+      "longitude_max": -8.659270286560059,
+      "longitude_min": -10.721770286560059,
+      "query": {
+        "bbox": [
+          -10.721870286560058,
+          27.08800806274414,
+          -8.659170286560059,
+          29.27601896057129
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "ec60adeed8d40333d61153d574db8acdf042b2edbbe786d36f1409cc4f4eb0b4",
+      "query_start": "2019-10-03",
+      "source_row_count": 8682,
+      "spatial_group": "station_01",
+      "target_year": 2020,
+      "unique_point_count": 8682
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_02",
+      "latitude_max": 29.512605667114258,
+      "latitude_min": 29.159061431884766,
+      "longitude_max": -9.765922546386719,
+      "longitude_min": -10.31165599822998,
+      "query": {
+        "bbox": [
+          -10.31175599822998,
+          29.158961431884766,
+          -9.765822546386719,
+          29.512705667114258
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "95b6d60446249d8d29b42a1464621deb6128416a8fd0b9ffaeea5c82a5dca05e",
+      "query_start": "2019-10-03",
+      "source_row_count": 264,
+      "spatial_group": "station_02",
+      "target_year": 2020,
+      "unique_point_count": 264
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_04",
+      "latitude_max": 30.745214462280273,
+      "latitude_min": 30.187395095825195,
+      "longitude_max": -9.030872344970703,
+      "longitude_min": -9.474289894104004,
+      "query": {
+        "bbox": [
+          -9.474389894104004,
+          30.187295095825196,
+          -9.030772344970703,
+          30.745314462280273
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "f4715dc2bb6cebc1b641dd8118efe8e65937f626baefde893c3e47bfdd52a60c",
+      "query_start": "2019-10-03",
+      "source_row_count": 4056,
+      "spatial_group": "station_04",
+      "target_year": 2020,
+      "unique_point_count": 4056
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_08",
+      "latitude_max": 31.845491409301758,
+      "latitude_min": 30.88692855834961,
+      "longitude_max": -8.90875244140625,
+      "longitude_min": -9.806841850280762,
+      "query": {
+        "bbox": [
+          -9.806941850280761,
+          30.88682855834961,
+          -8.90865244140625,
+          31.845591409301758
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "494e45bf17d4aed994a160f756c47a51b860ee53a91d090c2e3c152ebbe710a4",
+      "query_start": "2019-10-03",
+      "source_row_count": 1710,
+      "spatial_group": "station_08",
+      "target_year": 2020,
+      "unique_point_count": 1710
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_10",
+      "latitude_max": 32.7097053527832,
+      "latitude_min": 30.6571102142334,
+      "longitude_max": -3.0094611644744873,
+      "longitude_min": -5.327730655670166,
+      "query": {
+        "bbox": [
+          -5.327830655670166,
+          30.6570102142334,
+          -3.009361164474487,
+          32.709805352783206
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "a282d9b6543b822cca7954da6ec5b4c8ee7a64eca4c274198050e2bac54ca37a",
+      "query_start": "2019-10-03",
+      "source_row_count": 6613,
+      "spatial_group": "station_10",
+      "target_year": 2020,
+      "unique_point_count": 6613
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_11",
+      "latitude_max": 32.818416595458984,
+      "latitude_min": 31.645570755004883,
+      "longitude_max": -8.510011672973633,
+      "longitude_min": -9.482719421386719,
+      "query": {
+        "bbox": [
+          -9.482819421386719,
+          31.645470755004883,
+          -8.509911672973633,
+          32.81851659545899
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "790ad3459e7f68d848e01e70ab90aa88a90750233f15557fa53a7af66d9da222",
+      "query_start": "2019-10-03",
+      "source_row_count": 2317,
+      "spatial_group": "station_11",
+      "target_year": 2020,
+      "unique_point_count": 2317
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_12",
+      "latitude_max": 32.61166000366211,
+      "latitude_min": 31.418663024902344,
+      "longitude_max": -5.462249755859375,
+      "longitude_min": -7.123916149139404,
+      "query": {
+        "bbox": [
+          -7.124016149139404,
+          31.418563024902344,
+          -5.462149755859375,
+          32.61176000366211
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "48063a38186df616b0001417e07e78e05fedeb7a2821b6146c071017b5204617",
+      "query_start": "2019-10-03",
+      "source_row_count": 4579,
+      "spatial_group": "station_12",
+      "target_year": 2020,
+      "unique_point_count": 4579
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_14",
+      "latitude_max": 33.355552673339844,
+      "latitude_min": 32.05707550048828,
+      "longitude_max": -3.3269731998443604,
+      "longitude_min": -5.5402960777282715,
+      "query": {
+        "bbox": [
+          -5.540396077728271,
+          32.05697550048828,
+          -3.32687319984436,
+          33.35565267333985
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "3c79703c22ef92d0fb4d40d9495f956a7bb2977e77cde24ba5e65296444ebed5",
+      "query_start": "2019-10-03",
+      "source_row_count": 4871,
+      "spatial_group": "station_14",
+      "target_year": 2020,
+      "unique_point_count": 4871
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_15",
+      "latitude_max": 33.44383239746094,
+      "latitude_min": 33.166419982910156,
+      "longitude_max": -7.505880832672119,
+      "longitude_min": -8.050361633300781,
+      "query": {
+        "bbox": [
+          -8.050461633300781,
+          33.16631998291015,
+          -7.505780832672119,
+          33.44393239746094
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-08T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "9217f8edd33a593a4e6829fa29ca8cb955a2b08734b1456a6bb1e5048539f8fd",
+      "query_start": "2019-10-08",
+      "source_row_count": 3757,
+      "spatial_group": "station_15",
+      "target_year": 2020,
+      "unique_point_count": 3755
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_16",
+      "latitude_max": 33.71116638183594,
+      "latitude_min": 33.35440444946289,
+      "longitude_max": -7.548961639404297,
+      "longitude_min": -8.113824844360352,
+      "query": {
+        "bbox": [
+          -8.113924844360351,
+          33.35430444946289,
+          -7.548861639404297,
+          33.71126638183594
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "6abff06cd7e91a1416fc5c43afa720f0c78127a9d8d7238f483bf965578f2999",
+      "query_start": "2019-10-03",
+      "source_row_count": 1096,
+      "spatial_group": "station_16",
+      "target_year": 2020,
+      "unique_point_count": 1096
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_19",
+      "latitude_max": 34.221763610839844,
+      "latitude_min": 33.45438766479492,
+      "longitude_max": -6.210998058319092,
+      "longitude_min": -6.8880228996276855,
+      "query": {
+        "bbox": [
+          -6.888122899627685,
+          33.45428766479492,
+          -6.210898058319092,
+          34.22186361083985
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "b2a743e9be6c16beb8f40f4ea804fa4792aaf9b98d8ddc89d106dc0e4e76da11",
+      "query_start": "2019-10-03",
+      "source_row_count": 1245,
+      "spatial_group": "station_19",
+      "target_year": 2020,
+      "unique_point_count": 1245
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_20",
+      "latitude_max": 34.7150993347168,
+      "latitude_min": 33.649715423583984,
+      "longitude_max": -3.8568437099456787,
+      "longitude_min": -4.1563801765441895,
+      "query": {
+        "bbox": [
+          -4.156480176544189,
+          33.64961542358398,
+          -3.8567437099456785,
+          34.7151993347168
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "8911c27143465f4fce44cb47774fe8e5950c19509c6f1e73dd15f72580829207",
+      "query_start": "2019-10-03",
+      "source_row_count": 798,
+      "spatial_group": "station_20",
+      "target_year": 2020,
+      "unique_point_count": 798
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_21",
+      "latitude_max": 34.602783203125,
+      "latitude_min": 34.163421630859375,
+      "longitude_max": -6.59218168258667,
+      "longitude_min": -6.609468460083008,
+      "query": {
+        "bbox": [
+          -6.609568460083008,
+          34.16332163085937,
+          -6.59208168258667,
+          34.602883203125
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-21T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "67af998f93b75754bdcb364440790f1c87584490b81240500bfacbd7616f38fb",
+      "query_start": "2019-10-21",
+      "source_row_count": 192,
+      "spatial_group": "station_21",
+      "target_year": 2020,
+      "unique_point_count": 192
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_25",
+      "latitude_max": 35.39637756347656,
+      "latitude_min": 34.554969787597656,
+      "longitude_max": -4.569930076599121,
+      "longitude_min": -5.706221103668213,
+      "query": {
+        "bbox": [
+          -5.706321103668213,
+          34.55486978759765,
+          -4.569830076599121,
+          35.396477563476566
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-05T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "f5e7b98aa7930caa323de76e91bbc0a121e04058dcf54e8b5c0da9e2789a0995",
+      "query_start": "2019-10-05",
+      "source_row_count": 23488,
+      "spatial_group": "station_25",
+      "target_year": 2020,
+      "unique_point_count": 23488
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_26",
+      "latitude_max": 35.39139175415039,
+      "latitude_min": 34.689239501953125,
+      "longitude_max": -3.3397715091705322,
+      "longitude_min": -4.569412708282471,
+      "query": {
+        "bbox": [
+          -4.5695127082824705,
+          34.68913950195312,
+          -3.339671509170532,
+          35.391491754150394
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "96ab231e9c54013b0b71847685aaa3405d80614643a7a2fa7c157e87f371336e",
+      "query_start": "2019-10-03",
+      "source_row_count": 2703,
+      "spatial_group": "station_26",
+      "target_year": 2020,
+      "unique_point_count": 2703
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_27",
+      "latitude_max": 35.8734245300293,
+      "latitude_min": 35.370967864990234,
+      "longitude_max": -4.706609725952148,
+      "longitude_min": -5.686563491821289,
+      "query": {
+        "bbox": [
+          -5.686663491821289,
+          35.37086786499023,
+          -4.706509725952149,
+          35.8735245300293
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-03T00:00:00+00:00/2020-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-30",
+      "query_hash": "f437b6402e7e91b39e3f510dbcfcb34681c3fe6d97b91d128357e30aa7ef8a40",
+      "query_start": "2019-10-03",
+      "source_row_count": 7598,
+      "spatial_group": "station_27",
+      "target_year": 2020,
+      "unique_point_count": 7598
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2020_spatial_station_28",
+      "latitude_max": 35.77947998046875,
+      "latitude_min": 35.37907028198242,
+      "longitude_max": -5.681310653686523,
+      "longitude_min": -6.073322772979736,
+      "query": {
+        "bbox": [
+          -6.073422772979736,
+          35.37897028198242,
+          -5.681210653686524,
+          35.77957998046875
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2019-10-04T00:00:00+00:00/2020-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2020-12-31",
+      "query_hash": "f6ddccc8dd9e2e570d9628c1121b73771fd0dfff86ef687fe6165456ab213312",
+      "query_start": "2019-10-04",
+      "source_row_count": 3149,
+      "spatial_group": "station_28",
+      "target_year": 2020,
+      "unique_point_count": 3149
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2021_spatial_station_07",
+      "latitude_max": 31.746246337890625,
+      "latitude_min": 29.40792465209961,
+      "longitude_max": -5.764636993408203,
+      "longitude_min": -7.585445880889893,
+      "query": {
+        "bbox": [
+          -7.585545880889892,
+          29.40782465209961,
+          -5.764536993408203,
+          31.746346337890625
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2020-10-03T00:00:00+00:00/2021-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2021-12-31",
+      "query_hash": "bfba356b01bc72a54f2781cafc5810eb7b4834f7e177b5f04cc55320166c26b2",
+      "query_start": "2020-10-03",
+      "source_row_count": 7006,
+      "spatial_group": "station_07",
+      "target_year": 2021,
+      "unique_point_count": 7006
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2021_spatial_station_17",
+      "latitude_max": 34.399105072021484,
+      "latitude_min": 33.26416015625,
+      "longitude_max": -5.231565952301025,
+      "longitude_min": -6.229092597961426,
+      "query": {
+        "bbox": [
+          -6.2291925979614255,
+          33.26406015625,
+          -5.231465952301026,
+          34.39920507202149
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2020-10-03T00:00:00+00:00/2021-12-31T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2021-12-31",
+      "query_hash": "e7604e9ec58273e9b30ded09af5424bf2c1d64890778cd803c8a9c4ae95d7999",
+      "query_start": "2020-10-03",
+      "source_row_count": 6549,
+      "spatial_group": "station_17",
+      "target_year": 2021,
+      "unique_point_count": 6549
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2021_spatial_station_18",
+      "latitude_max": 33.98004913330078,
+      "latitude_min": 33.49424743652344,
+      "longitude_max": -4.300008296966553,
+      "longitude_min": -5.244324684143066,
+      "query": {
+        "bbox": [
+          -5.244424684143066,
+          33.494147436523434,
+          -4.299908296966553,
+          33.980149133300785
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2020-10-03T00:00:00+00:00/2021-12-30T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2021-12-30",
+      "query_hash": "cddec220afb1f9f94330e58401e3d9d5ed6d5e5c5fb086c0b5b6591060044c73",
+      "query_start": "2020-10-03",
+      "source_row_count": 2488,
+      "spatial_group": "station_18",
+      "target_year": 2021,
+      "unique_point_count": 2488
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2022_spatial_station_09",
+      "latitude_max": 31.987903594970703,
+      "latitude_min": 31.23660659790039,
+      "longitude_max": -7.157252311706543,
+      "longitude_min": -8.833253860473633,
+      "query": {
+        "bbox": [
+          -8.833353860473633,
+          31.23650659790039,
+          -7.157152311706543,
+          31.988003594970703
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2021-10-03T00:00:00+00:00/2022-12-23T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2022-12-23",
+      "query_hash": "106a73060961da171752f0b3457f648746e38de125a44d981322b972333f59a0",
+      "query_start": "2021-10-03",
+      "source_row_count": 2446,
+      "spatial_group": "station_09",
+      "target_year": 2022,
+      "unique_point_count": 2446
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2022_spatial_station_22",
+      "latitude_max": 35.17097091674805,
+      "latitude_min": 33.67589569091797,
+      "longitude_max": -1.668203592300415,
+      "longitude_min": -2.5968167781829834,
+      "query": {
+        "bbox": [
+          -2.5969167781829836,
+          33.675795690917965,
+          -1.668103592300415,
+          35.17107091674805
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2021-10-03T00:00:00+00:00/2022-12-23T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2022-12-23",
+      "query_hash": "905c8d7588623852ef257e5dba0899fe10b05169d4ca6bb2922112adad017d39",
+      "query_start": "2021-10-03",
+      "source_row_count": 2558,
+      "spatial_group": "station_22",
+      "target_year": 2022,
+      "unique_point_count": 2558
+    },
+    {
+      "estimated_catalog_items": 0,
+      "estimated_requests": 1,
+      "geometry_type": "BBox",
+      "group_id": "year_2022_spatial_station_24",
+      "latitude_max": 35.447940826416016,
+      "latitude_min": 34.92947769165039,
+      "longitude_max": -5.692971706390381,
+      "longitude_min": -6.243274211883545,
+      "query": {
+        "bbox": [
+          -6.243374211883545,
+          34.92937769165039,
+          -5.692871706390381,
+          35.44804082641602
+        ],
+        "collections": [
+          "HLSS30_2.0",
+          "HLSL30_2.0"
+        ],
+        "datetime": "2021-10-03T00:00:00+00:00/2022-12-23T00:00:00+00:00",
+        "limit": 1000
+      },
+      "query_end_exclusive": "2022-12-23",
+      "query_hash": "390e065f640bc18b42b6ee068fd6a4f3d4aa7360681ab0825ac46e8b7ac5ccb0",
+      "query_start": "2021-10-03",
+      "source_row_count": 5118,
+      "spatial_group": "station_24",
+      "target_year": 2022,
+      "unique_point_count": 5118
+    }
+  ],
+  "new_grouped_expected_requests": 151,
+  "old_per_row_expected_requests": 503143,
+  "page_size": 1000,
+  "root_group_count": 151,
+  "sample_rows": 503143,
+  "schema_version": 1,
+  "scientific_selector_changed": false,
+  "strategy": "year-by-spatial-group BBox discovery superset with exact local point and row-window filtering",
+  "unique_source_rows": 503143
+}

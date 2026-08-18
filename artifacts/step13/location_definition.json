@@ -1,0 +1,106 @@
+{
+  "decision": "DO_NOT_RUN_CASE_CROSSOVER_MODELS",
+  "new_eo_retrieval": false,
+  "population_rows_with_existing_2020plus_embeddings": 104068,
+  "preferred_identifier_audit": {
+    "exact_observation_coordinates": {
+      "both_class_ids": 0,
+      "maximum_rows": 2,
+      "median_rows": 1.0,
+      "repeated_ids": 2,
+      "scientific_assessment": "effectively unique; no exact-coordinate ID contains both classes",
+      "unique_ids": 104066
+    },
+    "row_id": {
+      "both_class_ids": 0,
+      "maximum_rows": 1,
+      "median_rows": 1.0,
+      "repeated_ids": 0,
+      "scientific_assessment": "unique observation identifier; cannot define repeated location",
+      "unique_ids": 104068
+    },
+    "source_file": "partition filename, not a location identifier",
+    "weather_station_coordinates": {
+      "both_class_ids": 23,
+      "maximum_rows": 23189,
+      "median_rows": 3257.0,
+      "observation_centers_per_station_maximum": 23189,
+      "observation_centers_per_station_median": 3256.0,
+      "observation_centers_per_station_minimum": 191,
+      "observation_to_station_distance_km": {
+        "maximum": 243.02904687551754,
+        "median": 30.139576193216428,
+        "minimum": 0.12681220480209252,
+        "p90": 97.39253107777071,
+        "p95": 123.63397292808656,
+        "p99": 186.29875955185216
+      },
+      "repeated_ids": 24,
+      "scientific_assessment": "physical weather station exists, but it does not identify the EO observation location",
+      "unique_ids": 24
+    }
+  },
+  "raw_confirmed_fire_rows": 55428,
+  "selected_location_identity": null,
+  "status": "STOP_LOCATION_IDENTITY_UNRELIABLE",
+  "stop_reasons": [
+    "No stable source or exact-coordinate identifier has repeated fire and non-fire observations.",
+    "Weather-station identity groups EO centers tens to hundreds of kilometres apart and does not condition away static geography.",
+    "The defensible 0.005-degree fallback yields only 33 matched sets, one control each, and six 2022 cases.",
+    "The 0.010-degree boundary still yields only 53 sets, no set with three controls, and already spans up to 1.57 km.",
+    "Broadening further would violate the extremely-tight-location requirement and reintroduce geographic confounding."
+  ],
+  "test_created_or_opened": false,
+  "tight_geographic_fallbacks": {
+    "0.005_degree": {
+      "cell_degrees": 0.005,
+      "conservative_maximum_within_cell_span_km": 0.7846712470054626,
+      "controls_maximum": 1,
+      "controls_median": 1.0,
+      "controls_minimum": 1,
+      "fire_episodes": 2570,
+      "locations_with_both_classes": 140,
+      "matched_locations": 32,
+      "matched_risk_sets": 33,
+      "matching_tier_counts": {
+        "1": 2,
+        "2": 31
+      },
+      "raw_fire_rows": 55428,
+      "raw_fire_rows_with_same_month_control": 228,
+      "risk_set_year_counts": {
+        "2020": 18,
+        "2021": 9,
+        "2022": 6
+      },
+      "risk_sets_with_at_least_3_controls": 0,
+      "rows_collapsed_into_existing_episode": 52858,
+      "unique_locations": 49353
+    },
+    "0.010_degree": {
+      "cell_degrees": 0.01,
+      "conservative_maximum_within_cell_span_km": 1.5686670541763306,
+      "controls_maximum": 2,
+      "controls_median": 1.0,
+      "controls_minimum": 1,
+      "fire_episodes": 1232,
+      "locations_with_both_classes": 239,
+      "matched_locations": 51,
+      "matched_risk_sets": 53,
+      "matching_tier_counts": {
+        "1": 4,
+        "2": 49
+      },
+      "raw_fire_rows": 55428,
+      "raw_fire_rows_with_same_month_control": 1012,
+      "risk_set_year_counts": {
+        "2020": 27,
+        "2021": 16,
+        "2022": 10
+      },
+      "risk_sets_with_at_least_3_controls": 0,
+      "rows_collapsed_into_existing_episode": 54196,
+      "unique_locations": 43851
+    }
+  }
+}

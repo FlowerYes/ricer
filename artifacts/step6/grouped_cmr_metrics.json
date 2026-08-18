@@ -1,0 +1,24 @@
+{
+  "completed_groups": 151,
+  "materialized_groups": 151,
+  "materialized_rows": 503143,
+  "row_candidate_associations": 13874748,
+  "run_metrics": {
+    "backoff_seconds": 0.0,
+    "cache_hit_groups": 303,
+    "cache_miss_groups": 150,
+    "http_429_count": 0,
+    "page_count": 1164,
+    "request_count": 1164,
+    "retry_count": 0,
+    "successful_request_count": 1164,
+    "throttle_wait_seconds": 11620.159252820536
+  },
+  "state_counts": {
+    "embedding_complete": 48,
+    "pending_fmask": 493944,
+    "terminal_ineligible": 9151
+  },
+  "status": "complete",
+  "total_groups": 151
+}

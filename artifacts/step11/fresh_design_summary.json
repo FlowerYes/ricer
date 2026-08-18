@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "test": {
+      "components": 120,
+      "groups": 10,
+      "positives": 800,
+      "rows": 1600
+    },
+    "train": {
+      "components": 150,
+      "groups": 9,
+      "positives": 1055,
+      "rows": 2110
+    },
+    "validation": {
+      "components": 94,
+      "groups": 10,
+      "positives": 1011,
+      "rows": 2022
+    }
+  },
+  "cross_split_components": 0,
+  "embedding_sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+  "eo_contract_sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+  "fresh_rows_before_design": 73923,
+  "fusion_freeze_sha256": "4000565f54ea5541a0e012a112893d00987a4c26c477b08efb53f3c65860eb22",
+  "prior_rows_excluded": 30145,
+  "prior_test_rows": 0,
+  "row_hashes": {
+    "test": "7bac432f1ba2bebcae424780a38e1392051ea86d6199602220ae1f75ed3fd156",
+    "train": "ef408db73164318cb93b5030b54cdeaaa8070b6e40bc6fb7241edcdcaac84890",
+    "validation": "f75f52f829b093c3143b9ce0ac2700128466cfaf5c0f9a9ac29bbd2e1b4cd593"
+  },
+  "status": "fresh_holdout_frozen_before_model_training",
+  "test_groups": [
+    "h42_-10",
+    "h44_-7",
+    "h44_-8",
+    "h44_-9",
+    "h45_-7",
+    "h45_-8",
+    "h46_-8",
+    "h46_-9",
+    "h47_-8",
+    "h47_-9"
+  ],
+  "test_metrics_opened": false,
+  "time_windows": {
+    "test_start": "2021-01-01",
+    "train_end": "2020-08-31",
+    "validation": [
+      "2020-09-15",
+      "2020-12-31"
+    ]
+  },
+  "train_groups": [
+    "h37_-16",
+    "h40_-13",
+    "h41_-13",
+    "h42_-6",
+    "h43_-5",
+    "h45_-10",
+    "h45_-9",
+    "h46_-5",
+    "h46_-6"
+  ],
+  "validation_groups": [
+    "h38_-14",
+    "h41_-6",
+    "h41_-7",
+    "h42_-12",
+    "h42_-9",
+    "h43_-13",
+    "h43_-9",
+    "h44_-11",
+    "h46_-7",
+    "h47_-7"
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "credibility_verdict": "POSSIBLY BIASED",
+  "current_test_status": "EXPLORATORY / NO LONGER PRISTINE FOR FINAL CONFIRMATORY CLAIMS",
+  "duplicate_summary": {
+    "event_id_field": "row_id",
+    "exact_coordinate_any_date": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "exact_coordinate_date": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "exact_full_source_row": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "exact_source_content_excluding_administrative_fields": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "exact_source_row_id_cross_split": 0,
+    "identical_embedding_sha256": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "identical_t4_chip_checksum_sequence": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "identical_t4_product_sequence": {
+      "cross_split_groups": 2,
+      "cross_split_pairs": 41,
+      "rows_in_cross_split_groups": 15
+    },
+    "near_coordinate_rows": {
+      "nearest_other_split_km_max": 474.7625961547088,
+      "nearest_other_split_km_median": 65.80056185323275,
+      "nearest_other_split_km_min": 0.2705866036170507,
+      "rows_with_other_split_within_10km": 1309,
+      "rows_with_other_split_within_1km": 8,
+      "rows_with_other_split_within_5km": 539
+    },
+    "repeated_row_id_across_splits": {
+      "cross_split_groups": 0,
+      "cross_split_pairs": 0,
+      "rows_in_cross_split_groups": 0
+    },
+    "same_exact_coordinate_within_14_days": {
+      "cross_split_pairs": 0,
+      "unique_rows": 0
+    }
+  },
+  "eo_retrieval": false,
+  "future_holdout": {
+    "geo_cells_025_with_rows_more_than_10km": 4,
+    "labels_read": false,
+    "proposed_design": [
+      "Exclude all 20,000 exploratory source_row_ids and freeze a new row-id hash before EO mining.",
+      "Build 10 km / 14 day connected components from metadata and assign each component atomically.",
+      "Build geographic supergroups by merging station groups and 0.25-degree cells connected by any 10 km / 14 day component; assign each supergroup atomically.",
+      "TRAIN: early-2020 rows from metadata-selected geographic supergroups.",
+      "VALIDATION: late-2020 rows from at least five disjoint supergroups, separated from TRAIN target dates by a 90-day embargo.",
+      "CONFIRMATORY TEST: all eligible 2021-2022 rows from at least six disjoint held-out supergroups, never used for design or threshold selection.",
+      "Balance row counts using metadata only; do not read labels until the split manifest and hashes are frozen.",
+      "Mine EO only after the manifest is frozen, and keep confirmatory predictions sealed until every model and analysis rule is locked.",
+      "Because only 11 unmined rows are more than 10 km from the exploratory sample, this is a within-source confirmation; genuine external geographic confirmation requires new stations/regions."
+    ],
+    "rows": 88881,
+    "rows_more_than_10km_from_exploratory": 11,
+    "rows_more_than_1km_from_exploratory": 36113,
+    "rows_more_than_5km_from_exploratory": 1158,
+    "spatial_groups": 24,
+    "years": {
+      "2020": 67521,
+      "2021": 13097,
+      "2022": 8263
+    }
+  },
+  "generalization_gaps": [
+    {
+      "brier_score": 0.11616036295890808,
+      "log_loss": 0.40874892473220825,
+      "model": "A",
+      "pr_auc": 0.9715563811552648,
+      "pr_auc_minus_train": 0.0,
+      "roc_auc": 0.9697830119190581,
+      "roc_auc_minus_train": 0.0,
+      "rows": 14314,
+      "split": "train"
+    },
+    {
+      "brier_score": 0.19631071388721466,
+      "log_loss": 0.5795777440071106,
+      "model": "A",
+      "pr_auc": 0.7910180945444264,
+      "pr_auc_minus_train": -0.18053828661083837,
+      "roc_auc": 0.8265864181121375,
+      "roc_auc_minus_train": -0.14319659380692062,
+      "rows": 2944,
+      "split": "validation"
+    },
+    {
+      "brier_score": 0.16809475421905518,
+      "log_loss": 0.5237398147583008,
+      "model": "A",
+      "pr_auc": 0.8881641787113806,
+      "pr_auc_minus_train": -0.08339220244388412,
+      "roc_auc": 0.9031013808349827,
+      "roc_auc_minus_train": -0.06668163108407543,
+      "rows": 1859,
+      "split": "test"
+    },
+    {
+      "brier_score": 0.023227615281939507,
+      "log_loss": 0.09313751757144928,
+      "model": "B",
+      "pr_auc": 0.9974742589786766,
+      "pr_auc_minus_train": 0.0,
+      "roc_auc": 0.9970807711739162,
+      "roc_auc_minus_train": 0.0,
+      "rows": 14314,
+      "split": "train"
+    },
+    {
+      "brier_score": 0.2393777221441269,
+      "log_loss": 0.7612758874893188,
+      "model": "B",
+      "pr_auc": 0.8126216337889753,
+      "pr_auc_minus_train": -0.18485262518970125,
+      "roc_auc": 0.8461879629014273,
+      "roc_auc_minus_train": -0.15089280827248897,
+      "rows": 2944,
+      "split": "validation"
+    },
+    {
+      "brier_score": 0.12369022518396378,
+      "log_loss": 0.3820648193359375,
+      "model": "B",
+      "pr_auc": 0.8937391812101905,
+      "pr_auc_minus_train": -0.10373507776848612,
+      "roc_auc": 0.9282781809553574,
+      "roc_auc_minus_train": -0.06880259021855883,
+      "rows": 1859,
+      "split": "test"
+    }
+  ],
+  "permutation_controls": [
+    {
+      "brier_score": 0.25168025493621826,
+      "label_shuffle_seed": 20260817,
+      "log_loss": 0.696509838104248,
+      "model": "A",
+      "pr_auc": 0.42492138322058526,
+      "roc_auc": 0.36859645333510554,
+      "rows": 2944,
+      "split": "validation"
+    },
+    {
+      "brier_score": 0.25198471546173096,
+      "label_shuffle_seed": 20260817,
+      "log_loss": 0.6971184611320496,
+      "model": "A",
+      "pr_auc": 0.42581699663717504,
+      "roc_auc": 0.3103695730175816,
+      "rows": 1859,
+      "split": "test"
+    },
+    {
+      "brier_score": 0.26126420497894287,
+      "label_shuffle_seed": 20260817,
+      "log_loss": 0.7164819240570068,
+      "model": "B",
+      "pr_auc": 0.44529924776264374,
+      "roc_auc": 0.44535894013572286,
+      "rows": 2944,
+      "split": "validation"
+    },
+    {
+      "brier_score": 0.2787008285522461,
+      "label_shuffle_seed": 20260817,
+      "log_loss": 0.7521292567253113,
+      "model": "B",
+      "pr_auc": 0.38469697646389356,
+      "roc_auc": 0.3209891547160202,
+      "rows": 1859,
+      "split": "test"
+    }
+  ],
+  "population_mining": false,
+  "scope": "existing artifacts only",
+  "shortcut_baselines": [
+    {
+      "best_iteration": 7,
+      "model": "A_coordinates_only",
+      "selected_trial": 1,
+      "test_pr_auc": 0.881665492083046,
+      "test_prevalence": 0.49973103819257664,
+      "test_roc_auc": 0.8953152308529231,
+      "validation_pr_auc": 0.7594642970337405,
+      "validation_roc_auc": 0.7757734099820561
+    },
+    {
+      "best_iteration": 4,
+      "model": "B_calendar_only",
+      "selected_trial": 1,
+      "test_pr_auc": 0.6554457614016513,
+      "test_prevalence": 0.49973103819257664,
+      "test_roc_auc": 0.6719139553456719,
+      "validation_pr_auc": 0.5627685442074338,
+      "validation_roc_auc": 0.5866763308300658
+    },
+    {
+      "best_iteration": 1,
+      "model": "C_coordinates_calendar",
+      "selected_trial": 2,
+      "test_pr_auc": 0.8691021735770106,
+      "test_prevalence": 0.49973103819257664,
+      "test_roc_auc": 0.8984223989258887,
+      "validation_pr_auc": 0.7340900478726737,
+      "validation_roc_auc": 0.754184804279923
+    },
+    {
+      "best_iteration": 0,
+      "model": "D_spatial_group_only",
+      "selected_trial": 0,
+      "test_pr_auc": 0.49973103819257664,
+      "test_prevalence": 0.49973103819257664,
+      "test_roc_auc": 0.5,
+      "validation_pr_auc": 0.4986413043478261,
+      "validation_roc_auc": 0.5
+    }
+  ],
+  "spatiotemporal_clusters": [
+    {
+      "background_cross_split_clusters": 0,
+      "background_largest_cluster": 2,
+      "background_largest_cross_split_cluster": 0,
+      "background_multirow_clusters": 13,
+      "background_rows_in_cross_split_clusters": 0,
+      "background_total_clusters": 8923,
+      "cross_split_same_label_pairs": 0,
+      "days": 3,
+      "distance_km": 1,
+      "fire_cross_split_clusters": 0,
+      "fire_largest_cluster": 2490,
+      "fire_largest_cross_split_cluster": 0,
+      "fire_multirow_clusters": 470,
+      "fire_rows_in_cross_split_clusters": 0,
+      "fire_total_clusters": 472,
+      "same_label_edges": 384864
+    },
+    {
+      "background_cross_split_clusters": 0,
+      "background_largest_cluster": 5,
+      "background_largest_cross_split_cluster": 0,
+      "background_multirow_clusters": 558,
+      "background_rows_in_cross_split_clusters": 0,
+      "background_total_clusters": 8312,
+      "cross_split_same_label_pairs": 0,
+      "days": 7,
+      "distance_km": 5,
+      "fire_cross_split_clusters": 0,
+      "fire_largest_cluster": 2490,
+      "fire_largest_cross_split_cluster": 0,
+      "fire_multirow_clusters": 358,
+      "fire_rows_in_cross_split_clusters": 0,
+      "fire_total_clusters": 360,
+      "same_label_edges": 2738563
+    },
+    {
+      "background_cross_split_clusters": 0,
+      "background_largest_cluster": 23,
+      "background_largest_cross_split_cluster": 0,
+      "background_multirow_clusters": 1783,
+      "background_rows_in_cross_split_clusters": 0,
+      "background_total_clusters": 4802,
+      "cross_split_same_label_pairs": 0,
+      "days": 14,
+      "distance_km": 10,
+      "fire_cross_split_clusters": 0,
+      "fire_largest_cluster": 2490,
+      "fire_largest_cross_split_cluster": 0,
+      "fire_multirow_clusters": 289,
+      "fire_rows_in_cross_split_clusters": 0,
+      "fire_total_clusters": 291,
+      "same_label_edges": 3910500
+    }
+  ],
+  "static_location_summary": {
+    "cross_split_exact_locations": 0,
+    "mixed_label_repeated_locations": 0,
+    "nearest_neighbor_distance_km_median": 0.18129537007056598,
+    "nearest_neighbor_label_agreement": 0.9804885703823821,
+    "nearest_neighbor_label_agreement_within_1km": 0.991083136637818,
+    "pure_label_repeated_locations": 0,
+    "repeated_location_groups": 0,
+    "rows_at_repeated_locations": 0,
+    "rows_with_nearest_neighbor_within_1km": 11439,
+    "t1_embedding_artifact_available": false,
+    "unique_exact_locations": 19117
+  },
+  "status": "complete",
+  "strongest_negative_control_bias": {
+    "cramers_v": 0.7894251208863606,
+    "feature": "spatial_group/station",
+    "maximum_prevalence": 0.9198542805100182,
+    "minimum_prevalence": 0.0
+  },
+  "temporal_audit": {
+    "contract_pass": true,
+    "days_before_target_max": 90,
+    "days_before_target_median": 14.0,
+    "days_before_target_min": 1,
+    "frames": 7436,
+    "frames_on_or_after_D": 0,
+    "frames_outside_D_minus_90_to_D": 0,
+    "rows_not_exactly_four": 0,
+    "rows_with_frame_order_violation": 0,
+    "rows_with_product_or_date_duplication": 0,
+    "rows_with_spacing_violation": 0,
+    "test_rows_expected": 1859,
+    "test_rows_with_provenance": 1859
+  }
+}

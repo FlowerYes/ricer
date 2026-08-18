@@ -1,0 +1,145 @@
+{
+  "bootstrap": [
+    {
+      "ci_lower": -0.09358635761868815,
+      "ci_upper": 0.08089562188054905,
+      "comparison": "GE_GATE_FINAL-G",
+      "groups": 59,
+      "metric": "log_loss",
+      "observed": 0.03655462785416541,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.06693283139528233,
+      "ci_upper": 0.029688580809438977,
+      "comparison": "GE_GATE_FINAL-G",
+      "groups": 59,
+      "metric": "brier_score",
+      "observed": 0.012351759032461995,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.15993886346706648,
+      "ci_upper": 0.20522150858988186,
+      "comparison": "GE_GATE_FINAL-G",
+      "groups": 59,
+      "metric": "pr_auc",
+      "observed": -0.08578053166011312,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.3334338868131522,
+      "ci_upper": 0.23688150810994982,
+      "comparison": "GE_GATE_FINAL-G",
+      "groups": 59,
+      "metric": "roc_auc",
+      "observed": -0.024344456184691055,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -1.1102230246251565e-16,
+      "ci_upper": 1.1102230246251565e-16,
+      "comparison": "GE_GATE_FINAL-GE0",
+      "groups": 59,
+      "metric": "log_loss",
+      "observed": 0.0,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": 0.0,
+      "ci_upper": 2.7755575615628914e-17,
+      "comparison": "GE_GATE_FINAL-GE0",
+      "groups": 59,
+      "metric": "brier_score",
+      "observed": 0.0,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "comparison": "GE_GATE_FINAL-GE0",
+      "groups": 59,
+      "metric": "pr_auc",
+      "observed": 0.0,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "comparison": "GE_GATE_FINAL-GE0",
+      "groups": 59,
+      "metric": "roc_auc",
+      "observed": 0.0,
+      "replicates": 2000
+    }
+  ],
+  "cumulative": [
+    {
+      "balanced_accuracy": 0.8877981920297641,
+      "brier_score": 0.1238918857672392,
+      "f1": 0.8908741594620557,
+      "log_loss": 0.4105403648837011,
+      "model": "G",
+      "positives": 5056,
+      "pr_auc": 0.9334384141543378,
+      "precision": 0.8660814344415391,
+      "recall": 0.917128164556962,
+      "roc_auc": 0.9390782571949007,
+      "rows": 10122
+    },
+    {
+      "balanced_accuracy": 0.813449999562734,
+      "brier_score": 0.1362436447997012,
+      "f1": 0.8408555069046817,
+      "log_loss": 0.4470949927378665,
+      "model": "GE0",
+      "positives": 5056,
+      "pr_auc": 0.8476578824942247,
+      "precision": 0.7321114369501466,
+      "recall": 0.9875395569620253,
+      "roc_auc": 0.9147338010102096,
+      "rows": 10122
+    },
+    {
+      "balanced_accuracy": 0.813449999562734,
+      "brier_score": 0.1362436447997012,
+      "f1": 0.8408555069046817,
+      "log_loss": 0.4470949927378665,
+      "model": "GE_GATE_FINAL",
+      "positives": 5056,
+      "pr_auc": 0.8476578824942247,
+      "precision": 0.7321114369501466,
+      "recall": 0.9875395569620253,
+      "roc_auc": 0.9147338010102096,
+      "rows": 10122
+    }
+  ],
+  "longest_improvement_streak": 4,
+  "months_harmed": 6,
+  "months_improved": 6,
+  "new_embeddings": false,
+  "new_eo_retrieval": false,
+  "permutation": {
+    "empirical_p_gate_minus_G": 0.009900990099009901,
+    "empirical_p_high_shrinkage": 1.0,
+    "empirical_p_low_confidence": 0.009900990099009901,
+    "null_mean_gate_minus_G_log_loss": 0.07382416965148207,
+    "null_mean_high_shrinkage_advantage": 0.0,
+    "null_mean_low_confidence_benefit": -0.0682054407419095,
+    "observed_gate_minus_G_log_loss": 0.03655462785416541,
+    "observed_high_shrinkage_advantage": 0.0,
+    "observed_low_confidence_benefit": 0.004489044654995555
+  },
+  "post_2022_retuning": false,
+  "selected": {
+    "development_trial": null,
+    "family": "GE0",
+    "parameters": {
+      "gamma": 1.0
+    },
+    "pooling_penalty": 0.0
+  },
+  "status": "complete",
+  "verdict": "GATING FAILS",
+  "verdict_reason": "The frozen gate did not improve G and GE0 meaningfully and stably under the predeclared final criteria."
+}

@@ -1,0 +1,590 @@
+status: frozen_before_final_2022
+final_2022_opened: false
+random_seed: 20260825
+development_period: 2021-02 through 2021-12 available monthly blocks
+final_period: 2022 monthly blocks
+initial_training_cutoff: '2020-12-31'
+background_weight: 0.75
+selected:
+  half_life: none
+  half_life_days: null
+  gate_family: none
+  gate_penalty: 0.0
+  calibration_method: none
+  development_metrics:
+    log_loss: 0.4532332746556472
+    brier_score: 0.14594123281551719
+    pr_auc: 0.8300080065273372
+    roc_auc: 0.8677512390315492
+candidate_half_lives:
+  none: null
+  365d: 365
+  180d: 180
+  90d: 90
+candidate_gates:
+- none
+- tier_pooled
+- smooth_logistic
+- monotone_tier
+candidate_gate_penalties:
+- 0.1
+- 1.0
+- 10.0
+candidate_calibrators:
+- none
+- global_platt
+- tier_platt
+- isotonic
+risk_band_cutoffs:
+  G:
+  - 0.35540586709976196
+  - 0.40952354669570923
+  - 0.5213218331336975
+  - 0.5213218331336975
+  GE_ADAPT:
+  - 0.14013517092794586
+  - 0.346160360870183
+  - 0.6540642759246694
+  - 0.8272265979681975
+susceptibility_tier_cutoffs:
+- 0.3123526871204376
+- 0.5160489678382874
+- 0.727177619934082
+- 0.8786681294441223
+step15_config_sha256: 072e517977831c14798d459e5afd6d1649f57a7372a51059ea4e39f4640b2cea
+step15_predictions_sha256: 4445dba6eac3f1a3b5320dc53a72afb85bc1f1bed40011f4be44e0c4aaa5d963
+embedding_sha256: 86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402
+eo_model_definition:
+  hyperparameters:
+    objective: binary:logistic
+    eval_metric:
+    - logloss
+    - aucpr
+    seed: 20260823
+    tree_method: hist
+    device: cuda
+    max_depth: 2
+    learning_rate: 0.08
+    min_child_weight: 10
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 5.0
+  selected_search:
+    max_depth: 2
+    learning_rate: 0.08
+    min_child_weight: 10
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 5.0
+    n_estimators: 1800
+  best_iteration: 94
+  feature_names:
+  - prithvi_000
+  - prithvi_001
+  - prithvi_002
+  - prithvi_003
+  - prithvi_004
+  - prithvi_005
+  - prithvi_006
+  - prithvi_007
+  - prithvi_008
+  - prithvi_009
+  - prithvi_010
+  - prithvi_011
+  - prithvi_012
+  - prithvi_013
+  - prithvi_014
+  - prithvi_015
+  - prithvi_016
+  - prithvi_017
+  - prithvi_018
+  - prithvi_019
+  - prithvi_020
+  - prithvi_021
+  - prithvi_022
+  - prithvi_023
+  - prithvi_024
+  - prithvi_025
+  - prithvi_026
+  - prithvi_027
+  - prithvi_028
+  - prithvi_029
+  - prithvi_030
+  - prithvi_031
+  - prithvi_032
+  - prithvi_033
+  - prithvi_034
+  - prithvi_035
+  - prithvi_036
+  - prithvi_037
+  - prithvi_038
+  - prithvi_039
+  - prithvi_040
+  - prithvi_041
+  - prithvi_042
+  - prithvi_043
+  - prithvi_044
+  - prithvi_045
+  - prithvi_046
+  - prithvi_047
+  - prithvi_048
+  - prithvi_049
+  - prithvi_050
+  - prithvi_051
+  - prithvi_052
+  - prithvi_053
+  - prithvi_054
+  - prithvi_055
+  - prithvi_056
+  - prithvi_057
+  - prithvi_058
+  - prithvi_059
+  - prithvi_060
+  - prithvi_061
+  - prithvi_062
+  - prithvi_063
+  - prithvi_064
+  - prithvi_065
+  - prithvi_066
+  - prithvi_067
+  - prithvi_068
+  - prithvi_069
+  - prithvi_070
+  - prithvi_071
+  - prithvi_072
+  - prithvi_073
+  - prithvi_074
+  - prithvi_075
+  - prithvi_076
+  - prithvi_077
+  - prithvi_078
+  - prithvi_079
+  - prithvi_080
+  - prithvi_081
+  - prithvi_082
+  - prithvi_083
+  - prithvi_084
+  - prithvi_085
+  - prithvi_086
+  - prithvi_087
+  - prithvi_088
+  - prithvi_089
+  - prithvi_090
+  - prithvi_091
+  - prithvi_092
+  - prithvi_093
+  - prithvi_094
+  - prithvi_095
+  - prithvi_096
+  - prithvi_097
+  - prithvi_098
+  - prithvi_099
+  - prithvi_100
+  - prithvi_101
+  - prithvi_102
+  - prithvi_103
+  - prithvi_104
+  - prithvi_105
+  - prithvi_106
+  - prithvi_107
+  - prithvi_108
+  - prithvi_109
+  - prithvi_110
+  - prithvi_111
+  - prithvi_112
+  - prithvi_113
+  - prithvi_114
+  - prithvi_115
+  - prithvi_116
+  - prithvi_117
+  - prithvi_118
+  - prithvi_119
+  - prithvi_120
+  - prithvi_121
+  - prithvi_122
+  - prithvi_123
+  - prithvi_124
+  - prithvi_125
+  - prithvi_126
+  - prithvi_127
+  - prithvi_128
+  - prithvi_129
+  - prithvi_130
+  - prithvi_131
+  - prithvi_132
+  - prithvi_133
+  - prithvi_134
+  - prithvi_135
+  - prithvi_136
+  - prithvi_137
+  - prithvi_138
+  - prithvi_139
+  - prithvi_140
+  - prithvi_141
+  - prithvi_142
+  - prithvi_143
+  - prithvi_144
+  - prithvi_145
+  - prithvi_146
+  - prithvi_147
+  - prithvi_148
+  - prithvi_149
+  - prithvi_150
+  - prithvi_151
+  - prithvi_152
+  - prithvi_153
+  - prithvi_154
+  - prithvi_155
+  - prithvi_156
+  - prithvi_157
+  - prithvi_158
+  - prithvi_159
+  - prithvi_160
+  - prithvi_161
+  - prithvi_162
+  - prithvi_163
+  - prithvi_164
+  - prithvi_165
+  - prithvi_166
+  - prithvi_167
+  - prithvi_168
+  - prithvi_169
+  - prithvi_170
+  - prithvi_171
+  - prithvi_172
+  - prithvi_173
+  - prithvi_174
+  - prithvi_175
+  - prithvi_176
+  - prithvi_177
+  - prithvi_178
+  - prithvi_179
+  - prithvi_180
+  - prithvi_181
+  - prithvi_182
+  - prithvi_183
+  - prithvi_184
+  - prithvi_185
+  - prithvi_186
+  - prithvi_187
+  - prithvi_188
+  - prithvi_189
+  - prithvi_190
+  - prithvi_191
+  validation_metrics:
+    pr_auc: 0.8260064070329044
+    roc_auc: 0.8764769850964915
+    log_loss: 0.4383394758511387
+    brier_score: 0.14377230151692685
+  offset: true
+  base_margin_required_at_training_and_prediction: true
+  model_path: artifacts/step15/models/GE_offset.json
+  model_sha256: 6683a5ea2baf89176cb0da32f3aec2b01a4bf4f9d4b3bc9b8ccb875b33ceaa71
+development_row_hash: e28c929bc7386e40391047db9513ef823b03023e89a99506199d88b23bde9557
+final_row_hash: 4714ce51d67302597ca5e787581860da5f595bb53de6ee45f0a36c1b234606bb
+development_recency_provenance:
+  none:
+  - block: 2021-02
+    training_cutoff: '2021-01-31'
+    fit_rows: 77916
+    fit_max_date: '2020-12-31'
+    half_life_days: null
+    fit_row_hash: f36375be99fe99e4c05d34cc542eba303cd04648a296d1938610c25d873ebb69
+    model_spec_hash: 5e918f64b23bdb7ffbf8f839f60c427cf71681f511293fd52feddee5f9c174e2
+  - block: 2021-03
+    training_cutoff: '2021-02-28'
+    fit_rows: 78280
+    fit_max_date: '2021-02-10'
+    half_life_days: null
+    fit_row_hash: 5eb7a714237aa13c62206f6be7655e832f1567b17c63bb81f031c84f2f8d9291
+    model_spec_hash: e80ffbd831c6f001cf37d504c97f14a11e53146f6206f633a8eb519c56dfafd3
+  - block: 2021-04
+    training_cutoff: '2021-03-31'
+    fit_rows: 79256
+    fit_max_date: '2021-03-31'
+    half_life_days: null
+    fit_row_hash: 843e704247fd4e55d7fc23310ccafa54c3ac66b7bf87c70461da32b53f940a28
+    model_spec_hash: 8717df0f04be9bdd3c4b9dcac798a2805c813c7dd27efbc9e0937aafdd66305d
+  - block: 2021-05
+    training_cutoff: '2021-04-30'
+    fit_rows: 80572
+    fit_max_date: '2021-04-30'
+    half_life_days: null
+    fit_row_hash: 63d6e24cea6445bbe83210d73cdcb84e5c64545474cd20ed08fd371df97050e0
+    model_spec_hash: 74eb0ab9bc494475824c56ee055e5ec7d895de489379e8bcac93c532b004c270
+  - block: 2021-06
+    training_cutoff: '2021-05-31'
+    fit_rows: 81593
+    fit_max_date: '2021-05-31'
+    half_life_days: null
+    fit_row_hash: 0e4ad0e05817f4425b8dfdad3b074c435e1958aec43e5f3fd3a592ed79bc3013
+    model_spec_hash: 215084f906e8048001a91f33eb81738064d2066f7c6a52fca63765d4e04de14d
+  - block: 2021-08
+    training_cutoff: '2021-07-31'
+    fit_rows: 83092
+    fit_max_date: '2021-06-30'
+    half_life_days: null
+    fit_row_hash: 3b8d8a4f4494c04d3c726467b442df317ac9b62b254e4f660b314b51ff556894
+    model_spec_hash: 065b157f0e5d1e1a4090cb42d519999d4a03287cb56b5ce2866f3e920eff21fc
+  - block: 2021-09
+    training_cutoff: '2021-08-31'
+    fit_rows: 84261
+    fit_max_date: '2021-08-31'
+    half_life_days: null
+    fit_row_hash: 07e802ba976de1e003a87af96d28f45f73bcc1033252855864e79f9d2173d6bf
+    model_spec_hash: 218365e30e8385b19c9bd73d7e5e802081f11ac590485fcb624cfee78ee7d05b
+  - block: 2021-10
+    training_cutoff: '2021-09-30'
+    fit_rows: 86178
+    fit_max_date: '2021-09-30'
+    half_life_days: null
+    fit_row_hash: 4691395348ed8f54d3eff143d20893ab0b49ce07b80170fd37844539c072ccd4
+    model_spec_hash: 786476d8a431935bea222ad3d1fad740be5ff860047ae47e49e0dea45974cbb1
+  - block: 2021-11
+    training_cutoff: '2021-10-31'
+    fit_rows: 88182
+    fit_max_date: '2021-10-31'
+    half_life_days: null
+    fit_row_hash: 64fa5060da92c1730cee0d38b8bccb794312718ce077ec23b9313c3e93154bbf
+    model_spec_hash: fb72ce63e1ac8ba4f3a72b4c3ab9afaa3ea4cfab5f5bfbf0fa29cbfcc40e9163
+  - block: 2021-12
+    training_cutoff: '2021-11-30'
+    fit_rows: 89529
+    fit_max_date: '2021-11-30'
+    half_life_days: null
+    fit_row_hash: e25a6e31758eba93358f788212423f0c43edc039a003e83c84158951280d0ab4
+    model_spec_hash: ad1cc9b595d4ce75366bc88245d6bc6f0b901f5245fa245659c37f531255e07b
+  365d:
+  - block: 2021-02
+    training_cutoff: '2021-01-31'
+    fit_rows: 77916
+    fit_max_date: '2020-12-31'
+    half_life_days: 365
+    fit_row_hash: f36375be99fe99e4c05d34cc542eba303cd04648a296d1938610c25d873ebb69
+    model_spec_hash: 0f2d55c2bf8df2a7ca8afa5903614c91e3d7f34681e0700d794e05a0277cfe4f
+  - block: 2021-03
+    training_cutoff: '2021-02-28'
+    fit_rows: 78280
+    fit_max_date: '2021-02-10'
+    half_life_days: 365
+    fit_row_hash: 5eb7a714237aa13c62206f6be7655e832f1567b17c63bb81f031c84f2f8d9291
+    model_spec_hash: ed2f1f06397661a0dcbe774a1e88ac29f019bfeb65997439a1eb09a0d7a3529c
+  - block: 2021-04
+    training_cutoff: '2021-03-31'
+    fit_rows: 79256
+    fit_max_date: '2021-03-31'
+    half_life_days: 365
+    fit_row_hash: 843e704247fd4e55d7fc23310ccafa54c3ac66b7bf87c70461da32b53f940a28
+    model_spec_hash: 250082deb38d798bbf11e984e99a4d1a275dfb68b857e4fa5749d7ea5a6e2010
+  - block: 2021-05
+    training_cutoff: '2021-04-30'
+    fit_rows: 80572
+    fit_max_date: '2021-04-30'
+    half_life_days: 365
+    fit_row_hash: 63d6e24cea6445bbe83210d73cdcb84e5c64545474cd20ed08fd371df97050e0
+    model_spec_hash: 4e6b35f36bebc53f907f44047e6077da61d03fbba5060ea577caf8382f6f0af5
+  - block: 2021-06
+    training_cutoff: '2021-05-31'
+    fit_rows: 81593
+    fit_max_date: '2021-05-31'
+    half_life_days: 365
+    fit_row_hash: 0e4ad0e05817f4425b8dfdad3b074c435e1958aec43e5f3fd3a592ed79bc3013
+    model_spec_hash: 8aad107d28c59a60c8e5ddb4e3d80bbca88e7aa9d681a3775f8954c9c9a5f4dd
+  - block: 2021-08
+    training_cutoff: '2021-07-31'
+    fit_rows: 83092
+    fit_max_date: '2021-06-30'
+    half_life_days: 365
+    fit_row_hash: 3b8d8a4f4494c04d3c726467b442df317ac9b62b254e4f660b314b51ff556894
+    model_spec_hash: 35f1ff96e4c948c5a11e177c0af7d3e6fba9dfbac93aada210552921d18a1dba
+  - block: 2021-09
+    training_cutoff: '2021-08-31'
+    fit_rows: 84261
+    fit_max_date: '2021-08-31'
+    half_life_days: 365
+    fit_row_hash: 07e802ba976de1e003a87af96d28f45f73bcc1033252855864e79f9d2173d6bf
+    model_spec_hash: 850c59a4c0427ef084b89635247ba7483e7fc42ea1a2142d8b9ebc894fe992bb
+  - block: 2021-10
+    training_cutoff: '2021-09-30'
+    fit_rows: 86178
+    fit_max_date: '2021-09-30'
+    half_life_days: 365
+    fit_row_hash: 4691395348ed8f54d3eff143d20893ab0b49ce07b80170fd37844539c072ccd4
+    model_spec_hash: 9264fc16591d6a6d87411f22364886918f74cd7fb8117cf70c32098b48182d2a
+  - block: 2021-11
+    training_cutoff: '2021-10-31'
+    fit_rows: 88182
+    fit_max_date: '2021-10-31'
+    half_life_days: 365
+    fit_row_hash: 64fa5060da92c1730cee0d38b8bccb794312718ce077ec23b9313c3e93154bbf
+    model_spec_hash: f926340966f094060233210c3e46288c46d539722679173a95fc1b49c9d3b79c
+  - block: 2021-12
+    training_cutoff: '2021-11-30'
+    fit_rows: 89529
+    fit_max_date: '2021-11-30'
+    half_life_days: 365
+    fit_row_hash: e25a6e31758eba93358f788212423f0c43edc039a003e83c84158951280d0ab4
+    model_spec_hash: c601f57e18c6a6c934fa6adf192c2db97671b02737e73f2bd03dc9a38718c021
+  180d:
+  - block: 2021-02
+    training_cutoff: '2021-01-31'
+    fit_rows: 77916
+    fit_max_date: '2020-12-31'
+    half_life_days: 180
+    fit_row_hash: f36375be99fe99e4c05d34cc542eba303cd04648a296d1938610c25d873ebb69
+    model_spec_hash: 74e04d25e52de20399d79473c66e1fedf8710d6730221c7bc5eafd0bbc84b09b
+  - block: 2021-03
+    training_cutoff: '2021-02-28'
+    fit_rows: 78280
+    fit_max_date: '2021-02-10'
+    half_life_days: 180
+    fit_row_hash: 5eb7a714237aa13c62206f6be7655e832f1567b17c63bb81f031c84f2f8d9291
+    model_spec_hash: 58956b424aab8cc8753c65d23e1310a58595a4c1653cbd8bc1ad1f9c8ebf1ea1
+  - block: 2021-04
+    training_cutoff: '2021-03-31'
+    fit_rows: 79256
+    fit_max_date: '2021-03-31'
+    half_life_days: 180
+    fit_row_hash: 843e704247fd4e55d7fc23310ccafa54c3ac66b7bf87c70461da32b53f940a28
+    model_spec_hash: f50bbd73695650ece8455483b3973af99f4f9616f7e555e4f0c6646dfe38179b
+  - block: 2021-05
+    training_cutoff: '2021-04-30'
+    fit_rows: 80572
+    fit_max_date: '2021-04-30'
+    half_life_days: 180
+    fit_row_hash: 63d6e24cea6445bbe83210d73cdcb84e5c64545474cd20ed08fd371df97050e0
+    model_spec_hash: f33a327cf4a183e667fdc1f15ad9344507ff41852aa0ca53ce97a965921ca007
+  - block: 2021-06
+    training_cutoff: '2021-05-31'
+    fit_rows: 81593
+    fit_max_date: '2021-05-31'
+    half_life_days: 180
+    fit_row_hash: 0e4ad0e05817f4425b8dfdad3b074c435e1958aec43e5f3fd3a592ed79bc3013
+    model_spec_hash: 4354d1f41072045561c4ab0c123add1338ade369885e99d67dc905ef2054191f
+  - block: 2021-08
+    training_cutoff: '2021-07-31'
+    fit_rows: 83092
+    fit_max_date: '2021-06-30'
+    half_life_days: 180
+    fit_row_hash: 3b8d8a4f4494c04d3c726467b442df317ac9b62b254e4f660b314b51ff556894
+    model_spec_hash: 5b3d0bfcc595d72f2dad688c34054840907a2b2cb356e828a1255b73ac08b8a5
+  - block: 2021-09
+    training_cutoff: '2021-08-31'
+    fit_rows: 84261
+    fit_max_date: '2021-08-31'
+    half_life_days: 180
+    fit_row_hash: 07e802ba976de1e003a87af96d28f45f73bcc1033252855864e79f9d2173d6bf
+    model_spec_hash: 30e9f423527f5f5837342301e0957721a39aa7731cf37a7c56cff10b2dc10071
+  - block: 2021-10
+    training_cutoff: '2021-09-30'
+    fit_rows: 86178
+    fit_max_date: '2021-09-30'
+    half_life_days: 180
+    fit_row_hash: 4691395348ed8f54d3eff143d20893ab0b49ce07b80170fd37844539c072ccd4
+    model_spec_hash: 5131749390bae202162fa82b3ffef0831a4fbd7d4544480db1ad174dc42dc3d8
+  - block: 2021-11
+    training_cutoff: '2021-10-31'
+    fit_rows: 88182
+    fit_max_date: '2021-10-31'
+    half_life_days: 180
+    fit_row_hash: 64fa5060da92c1730cee0d38b8bccb794312718ce077ec23b9313c3e93154bbf
+    model_spec_hash: 5a34f1f12e9014307e02458aedcf1236a65033d11d9b71c786fe21537eb36a5f
+  - block: 2021-12
+    training_cutoff: '2021-11-30'
+    fit_rows: 89529
+    fit_max_date: '2021-11-30'
+    half_life_days: 180
+    fit_row_hash: e25a6e31758eba93358f788212423f0c43edc039a003e83c84158951280d0ab4
+    model_spec_hash: e00d4b7f305fb321488c962144991bb4023a4cced5cd24b5ff995a36fc94423f
+  90d:
+  - block: 2021-02
+    training_cutoff: '2021-01-31'
+    fit_rows: 77916
+    fit_max_date: '2020-12-31'
+    half_life_days: 90
+    fit_row_hash: f36375be99fe99e4c05d34cc542eba303cd04648a296d1938610c25d873ebb69
+    model_spec_hash: 84c2173e2840d84397177bde1ece271e3e21abecee4d103474cda374ec77d3c3
+  - block: 2021-03
+    training_cutoff: '2021-02-28'
+    fit_rows: 78280
+    fit_max_date: '2021-02-10'
+    half_life_days: 90
+    fit_row_hash: 5eb7a714237aa13c62206f6be7655e832f1567b17c63bb81f031c84f2f8d9291
+    model_spec_hash: 02eaab9f49404d94534927872c8eb34f79cd40e4d95fe733e549fa4347a4d11c
+  - block: 2021-04
+    training_cutoff: '2021-03-31'
+    fit_rows: 79256
+    fit_max_date: '2021-03-31'
+    half_life_days: 90
+    fit_row_hash: 843e704247fd4e55d7fc23310ccafa54c3ac66b7bf87c70461da32b53f940a28
+    model_spec_hash: 58362b2305ddf3f328ed4d58ef64c41caccea42416bf88bb15731d81f6f092f7
+  - block: 2021-05
+    training_cutoff: '2021-04-30'
+    fit_rows: 80572
+    fit_max_date: '2021-04-30'
+    half_life_days: 90
+    fit_row_hash: 63d6e24cea6445bbe83210d73cdcb84e5c64545474cd20ed08fd371df97050e0
+    model_spec_hash: 0c06f1ba9f8a4b8b730b59feacf08df25c3c38cfe17906ecc14642f06020827f
+  - block: 2021-06
+    training_cutoff: '2021-05-31'
+    fit_rows: 81593
+    fit_max_date: '2021-05-31'
+    half_life_days: 90
+    fit_row_hash: 0e4ad0e05817f4425b8dfdad3b074c435e1958aec43e5f3fd3a592ed79bc3013
+    model_spec_hash: 62a77c008d1161e8308e4276176dedb13f7fecf8a2f319be9c2478ef10fc3274
+  - block: 2021-08
+    training_cutoff: '2021-07-31'
+    fit_rows: 83092
+    fit_max_date: '2021-06-30'
+    half_life_days: 90
+    fit_row_hash: 3b8d8a4f4494c04d3c726467b442df317ac9b62b254e4f660b314b51ff556894
+    model_spec_hash: 77d51deb8d658a3f38982e8735e5d20fdabaff703056ff3e8abd7096ddaf3be9
+  - block: 2021-09
+    training_cutoff: '2021-08-31'
+    fit_rows: 84261
+    fit_max_date: '2021-08-31'
+    half_life_days: 90
+    fit_row_hash: 07e802ba976de1e003a87af96d28f45f73bcc1033252855864e79f9d2173d6bf
+    model_spec_hash: 922860089b9db9ed1eea2fcf4c44cbf3832566e06af1501faa62ce5350758f1d
+  - block: 2021-10
+    training_cutoff: '2021-09-30'
+    fit_rows: 86178
+    fit_max_date: '2021-09-30'
+    half_life_days: 90
+    fit_row_hash: 4691395348ed8f54d3eff143d20893ab0b49ce07b80170fd37844539c072ccd4
+    model_spec_hash: c824672801396674119588ab6877d1b32d536f5485d94844cdc83c41af8dae90
+  - block: 2021-11
+    training_cutoff: '2021-10-31'
+    fit_rows: 88182
+    fit_max_date: '2021-10-31'
+    half_life_days: 90
+    fit_row_hash: 64fa5060da92c1730cee0d38b8bccb794312718ce077ec23b9313c3e93154bbf
+    model_spec_hash: 6e0888ab30d71fb4c87f066e6f6618c63dd0c0aaa99cd6eae296be30f8354722
+  - block: 2021-12
+    training_cutoff: '2021-11-30'
+    fit_rows: 89529
+    fit_max_date: '2021-11-30'
+    half_life_days: 90
+    fit_row_hash: e25a6e31758eba93358f788212423f0c43edc039a003e83c84158951280d0ab4
+    model_spec_hash: 304f281fc571f37416b2523c01c803e203847ad45a6bd1b77ca21ee6f3e7c6e5
+drift_reference:
+  pca_path: artifacts/step17/models/embedding_drift_pca.joblib
+  pca_sha256: ca4c36e1f8cbb35cd29b7be541947b7f8b429bc5fdeaeed111f4eae66f0b572d
+  reference_path: artifacts/step17/models/embedding_drift_reference.npz
+  reference_sha256: c35e53ce977240e9f497c119612521f15276ffc72b0cd17e4c2787e6a5f19db1
+bootstrap:
+  replicates: 2000
+  unit: spatiotemporal_component
+  seed: 20261325
+permutation:
+  replicates: 20
+  unit: component within temporal block
+  seed: 20261825
+component_aggregation: maximum probability per same-label spatiotemporal component
+drift_aware_gate:
+  selected: false
+  reason: Step 16 supported susceptibility composition as primary; drift-aware shrinkage
+    remained secondary and was omitted from the minimal development grid.
+new_eo_retrieval: false

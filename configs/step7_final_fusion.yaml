@@ -1,0 +1,152 @@
+status: frozen_before_step7_test_evaluation
+created_from_test_performance: false
+test_rows_read_during_development: false
+selection_metric: validation average precision
+random_seed: 20260815
+python_version: 3.12.3
+xgboost_version: 3.3.0
+step7_config_sha256: fac66fe23dd037ee5955beaa3ab91dbddd22cdac5b469c0f16a2328ad30c1afe
+step6_final_models_sha256: 955f551f8720fd529f1b57fe13f84ed9b458eae809389a9c24305d443cffc6a3
+eo_contract_version: 2
+eo_contract_sha256: 28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd
+train_cohort_hash: 714068a4cb06c7597e3390e434c1b8354d947947656c61b3e9e3dfc1feae5950
+validation_cohort_hash: f764f3e337a294f4a8fc76f3544d164d6d7456e8795e6489abd944bf23f78047
+test_cohort_hash: f9f78019ed78eb27232f44d5c99170a5d6add951c66e92d255ce70ae7ef36f45
+selected_method: C5
+validation_metrics:
+  C2:
+    model: C2
+    pr_auc: 0.8210177870502594
+    roc_auc: 0.8562204167682005
+    log_loss: 0.4666805214357552
+    brier_score: 0.15092649733270933
+  C3:
+    model: C3
+    pr_auc: 0.8206012355017804
+    roc_auc: 0.8542155874556021
+    log_loss: 0.5793508046719973
+    brier_score: 0.1993412491549523
+  C4:
+    model: C4
+    pr_auc: 0.818710204258475
+    roc_auc: 0.8509877384196185
+    log_loss: 0.7274502979174587
+    brier_score: 0.2236605764514535
+  C5:
+    model: C5
+    pr_auc: 0.8437681670261733
+    roc_auc: 0.8591044357310058
+    log_loss: 1.0251131057739258
+    brier_score: 0.3020506203174591
+methods:
+  C1:
+    status: unchanged_negative_baseline
+    source: Step 6 Model C
+  C2:
+    inputs:
+    - logit(p_tab)
+    - logit(p_eo)
+    C: 100.0
+    coefficients:
+    - 0.6297289338900691
+    - 0.6030983975384264
+    intercept:
+    - 1.5045426820773957
+    model_path: artifacts/step7/models/c2_logit_stacking.joblib
+    model_sha256: c47db413389bf315ed68e5993c2094ef8531273c5cdfeafb015116255c391b03
+  C3:
+    formula: alpha*p_eo + (1-alpha)*p_tab
+    alpha: 0.5
+  C4:
+    primary: B
+    mode: use_A
+    uncertainty_half_width: 0.3
+    validation_routing_fraction: 0.3576766304347826
+  C5:
+    pca_fit_scope: matched TRAIN only
+    dimension: 32
+    trial: 8
+    feature_names:
+    - categorical__season_autumn
+    - categorical__season_spring
+    - categorical__season_summer
+    - categorical__season_winter
+    - categorical__day_of_week_0
+    - categorical__day_of_week_1
+    - categorical__day_of_week_2
+    - categorical__day_of_week_3
+    - categorical__day_of_week_4
+    - categorical__day_of_week_5
+    - categorical__day_of_week_6
+    - categorical__month_1
+    - categorical__month_2
+    - categorical__month_3
+    - categorical__month_4
+    - categorical__month_5
+    - categorical__month_6
+    - categorical__month_7
+    - categorical__month_8
+    - categorical__month_9
+    - categorical__month_10
+    - categorical__month_11
+    - categorical__month_12
+    - binary__is_holiday
+    - binary__is_weekend
+    - numeric__latitude
+    - numeric__longitude
+    - numeric__sea_distance
+    - numeric__day_of_year
+    - numeric__year
+    - pca_00
+    - pca_01
+    - pca_02
+    - pca_03
+    - pca_04
+    - pca_05
+    - pca_06
+    - pca_07
+    - pca_08
+    - pca_09
+    - pca_10
+    - pca_11
+    - pca_12
+    - pca_13
+    - pca_14
+    - pca_15
+    - pca_16
+    - pca_17
+    - pca_18
+    - pca_19
+    - pca_20
+    - pca_21
+    - pca_22
+    - pca_23
+    - pca_24
+    - pca_25
+    - pca_26
+    - pca_27
+    - pca_28
+    - pca_29
+    - pca_30
+    - pca_31
+    hyperparameters:
+      objective: binary:logistic
+      eval_metric:
+      - logloss
+      - aucpr
+      seed: 20260815
+      scale_pos_weight: 0.8389003083247688
+      tree_method: hist
+      device: cuda
+      max_depth: 7
+      learning_rate: 0.1
+      min_child_weight: 10
+      subsample: 0.8
+      colsample_bytree: 1.0
+      reg_alpha: 0.1
+      reg_lambda: 5.0
+    best_iteration: 193
+    pca_path: artifacts/step7/models/c5_pca.joblib
+    pca_sha256: 93fb727b9f2789a04e981bf4fc8b756c5cec3423465e298329fc09ec3bdf5c2e
+    model_path: artifacts/step7/models/c5_pca_early_fusion.json
+    model_sha256: 9f5997f3ae5c2896f23935c09b4c0196f1ddc8be7820d1d2eee4f4c79233a1ba

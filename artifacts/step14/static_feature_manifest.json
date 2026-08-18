@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "name": "latitude",
+      "source": "source parquet",
+      "static_reason": "fixed observation geography"
+    },
+    {
+      "name": "longitude",
+      "source": "source parquet",
+      "static_reason": "fixed observation geography"
+    },
+    {
+      "name": "sea_distance",
+      "source": "source parquet",
+      "static_reason": "persistent coastal context"
+    },
+    {
+      "name": "prior_fire_rate",
+      "source": "TRAIN-only 1-degree cell",
+      "static_reason": "smoothed local susceptibility"
+    },
+    {
+      "name": "coarse_prior_fire_rate",
+      "source": "TRAIN-only 3-degree cell",
+      "static_reason": "hierarchical regional backoff"
+    },
+    {
+      "name": "prior_support_log1p",
+      "source": "TRAIN-only cell count",
+      "static_reason": "prior reliability"
+    }
+  ],
+  "forbidden": [
+    "current/recent conditions",
+    "Prithvi embeddings",
+    "validation/test labels"
+  ],
+  "policy": "persistent/static susceptibility only"
+}

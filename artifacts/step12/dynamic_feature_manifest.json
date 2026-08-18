@@ -1,0 +1,54 @@
+{
+  "eo_feature": {
+    "leakage_justification": "four frames strictly in [D-90,D); no D/post-D",
+    "name": "Prithvi T4 192-D embedding",
+    "source": "eo_contract_v2 frozen pre-event acquisitions"
+  },
+  "excluded_static": [
+    "latitude",
+    "longitude",
+    "sea_distance",
+    "station",
+    "cell",
+    "TRAIN-derived fire prior"
+  ],
+  "policy": "time-varying hazard only",
+  "tabular_features": [
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "is_holiday",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    },
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "day_of_week",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    },
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "day_of_year",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    },
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "is_weekend",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    },
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "year",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    },
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "month",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    },
+    {
+      "leakage_justification": "known at prediction cutoff before D",
+      "name": "season",
+      "source": "feature_policy.yaml ALLOWED_DYNAMIC"
+    }
+  ],
+  "weather_exclusion": "All 170 weather/environmental fields remain UNCERTAIN_TIMING in feature_policy.yaml and are excluded."
+}

@@ -12,7 +12,38 @@ __pycache__/
 *.pem
 *.key
 wildfire-earthdata-gdal-*
+*credential*
+*credentials*
+*signed-url*
+*signed_url*
+*access-token*
+*refresh-token*
+
+# Large source/state files documented in artifacts/recovery_manifest.json
+fire_dataset*.parquet
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+artifacts/step9/v2_full_embeddings.parquet
+
+# Re-creatable raster/network working state
+**/cache/
+**/cache/**
+**/raster_cache/
+**/raster_cache/**
+**/chip_cache/
+**/chip_cache/**
+*.tif
+*.tiff
+*.hdf
+*.h5
+*.nc
+
+# Unattended-run and transient diagnostics
+*.log
+*.pid
+*.sock
+tmux-*
 
 # Interrupted atomic writes
 *.tmp
-

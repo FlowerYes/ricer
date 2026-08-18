@@ -1,0 +1,32 @@
+{
+  "cells_with_both_classes": 247,
+  "contradictions_2020plus": 0,
+  "contradictions_full": 0,
+  "controls_per_set": {
+    "maximum": 9,
+    "mean": 3.650429799426934,
+    "median": 3.0,
+    "minimum": 1,
+    "sets_at_least_1": 349,
+    "sets_at_least_3": 242,
+    "sets_at_least_5": 108
+  },
+  "geographic_shortcut_drops": true,
+  "new_unweighted_geo_metrics": {
+    "brier_score": 0.24898922562777406,
+    "log_loss": 0.6911255733051231,
+    "pr_auc": 0.25002293249883845,
+    "roc_auc": 0.48991808443604284
+  },
+  "new_weighted_geo_metrics": {
+    "brier_score": 0.250031126409875,
+    "log_loss": 0.693209439682367,
+    "pr_auc": 0.5,
+    "roc_auc": 0.49999999999999994
+  },
+  "old_coordinate_roc_auc": 0.8953152308529231,
+  "same_year_modeling_sets": 347,
+  "status": "GEO_GATE_COMPLETE_TEMPORAL_MODELS_NOT_RUN",
+  "temporal_models_run": false,
+  "valid_temporal_sets": 349
+}

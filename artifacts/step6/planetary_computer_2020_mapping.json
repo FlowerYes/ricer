@@ -1,0 +1,282 @@
+{
+  "band_crosswalk": {
+    "HLSL30_2.0": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "Fmask"
+    ],
+    "HLSS30_2.0": [
+      "B02",
+      "B03",
+      "B04",
+      "B8A",
+      "B11",
+      "B12",
+      "Fmask"
+    ],
+    "frozen_semantic_order": [
+      "blue",
+      "green",
+      "red",
+      "narrow_nir",
+      "swir1",
+      "swir2",
+      "Fmask"
+    ],
+    "narrow_nir_rule": {
+      "HLSL30_2.0": "B05",
+      "HLSS30_2.0": "B8A"
+    }
+  },
+  "contains_credentials": false,
+  "contains_signed_urls": false,
+  "exact_products_matched": 12,
+  "mapping": [
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00079
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T29RMP.2020125T112109.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T29RMP.2020125T112109.v2.0",
+      "source_row_id": 662649
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00073
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T29SPT.2020282T110849.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T29SPT.2020282T110849.v2.0",
+      "source_row_id": 132160
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00061
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T29SQU.2020132T110619.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T29SQU.2020132T110619.v2.0",
+      "source_row_id": 18138
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00078
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T30STE.2020007T111431.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T30STE.2020007T111431.v2.0",
+      "source_row_id": 2158
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.000966
+      },
+      "collection": "HLSL30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.L30.T29RKL.2020079T111707.v2.0",
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T29RKL.2020079T111707.v2.0",
+      "source_row_id": 52280
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.0004
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T29RMM.2020087T110651.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T29RMM.2020087T110651.v2.0",
+      "source_row_id": 7339
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.000701
+      },
+      "collection": "HLSL30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.L30.T29RLN.2020088T111027.v2.0",
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T29RLN.2020088T111027.v2.0",
+      "source_row_id": 51940
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.0009
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T29RMQ.2020085T112109.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T29RMQ.2020085T112109.v2.0",
+      "source_row_id": 244876
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.000953
+      },
+      "collection": "HLSL30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.L30.T30RUV.2020083T105134.v2.0",
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T30RUV.2020083T105134.v2.0",
+      "source_row_id": 123588
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00094
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T29SNS.2020090T112111.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T29SNS.2020090T112111.v2.0",
+      "source_row_id": 492554
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00072
+      },
+      "collection": "HLSL30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.L30.T29SPR.2020090T105740.v2.0",
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T29SPR.2020090T105740.v2.0",
+      "source_row_id": 264620
+    },
+    {
+      "checks": {
+        "acquisition_timestamp_within_one_second": true,
+        "collection_family": true,
+        "exact_item_id": true,
+        "footprint_contains_requested_center": true,
+        "geometry_present": true,
+        "mgrs_tile": true,
+        "product_version": true,
+        "required_assets": true,
+        "timestamp_difference_seconds": 0.00061
+      },
+      "collection": "HLSS30_2.0",
+      "http_status": 200,
+      "identity_valid": true,
+      "nasa_product_id": "HLS.S30.T30SVB.2020091T105021.v2.0",
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T30SVB.2020091T105021.v2.0",
+      "source_row_id": 78115
+    }
+  ],
+  "rows_considered": 12,
+  "stac_root": "https://planetarycomputer.microsoft.com/api/stac/v1"
+}

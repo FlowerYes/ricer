@@ -1,0 +1,583 @@
+status: frozen_before_test_evaluation
+created_from_test_performance: false
+test_labels_loaded_during_tuning: false
+python_version: 3.12.3
+xgboost_version: 3.3.0
+training_backend: cuda
+random_seed: 20260815
+equal_trial_count_per_model: 12
+early_stopping_rounds: 75
+selection_metric: validation average precision
+threshold_rule: maximize validation F1; lowest threshold wins exact ties
+class_weight_policy: scale_pos_weight from matched TRAIN negatives / positives
+scale_pos_weight: 0.8389003083247688
+approved_tabular_source_features:
+- latitude
+- longitude
+- sea_distance
+- is_holiday
+- day_of_week
+- day_of_year
+- is_weekend
+- year
+- month
+- season
+tabular_transformed_features: &id001
+- categorical__season_autumn
+- categorical__season_spring
+- categorical__season_summer
+- categorical__season_winter
+- categorical__day_of_week_0
+- categorical__day_of_week_1
+- categorical__day_of_week_2
+- categorical__day_of_week_3
+- categorical__day_of_week_4
+- categorical__day_of_week_5
+- categorical__day_of_week_6
+- categorical__month_1
+- categorical__month_2
+- categorical__month_3
+- categorical__month_4
+- categorical__month_5
+- categorical__month_6
+- categorical__month_7
+- categorical__month_8
+- categorical__month_9
+- categorical__month_10
+- categorical__month_11
+- categorical__month_12
+- binary__is_holiday
+- binary__is_weekend
+- numeric__latitude
+- numeric__longitude
+- numeric__sea_distance
+- numeric__day_of_year
+- numeric__year
+preprocessor_path: artifacts/step6/model_benchmark/tabular_preprocessor.joblib
+preprocessor_fit_scope: matched TRAIN rows only
+preprocessor_fit_row_hash: 714068a4cb06c7597e3390e434c1b8354d947947656c61b3e9e3dfc1feae5950
+train_cohort_hash: 714068a4cb06c7597e3390e434c1b8354d947947656c61b3e9e3dfc1feae5950
+validation_cohort_hash: f764f3e337a294f4a8fc76f3544d164d6d7456e8795e6489abd944bf23f78047
+test_cohort_hash: f9f78019ed78eb27232f44d5c99170a5d6add951c66e92d255ce70ae7ef36f45
+embedding_artifact_hash: 08f54379e4770f2cd044600b155c3e3fd825c363d15f5a6c39d40a538141d1bf
+eo_contract_version: 2
+eo_contract_sha256: 28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd
+feature_policy_version: 1
+feature_policy_sha256: 82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10
+models:
+  A:
+    representation: approved_tabular_only
+    feature_groups:
+      approved_tabular: true
+      frozen_prithvi_192d: false
+    feature_names: *id001
+    feature_count: 30
+    hyperparameters:
+      objective: binary:logistic
+      eval_metric:
+      - logloss
+      - aucpr
+      seed: 20260815
+      scale_pos_weight: 0.8389003083247688
+      tree_method: hist
+      device: cuda
+      max_depth: 4
+      learning_rate: 0.04
+      min_child_weight: 3
+      subsample: 0.9
+      colsample_bytree: 0.9
+      reg_alpha: 0.0
+      reg_lambda: 2.0
+    num_boost_round_cap: 1500
+    best_iteration: 16
+    random_seed: 20260815
+    class_weight_policy: matched TRAIN negatives / positives
+    scale_pos_weight: 0.8389003083247688
+    validation_selected_threshold: 0.2635660767555237
+    primary_validation_metric: average_precision
+    validation_pr_auc: 0.7910180945444264
+    validation_roc_auc: 0.8265864181121375
+    model_path: artifacts/step6/model_benchmark/models/model_a.json
+    model_sha256: e2d404b96ea632ca768faa5b7f28df23004b3ab3686894ee2fc993bd9d01af1b
+  B:
+    representation: frozen_prithvi_192d_only
+    feature_groups:
+      approved_tabular: false
+      frozen_prithvi_192d: true
+    feature_names:
+    - prithvi_000
+    - prithvi_001
+    - prithvi_002
+    - prithvi_003
+    - prithvi_004
+    - prithvi_005
+    - prithvi_006
+    - prithvi_007
+    - prithvi_008
+    - prithvi_009
+    - prithvi_010
+    - prithvi_011
+    - prithvi_012
+    - prithvi_013
+    - prithvi_014
+    - prithvi_015
+    - prithvi_016
+    - prithvi_017
+    - prithvi_018
+    - prithvi_019
+    - prithvi_020
+    - prithvi_021
+    - prithvi_022
+    - prithvi_023
+    - prithvi_024
+    - prithvi_025
+    - prithvi_026
+    - prithvi_027
+    - prithvi_028
+    - prithvi_029
+    - prithvi_030
+    - prithvi_031
+    - prithvi_032
+    - prithvi_033
+    - prithvi_034
+    - prithvi_035
+    - prithvi_036
+    - prithvi_037
+    - prithvi_038
+    - prithvi_039
+    - prithvi_040
+    - prithvi_041
+    - prithvi_042
+    - prithvi_043
+    - prithvi_044
+    - prithvi_045
+    - prithvi_046
+    - prithvi_047
+    - prithvi_048
+    - prithvi_049
+    - prithvi_050
+    - prithvi_051
+    - prithvi_052
+    - prithvi_053
+    - prithvi_054
+    - prithvi_055
+    - prithvi_056
+    - prithvi_057
+    - prithvi_058
+    - prithvi_059
+    - prithvi_060
+    - prithvi_061
+    - prithvi_062
+    - prithvi_063
+    - prithvi_064
+    - prithvi_065
+    - prithvi_066
+    - prithvi_067
+    - prithvi_068
+    - prithvi_069
+    - prithvi_070
+    - prithvi_071
+    - prithvi_072
+    - prithvi_073
+    - prithvi_074
+    - prithvi_075
+    - prithvi_076
+    - prithvi_077
+    - prithvi_078
+    - prithvi_079
+    - prithvi_080
+    - prithvi_081
+    - prithvi_082
+    - prithvi_083
+    - prithvi_084
+    - prithvi_085
+    - prithvi_086
+    - prithvi_087
+    - prithvi_088
+    - prithvi_089
+    - prithvi_090
+    - prithvi_091
+    - prithvi_092
+    - prithvi_093
+    - prithvi_094
+    - prithvi_095
+    - prithvi_096
+    - prithvi_097
+    - prithvi_098
+    - prithvi_099
+    - prithvi_100
+    - prithvi_101
+    - prithvi_102
+    - prithvi_103
+    - prithvi_104
+    - prithvi_105
+    - prithvi_106
+    - prithvi_107
+    - prithvi_108
+    - prithvi_109
+    - prithvi_110
+    - prithvi_111
+    - prithvi_112
+    - prithvi_113
+    - prithvi_114
+    - prithvi_115
+    - prithvi_116
+    - prithvi_117
+    - prithvi_118
+    - prithvi_119
+    - prithvi_120
+    - prithvi_121
+    - prithvi_122
+    - prithvi_123
+    - prithvi_124
+    - prithvi_125
+    - prithvi_126
+    - prithvi_127
+    - prithvi_128
+    - prithvi_129
+    - prithvi_130
+    - prithvi_131
+    - prithvi_132
+    - prithvi_133
+    - prithvi_134
+    - prithvi_135
+    - prithvi_136
+    - prithvi_137
+    - prithvi_138
+    - prithvi_139
+    - prithvi_140
+    - prithvi_141
+    - prithvi_142
+    - prithvi_143
+    - prithvi_144
+    - prithvi_145
+    - prithvi_146
+    - prithvi_147
+    - prithvi_148
+    - prithvi_149
+    - prithvi_150
+    - prithvi_151
+    - prithvi_152
+    - prithvi_153
+    - prithvi_154
+    - prithvi_155
+    - prithvi_156
+    - prithvi_157
+    - prithvi_158
+    - prithvi_159
+    - prithvi_160
+    - prithvi_161
+    - prithvi_162
+    - prithvi_163
+    - prithvi_164
+    - prithvi_165
+    - prithvi_166
+    - prithvi_167
+    - prithvi_168
+    - prithvi_169
+    - prithvi_170
+    - prithvi_171
+    - prithvi_172
+    - prithvi_173
+    - prithvi_174
+    - prithvi_175
+    - prithvi_176
+    - prithvi_177
+    - prithvi_178
+    - prithvi_179
+    - prithvi_180
+    - prithvi_181
+    - prithvi_182
+    - prithvi_183
+    - prithvi_184
+    - prithvi_185
+    - prithvi_186
+    - prithvi_187
+    - prithvi_188
+    - prithvi_189
+    - prithvi_190
+    - prithvi_191
+    feature_count: 192
+    hyperparameters:
+      objective: binary:logistic
+      eval_metric:
+      - logloss
+      - aucpr
+      seed: 20260815
+      scale_pos_weight: 0.8389003083247688
+      tree_method: hist
+      device: cuda
+      max_depth: 3
+      learning_rate: 0.06
+      min_child_weight: 5
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.0
+      reg_lambda: 1.0
+    num_boost_round_cap: 1500
+    best_iteration: 477
+    random_seed: 20260815
+    class_weight_policy: matched TRAIN negatives / positives
+    scale_pos_weight: 0.8389003083247688
+    validation_selected_threshold: 0.049776818603277206
+    primary_validation_metric: average_precision
+    validation_pr_auc: 0.8126216337889753
+    validation_roc_auc: 0.8461879629014273
+    model_path: artifacts/step6/model_benchmark/models/model_b.json
+    model_sha256: f8ee94d49270f7771f68cd49f86f02b22757d2ff3330dcdb42a006cb5b598031
+  C:
+    representation: approved_tabular_plus_frozen_prithvi_192d
+    feature_groups:
+      approved_tabular: true
+      frozen_prithvi_192d: true
+    feature_names:
+    - categorical__season_autumn
+    - categorical__season_spring
+    - categorical__season_summer
+    - categorical__season_winter
+    - categorical__day_of_week_0
+    - categorical__day_of_week_1
+    - categorical__day_of_week_2
+    - categorical__day_of_week_3
+    - categorical__day_of_week_4
+    - categorical__day_of_week_5
+    - categorical__day_of_week_6
+    - categorical__month_1
+    - categorical__month_2
+    - categorical__month_3
+    - categorical__month_4
+    - categorical__month_5
+    - categorical__month_6
+    - categorical__month_7
+    - categorical__month_8
+    - categorical__month_9
+    - categorical__month_10
+    - categorical__month_11
+    - categorical__month_12
+    - binary__is_holiday
+    - binary__is_weekend
+    - numeric__latitude
+    - numeric__longitude
+    - numeric__sea_distance
+    - numeric__day_of_year
+    - numeric__year
+    - prithvi_000
+    - prithvi_001
+    - prithvi_002
+    - prithvi_003
+    - prithvi_004
+    - prithvi_005
+    - prithvi_006
+    - prithvi_007
+    - prithvi_008
+    - prithvi_009
+    - prithvi_010
+    - prithvi_011
+    - prithvi_012
+    - prithvi_013
+    - prithvi_014
+    - prithvi_015
+    - prithvi_016
+    - prithvi_017
+    - prithvi_018
+    - prithvi_019
+    - prithvi_020
+    - prithvi_021
+    - prithvi_022
+    - prithvi_023
+    - prithvi_024
+    - prithvi_025
+    - prithvi_026
+    - prithvi_027
+    - prithvi_028
+    - prithvi_029
+    - prithvi_030
+    - prithvi_031
+    - prithvi_032
+    - prithvi_033
+    - prithvi_034
+    - prithvi_035
+    - prithvi_036
+    - prithvi_037
+    - prithvi_038
+    - prithvi_039
+    - prithvi_040
+    - prithvi_041
+    - prithvi_042
+    - prithvi_043
+    - prithvi_044
+    - prithvi_045
+    - prithvi_046
+    - prithvi_047
+    - prithvi_048
+    - prithvi_049
+    - prithvi_050
+    - prithvi_051
+    - prithvi_052
+    - prithvi_053
+    - prithvi_054
+    - prithvi_055
+    - prithvi_056
+    - prithvi_057
+    - prithvi_058
+    - prithvi_059
+    - prithvi_060
+    - prithvi_061
+    - prithvi_062
+    - prithvi_063
+    - prithvi_064
+    - prithvi_065
+    - prithvi_066
+    - prithvi_067
+    - prithvi_068
+    - prithvi_069
+    - prithvi_070
+    - prithvi_071
+    - prithvi_072
+    - prithvi_073
+    - prithvi_074
+    - prithvi_075
+    - prithvi_076
+    - prithvi_077
+    - prithvi_078
+    - prithvi_079
+    - prithvi_080
+    - prithvi_081
+    - prithvi_082
+    - prithvi_083
+    - prithvi_084
+    - prithvi_085
+    - prithvi_086
+    - prithvi_087
+    - prithvi_088
+    - prithvi_089
+    - prithvi_090
+    - prithvi_091
+    - prithvi_092
+    - prithvi_093
+    - prithvi_094
+    - prithvi_095
+    - prithvi_096
+    - prithvi_097
+    - prithvi_098
+    - prithvi_099
+    - prithvi_100
+    - prithvi_101
+    - prithvi_102
+    - prithvi_103
+    - prithvi_104
+    - prithvi_105
+    - prithvi_106
+    - prithvi_107
+    - prithvi_108
+    - prithvi_109
+    - prithvi_110
+    - prithvi_111
+    - prithvi_112
+    - prithvi_113
+    - prithvi_114
+    - prithvi_115
+    - prithvi_116
+    - prithvi_117
+    - prithvi_118
+    - prithvi_119
+    - prithvi_120
+    - prithvi_121
+    - prithvi_122
+    - prithvi_123
+    - prithvi_124
+    - prithvi_125
+    - prithvi_126
+    - prithvi_127
+    - prithvi_128
+    - prithvi_129
+    - prithvi_130
+    - prithvi_131
+    - prithvi_132
+    - prithvi_133
+    - prithvi_134
+    - prithvi_135
+    - prithvi_136
+    - prithvi_137
+    - prithvi_138
+    - prithvi_139
+    - prithvi_140
+    - prithvi_141
+    - prithvi_142
+    - prithvi_143
+    - prithvi_144
+    - prithvi_145
+    - prithvi_146
+    - prithvi_147
+    - prithvi_148
+    - prithvi_149
+    - prithvi_150
+    - prithvi_151
+    - prithvi_152
+    - prithvi_153
+    - prithvi_154
+    - prithvi_155
+    - prithvi_156
+    - prithvi_157
+    - prithvi_158
+    - prithvi_159
+    - prithvi_160
+    - prithvi_161
+    - prithvi_162
+    - prithvi_163
+    - prithvi_164
+    - prithvi_165
+    - prithvi_166
+    - prithvi_167
+    - prithvi_168
+    - prithvi_169
+    - prithvi_170
+    - prithvi_171
+    - prithvi_172
+    - prithvi_173
+    - prithvi_174
+    - prithvi_175
+    - prithvi_176
+    - prithvi_177
+    - prithvi_178
+    - prithvi_179
+    - prithvi_180
+    - prithvi_181
+    - prithvi_182
+    - prithvi_183
+    - prithvi_184
+    - prithvi_185
+    - prithvi_186
+    - prithvi_187
+    - prithvi_188
+    - prithvi_189
+    - prithvi_190
+    - prithvi_191
+    feature_count: 222
+    hyperparameters:
+      objective: binary:logistic
+      eval_metric:
+      - logloss
+      - aucpr
+      seed: 20260815
+      scale_pos_weight: 0.8389003083247688
+      tree_method: hist
+      device: cuda
+      max_depth: 7
+      learning_rate: 0.03
+      min_child_weight: 1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 5.0
+    num_boost_round_cap: 1500
+    best_iteration: 372
+    random_seed: 20260815
+    class_weight_policy: matched TRAIN negatives / positives
+    scale_pos_weight: 0.8389003083247688
+    validation_selected_threshold: 0.031675517559051514
+    primary_validation_metric: average_precision
+    validation_pr_auc: 0.8297465964966041
+    validation_roc_auc: 0.8482620197455379
+    model_path: artifacts/step6/model_benchmark/models/model_c.json
+    model_sha256: eeb1f4d02ea834a04be0d97d81ea7dd490bc9ffb849a30f38d36b2885d9ac0b8

@@ -1,0 +1,3 @@
+version,columns_json,validation_pr_auc,validation_roc_auc,best_iteration
+without_prior,"[""latitude"", ""longitude"", ""sea_distance""]",0.8525568103417062,0.8899333378992307,103
+with_prior,"[""latitude"", ""longitude"", ""sea_distance"", ""prior_fire_rate"", ""coarse_prior_fire_rate"", ""prior_support_log1p""]",0.5937771794734726,0.7273915789633891,1

@@ -1,0 +1,84 @@
+{
+  "counts": {
+    "2021": 7595,
+    "2022": 10122,
+    "TRAIN": 77916
+  },
+  "embedding_norm": {
+    "2021": {
+      "mean": 12.753979682922363,
+      "median": 12.691980361938477,
+      "std": 0.492318719625473
+    },
+    "2022": {
+      "mean": 12.862074851989746,
+      "median": 12.684389114379883,
+      "std": 0.7972736954689026
+    },
+    "TRAIN": {
+      "mean": 13.126903533935547,
+      "median": 12.908191680908203,
+      "std": 0.9208999872207642
+    }
+  },
+  "mmd_2021_vs_2022": {
+    "mmd2_unbiased": 0.15537128536122446,
+    "rbf_gamma": 0.0037778972173731613,
+    "sample_per_domain": 2000
+  },
+  "pca_whitened_centroid_distance": {
+    "2021_from_train": 3.2167396545410156,
+    "2021_vs_2022": 3.465547800064087,
+    "2022_from_train": 2.6862990856170654,
+    "explained_variance_32": 0.9963028430938721
+  },
+  "per_dimension_2022_minus_2021": {
+    "dimensions_abs_smd_over_0_2": 132,
+    "dimensions_abs_smd_over_0_5": 75,
+    "max_absolute_smd": 1.4547436237335205,
+    "mean_absolute_smd": 0.44039857387542725,
+    "rms_smd": 0.5547245740890503
+  },
+  "train_standardized_centroid_distance": {
+    "2021": 5.682998180389404,
+    "2021_vs_2022": 6.9010443687438965,
+    "2022": 4.238706588745117
+  },
+  "year_classifier": {
+    "EO_residual": {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.4011834921195042,
+      "roc_auc": 0.18584872195814098,
+      "rows": 17717
+    },
+    "G_score": {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.7658793924328436,
+      "roc_auc": 0.5385389427392656,
+      "rows": 17717
+    },
+    "Prithvi_embedding": {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.7683029436529156,
+      "roc_auc": 0.7670734159774777,
+      "rows": 17717
+    },
+    "dynamic_calendar_without_year": {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.910127272513703,
+      "roc_auc": 0.8480374975008647,
+      "rows": 17717
+    },
+    "static": {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.7701791575843275,
+      "roc_auc": 0.700331427291455,
+      "rows": 17717
+    }
+  }
+}

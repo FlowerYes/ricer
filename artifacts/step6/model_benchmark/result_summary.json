@@ -1,0 +1,93 @@
+{
+  "bootstrap_method": "paired spatial-group resampling",
+  "bootstrap_test_groups": 3,
+  "contains_credentials": false,
+  "contains_signed_urls": false,
+  "model_c_eo_aggregate_importance_share": 0.4467593877773135,
+  "models": {
+    "A": {
+      "brier_score": 0.16809475421905518,
+      "log_loss": 0.5237398147583008,
+      "pr_auc": 0.8881641787113806,
+      "roc_auc": 0.9031013808349827
+    },
+    "B": {
+      "brier_score": 0.12369022518396378,
+      "log_loss": 0.3820648193359375,
+      "pr_auc": 0.8937391812101905,
+      "roc_auc": 0.9282781809553574
+    },
+    "C": {
+      "brier_score": 0.3379881680011749,
+      "log_loss": 0.9392300248146057,
+      "pr_auc": 0.7482525890609533,
+      "roc_auc": 0.8532460617845528
+    }
+  },
+  "negatives": 930,
+  "paired": [
+    {
+      "bootstrap_groups": 3,
+      "ci_lower": -0.38233075704658204,
+      "ci_upper": 0.1973025963932725,
+      "comparison": "B-A",
+      "estimate_type": "paired_difference",
+      "metric": "pr_auc",
+      "observed": 0.005575002498809822,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 3,
+      "ci_lower": -0.19950694076030528,
+      "ci_upper": 0.26879363401016787,
+      "comparison": "C-A",
+      "estimate_type": "paired_difference",
+      "metric": "pr_auc",
+      "observed": -0.13991158965042738,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 3,
+      "ci_lower": -0.17762460795246326,
+      "ci_upper": 0.20313331486591535,
+      "comparison": "C-B",
+      "estimate_type": "paired_difference",
+      "metric": "pr_auc",
+      "observed": -0.1454865921492372,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 3,
+      "ci_lower": -0.010973936899862813,
+      "ci_upper": 0.3973366553818453,
+      "comparison": "B-A",
+      "estimate_type": "paired_difference",
+      "metric": "roc_auc",
+      "observed": 0.02517680012037471,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 3,
+      "ci_lower": -0.15726365770379852,
+      "ci_upper": 0.38695842367530137,
+      "comparison": "C-A",
+      "estimate_type": "paired_difference",
+      "metric": "roc_auc",
+      "observed": -0.04985531905042995,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 3,
+      "ci_lower": -0.43806017925736246,
+      "ci_upper": 0.05857214680744072,
+      "comparison": "C-B",
+      "estimate_type": "paired_difference",
+      "metric": "roc_auc",
+      "observed": -0.07503211917080466,
+      "valid_replicates": 2000
+    }
+  ],
+  "positives": 929,
+  "prevalence": 0.49973103819257664,
+  "test_rows": 1859
+}

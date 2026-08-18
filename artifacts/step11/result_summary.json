@@ -1,0 +1,231 @@
+{
+  "contains_credentials": false,
+  "contains_signed_urls": false,
+  "local_only": true,
+  "metrics": {
+    "A": {
+      "accuracy": 0.478125,
+      "balanced_accuracy": 0.478125,
+      "brier_score": 0.24703313410282135,
+      "f1": 0.3735933983495874,
+      "fn": 551,
+      "fp": 284,
+      "log_loss": 0.6871827840805054,
+      "negatives": 800,
+      "positives": 800,
+      "pr_auc": 0.5551529230272609,
+      "precision": 0.46716697936210133,
+      "prevalence": 0.5,
+      "recall": 0.31125,
+      "roc_auc": 0.5784695312499999,
+      "rows": 1600,
+      "specificity": 0.645,
+      "threshold": 0.5426693558692932,
+      "tn": 516,
+      "tp": 249
+    },
+    "B": {
+      "accuracy": 0.504375,
+      "balanced_accuracy": 0.504375,
+      "brier_score": 0.2527272403240204,
+      "f1": 0.6677838290741517,
+      "fn": 3,
+      "fp": 790,
+      "log_loss": 0.6986145973205566,
+      "negatives": 800,
+      "positives": 800,
+      "pr_auc": 0.4691627860612788,
+      "precision": 0.5022054190296156,
+      "prevalence": 0.5,
+      "recall": 0.99625,
+      "roc_auc": 0.46730781250000003,
+      "rows": 1600,
+      "specificity": 0.0125,
+      "threshold": 0.4439033269882202,
+      "tn": 10,
+      "tp": 797
+    },
+    "F": {
+      "accuracy": 0.505625,
+      "balanced_accuracy": 0.505625,
+      "brier_score": 0.24951142072677612,
+      "f1": 0.6683438155136269,
+      "fn": 3,
+      "fp": 788,
+      "log_loss": 0.6921702027320862,
+      "negatives": 800,
+      "positives": 800,
+      "pr_auc": 0.48752359436402104,
+      "precision": 0.5028391167192429,
+      "prevalence": 0.5,
+      "recall": 0.99625,
+      "roc_auc": 0.51898359375,
+      "rows": 1600,
+      "specificity": 0.015,
+      "threshold": 0.4439033269882202,
+      "tn": 12,
+      "tp": 797
+    },
+    "G": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.2492396980524063,
+      "f1": 0.6666666666666666,
+      "fn": 0,
+      "fp": 800,
+      "log_loss": 0.6916252374649048,
+      "negatives": 800,
+      "positives": 800,
+      "pr_auc": 0.5255545256886333,
+      "precision": 0.5,
+      "prevalence": 0.5,
+      "recall": 1.0,
+      "roc_auc": 0.53008984375,
+      "rows": 1600,
+      "specificity": 0.0,
+      "threshold": 0.4456324279308319,
+      "tn": 0,
+      "tp": 800
+    }
+  },
+  "new_eo_retrieval": false,
+  "paired": [
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.27565488017421086,
+      "ci_upper": 0.08861517344291929,
+      "comparison": "B-A",
+      "metric": "pr_auc",
+      "observed": -0.08599013696598212,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.1901625733315203,
+      "ci_upper": 0.0462865813979308,
+      "comparison": "F-A",
+      "metric": "pr_auc",
+      "observed": -0.0676293286632399,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.06607656111051013,
+      "ci_upper": 0.10512432495615257,
+      "comparison": "F-B",
+      "metric": "pr_auc",
+      "observed": 0.018360808302742226,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.1528957509792122,
+      "ci_upper": 0.030212709286689954,
+      "comparison": "B-G",
+      "metric": "pr_auc",
+      "observed": -0.05639173962735444,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.1831357273893765,
+      "ci_upper": 0.09210113837938823,
+      "comparison": "F-G",
+      "metric": "pr_auc",
+      "observed": -0.038030931324612216,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.3459817950646616,
+      "ci_upper": 0.1511181212194904,
+      "comparison": "B-A",
+      "metric": "roc_auc",
+      "observed": -0.11116171874999986,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.18147309285725186,
+      "ci_upper": 0.07736984405713236,
+      "comparison": "F-A",
+      "metric": "roc_auc",
+      "observed": -0.059485937499999864,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.09744487859394041,
+      "ci_upper": 0.19162596678648441,
+      "comparison": "F-B",
+      "metric": "roc_auc",
+      "observed": 0.05167578125,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.19312530738303701,
+      "ci_upper": 0.06814907910329004,
+      "comparison": "B-G",
+      "metric": "roc_auc",
+      "observed": -0.06278203124999998,
+      "valid_replicates": 2000
+    },
+    {
+      "bootstrap_groups": 120,
+      "ci_lower": -0.23089672598138952,
+      "ci_upper": 0.1945297229245326,
+      "comparison": "F-G",
+      "metric": "roc_auc",
+      "observed": -0.011106249999999984,
+      "valid_replicates": 2000
+    }
+  ],
+  "risk_monotonic": false,
+  "risk_rates": {
+    "High": 0.5135135135135135,
+    "Low": 0.5355648535564853,
+    "Moderate": 0.5072463768115942,
+    "Very High": 0.39037433155080214,
+    "Very Low": 0.5099882491186839
+  },
+  "selected_fusion": {
+    "base_worst_group_roc": {
+      "A": 0.15359477124183005,
+      "B": 0.16666666666666669
+    },
+    "candidate_worst_group_roc_floor": 0.1466666666666667,
+    "family": "F5_confidence_cascade",
+    "folds_improved_over_best_base": 1,
+    "key": "F5_t0.05_mean_AB",
+    "mean_pr_auc": 0.5725345315355197,
+    "mean_roc_auc": 0.5335252470719499,
+    "modal_fraction": 0.3333333333333333,
+    "parameters": {
+      "routing_fraction": 0.5319758672699849,
+      "rule": "mean_AB",
+      "tau": 0.05
+    },
+    "sd_pr_auc": 0.06042628504367851,
+    "sd_roc_auc": 0.11797825776029816,
+    "selection_rule": "maximize mean fold PR-AUC - 0.5*SD among candidates improving >=0.002, >=4/6 folds, modal hyperparameter >=0.5, worst-group ROC within 0.02 of best base; then worst-group ROC and simplicity",
+    "strict_eligibility_pool_nonempty": false,
+    "worst_group_pr_auc": 0.43405716518908566,
+    "worst_group_roc_auc": 0.24639971223391274
+  },
+  "status": "complete",
+  "test_groups": 10,
+  "test_prevalence": 0.5,
+  "test_rows": 1600,
+  "timing_audit": {
+    "days_before_target_max": 90,
+    "days_before_target_median": 14.0,
+    "days_before_target_min": 1,
+    "failure_examples": [],
+    "failures": 0,
+    "frames": 6400,
+    "passed": true,
+    "rows": 1600
+  },
+  "verdict": "COMPLEMENTARY SIGNAL BUT FUSION UNSTABLE"
+}

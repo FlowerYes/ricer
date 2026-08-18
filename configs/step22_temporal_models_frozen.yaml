@@ -1,0 +1,141 @@
+status: FROZEN_BEFORE_2022_TEST
+test_opened: false
+random_seed: 20262201
+task: rank recorded fire date above same-cell same-year recorded no-fire dates
+counts:
+  test:
+    rows: 92
+    risk_sets: 23
+    cases: 23
+  train:
+    rows: 1042
+    risk_sets: 224
+    cases: 224
+  validation:
+    rows: 479
+    risk_sets: 100
+    cases: 100
+panel_path: artifacts/step22/frozen_temporal_panel.csv
+panel_sha256: c4c9a495b04569fc3c9a4c3963502e2a19365a10e96bba228a0464493b4b293f
+split_path: artifacts/step22/split_manifest.csv
+split_sha256: b4206091fc84a8222afc22fc1341138f68494130cec1406baeaffeef8e19edaa
+dynamic_features:
+- day_of_week
+- day_of_year
+- is_holiday
+- is_weekend
+- month
+- season
+- year
+dynamic_limitation: only calendar variables are timing-safe; all weather/environment
+  fields remain excluded
+base_objective: XGBoost rank:pairwise grouped by risk_set_id
+selection_order:
+- validation_top1
+- validation_concordance
+- validation_mrr
+- trial_index
+selected_models:
+  CAL:
+    model: CAL
+    trial: 1
+    C: 0.01
+    risk_sets: 100
+    top1_count: 34.0
+    top1: 0.34
+    mrr: 0.5388690476190476
+    concordance: 0.5209960317460317
+    pr_auc: 0.5218625828230672
+    roc_auc: 0.4764114285714292
+    log_loss: 0.9040476638428251
+    brier_score: 0.32862922446170856
+    model_path: artifacts/step22/models/CAL_logistic.joblib
+    model_sha256: b417a1ad1f84935d022a2e893a7ad4f0ad5dd3372c0f374ecd53c15f8b2f2544
+    preprocessor_path: artifacts/step22/models/CAL_preprocessor.joblib
+    preprocessor_sha256: 9a6b918e55575f17e3cdd20c0fd4bbd1af6e2d0e6b9fe137e8937ca76acf5ad8
+  A:
+    model: A
+    trial: 20
+    best_iteration: 0
+    max_depth: 4
+    eta: 0.05
+    min_child_weight: 1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.05
+    reg_lambda: 3.0
+    risk_sets: 100
+    top1_count: 35.671428571428564
+    top1: 0.35671428571428565
+    mrr: 0.5706325963718821
+    concordance: 0.5747440476190476
+    pr_auc: 0.5474385936336857
+    roc_auc: 0.5175390674603182
+    log_loss: 0.887920380976294
+    brier_score: 0.32407730730544027
+    model_path: artifacts/step22/models/A_temporal_tabular.json
+    model_sha256: a4772d2f3d40b7d63493cbc4bcee1e1ab613eeb5ddafeefe8d1aaea4deb3c171
+    preprocessor_path: artifacts/step22/models/A_preprocessor.joblib
+    preprocessor_sha256: e370414b821b206fc9798cad51274b639ae43bfebf07f519c0da77780368ab14
+  B:
+    model: B
+    trial: 20
+    best_iteration: 0
+    max_depth: 4
+    eta: 0.05
+    min_child_weight: 1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.05
+    reg_lambda: 3.0
+    risk_sets: 100
+    top1_count: 36.544444444444444
+    top1: 0.36544444444444446
+    mrr: 0.5965334908037289
+    concordance: 0.6148988095238095
+    pr_auc: 0.5216782869844332
+    roc_auc: 0.5211389880952388
+    log_loss: 0.8868039176658286
+    brier_score: 0.3238698372522333
+    model_path: artifacts/step22/models/B_prithvi_temporal.json
+    model_sha256: aa207b11616d90b3880940ff82e24a5ad0f3532b5ffc19a4e12fb262fd031f18
+  C:
+    family: probability_blend
+    alpha: 0.6000000000000001
+    C: null
+    validation_metrics:
+      top1_count: 43.583333333333336
+      top1: 0.43583333333333335
+      mrr: 0.6363789682539682
+      concordance: 0.6660218253968253
+      pr_auc: 0.543579093264585
+      roc_auc: 0.5261221230158738
+      log_loss: 0.8872248605233429
+      brier_score: 0.3239475201165003
+permutation:
+  replicates: 50
+  scope: TRAIN labels shuffled within risk sets
+  seed: 20262701
+bootstrap:
+  replicates: 2000
+  unit: risk_set_id
+  seed: 20263101
+verdict_rules:
+  signal: validation empirical permutation p(concordance)<0.05, validation concordance>0.5,
+    TEST concordance>0.5, TEST top1>random
+  multimodal: C meets signal and exceeds both A/B on at least two of TEST top1/MRR/concordance
+input_hashes:
+  source: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+  embeddings: 86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402
+  feature_policy: 82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10
+  eo_contract: 28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd
+  revised_panel: 46771bb46682d66fa00afc896cdd1b9f9d7f78929b92a424bbede0423311326e
+  revised_pairs: df22f2eca8d3be62957e1a13c37189e04fdba4e6fbbf592f11c54dbe4f70a367
+environment:
+  python: 3.12.3
+  xgboost: 3.3.0
+  pandas: 3.0.5
+  numpy: 2.3.2
+new_eo_retrieval: false
+new_embeddings: false
+prithvi_finetuned: false

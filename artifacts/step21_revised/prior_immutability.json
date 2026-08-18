@@ -1,0 +1,55 @@
+{
+  "after": {
+    "embeddings": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+    "source": "266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e",
+    "step21_artifacts": {
+      "artifacts/step21/cell_resolution_candidates.csv": "7e6e8fe61a620722bc7c82f80188826a17d58a7b67bd6d18b424fb876aa7e68e",
+      "artifacts/step21/event_metrics.csv": "241811486ba9b4afc02e4fd245c92cf249936ec4a4d842681bf4c6b0946e161a",
+      "artifacts/step21/figures/cell_resolution_feasibility.png": "2bcb2f9410cc50e2a7337ad3b9c1112c58db2b92a62bba86e36456185b972de9",
+      "artifacts/step21/figures/panel_feasibility_gate.png": "9ac3a30b2b019fb33c1d4be3f28e59e42484bae0169d794cf9af06622dd536b7",
+      "artifacts/step21/fire_events.csv": "532b6ec5cf3431001a4e2277550da083ea9f18705f2c54dad20971c060cc552a",
+      "artifacts/step21/immutability_manifest.json": "e094190c50b38235070f6a670e0d322d2bc413de0de215a974cd8d6bdfcfe0f8",
+      "artifacts/step21/model_trials.csv": "3cef1b49df19fe66bbf13c8a12ea4642abe5f90d8f8fa82e954251252cb4bf42",
+      "artifacts/step21/old_vs_new_sampling_bias.csv": "d6e205e2a695727535a5ff1c03c7deb6e14791fcc2212323cc5fe5d39987d950",
+      "artifacts/step21/panel_coverage.json": "82f934022001b76799bcaf40a3ab96692ba23715f3c8f7e4792b074d861e780f",
+      "artifacts/step21/panel_rows.csv": "715bc20027a37c3822814d9082899ae6038cfa8fc1b9fd1f679f26d90161b6ac",
+      "artifacts/step21/permutation_nulls.csv": "8f731ccdad6dccb1f2e942f0f6ef94a5af9b883f8c9944c0c5e7df791ea72811",
+      "artifacts/step21/risk_bands.csv": "3e5ac5136074b93befeeef2bd3cbc591e501f3383281bec7a3a3881a113de8f0",
+      "artifacts/step21/source_row_mapping.csv": "6d4b6a6115411a1a657fcc78b7525201def57fdd12693c1d7ff37c76dd64c2d9",
+      "artifacts/step21/spatial_cells.csv": "6ee6d903e8f84276280ec1ba3739754d4932393917009fadae08357d808c3034",
+      "artifacts/step21/temporal_case_control_pairs.csv": "daeadf0021024bcb07b95308d1639aefd830bd9f3583063eb5635caca47bddd4",
+      "artifacts/step21/temporal_predictions.parquet": "c840d4f3bf913cf46d89081b37b1c02afae2a332026995234b8177923f40c376",
+      "artifacts/step21/temporal_split.csv": "6bbcf4232cd8b9be28d42aa0db9bc3124de4a2742e335c190bb65b3f8320f082",
+      "artifacts/step21/within_cell_metrics.csv": "d39aa8025743ca415614e9cbdb7acc502b8e417bcddde0f379ac3c15b0c5e2eb"
+    },
+    "step21_config": "98905a333092828d5d280ad2f5d39946164df7c25aaa6c4919cff7f8dccfd2b1",
+    "step21_report": "37a353fcc308ed372b280f0684427ccf0311a8d1edb2331db7dc462cff4fc729"
+  },
+  "before": {
+    "embeddings": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+    "source": "266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e",
+    "step21_artifacts": {
+      "artifacts/step21/cell_resolution_candidates.csv": "7e6e8fe61a620722bc7c82f80188826a17d58a7b67bd6d18b424fb876aa7e68e",
+      "artifacts/step21/event_metrics.csv": "241811486ba9b4afc02e4fd245c92cf249936ec4a4d842681bf4c6b0946e161a",
+      "artifacts/step21/figures/cell_resolution_feasibility.png": "2bcb2f9410cc50e2a7337ad3b9c1112c58db2b92a62bba86e36456185b972de9",
+      "artifacts/step21/figures/panel_feasibility_gate.png": "9ac3a30b2b019fb33c1d4be3f28e59e42484bae0169d794cf9af06622dd536b7",
+      "artifacts/step21/fire_events.csv": "532b6ec5cf3431001a4e2277550da083ea9f18705f2c54dad20971c060cc552a",
+      "artifacts/step21/immutability_manifest.json": "e094190c50b38235070f6a670e0d322d2bc413de0de215a974cd8d6bdfcfe0f8",
+      "artifacts/step21/model_trials.csv": "3cef1b49df19fe66bbf13c8a12ea4642abe5f90d8f8fa82e954251252cb4bf42",
+      "artifacts/step21/old_vs_new_sampling_bias.csv": "d6e205e2a695727535a5ff1c03c7deb6e14791fcc2212323cc5fe5d39987d950",
+      "artifacts/step21/panel_coverage.json": "82f934022001b76799bcaf40a3ab96692ba23715f3c8f7e4792b074d861e780f",
+      "artifacts/step21/panel_rows.csv": "715bc20027a37c3822814d9082899ae6038cfa8fc1b9fd1f679f26d90161b6ac",
+      "artifacts/step21/permutation_nulls.csv": "8f731ccdad6dccb1f2e942f0f6ef94a5af9b883f8c9944c0c5e7df791ea72811",
+      "artifacts/step21/risk_bands.csv": "3e5ac5136074b93befeeef2bd3cbc591e501f3383281bec7a3a3881a113de8f0",
+      "artifacts/step21/source_row_mapping.csv": "6d4b6a6115411a1a657fcc78b7525201def57fdd12693c1d7ff37c76dd64c2d9",
+      "artifacts/step21/spatial_cells.csv": "6ee6d903e8f84276280ec1ba3739754d4932393917009fadae08357d808c3034",
+      "artifacts/step21/temporal_case_control_pairs.csv": "daeadf0021024bcb07b95308d1639aefd830bd9f3583063eb5635caca47bddd4",
+      "artifacts/step21/temporal_predictions.parquet": "c840d4f3bf913cf46d89081b37b1c02afae2a332026995234b8177923f40c376",
+      "artifacts/step21/temporal_split.csv": "6bbcf4232cd8b9be28d42aa0db9bc3124de4a2742e335c190bb65b3f8320f082",
+      "artifacts/step21/within_cell_metrics.csv": "d39aa8025743ca415614e9cbdb7acc502b8e417bcddde0f379ac3c15b0c5e2eb"
+    },
+    "step21_config": "98905a333092828d5d280ad2f5d39946164df7c25aaa6c4919cff7f8dccfd2b1",
+    "step21_report": "37a353fcc308ed372b280f0684427ccf0311a8d1edb2331db7dc462cff4fc729"
+  },
+  "unchanged": true
+}

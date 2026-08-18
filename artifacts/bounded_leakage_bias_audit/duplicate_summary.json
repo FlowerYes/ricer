@@ -1,0 +1,56 @@
+{
+  "event_id_field": "row_id",
+  "exact_coordinate_any_date": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "exact_coordinate_date": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "exact_full_source_row": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "exact_source_content_excluding_administrative_fields": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "exact_source_row_id_cross_split": 0,
+  "identical_embedding_sha256": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "identical_t4_chip_checksum_sequence": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "identical_t4_product_sequence": {
+    "cross_split_groups": 2,
+    "cross_split_pairs": 41,
+    "rows_in_cross_split_groups": 15
+  },
+  "near_coordinate_rows": {
+    "nearest_other_split_km_max": 474.7625961547088,
+    "nearest_other_split_km_median": 65.80056185323275,
+    "nearest_other_split_km_min": 0.2705866036170507,
+    "rows_with_other_split_within_10km": 1309,
+    "rows_with_other_split_within_1km": 8,
+    "rows_with_other_split_within_5km": 539
+  },
+  "repeated_row_id_across_splits": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": 0,
+    "rows_in_cross_split_groups": 0
+  },
+  "same_exact_coordinate_within_14_days": {
+    "cross_split_pairs": 0,
+    "unique_rows": 0
+  }
+}

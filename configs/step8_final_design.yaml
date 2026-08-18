@@ -1,0 +1,313 @@
+status: frozen_before_exploratory_test
+test_rows_read: false
+exploratory_only: true
+selected_stratification: grid_1p5deg_sea_quartile
+stratifier_path: artifacts/step8/models/stratifier_objects.joblib
+development_train_row_hash: 30f46c6ce097cb62dcb3c7ee99773af7fe789ed56f7f06a1b536b3d30d4f8b87
+development_validation_row_hash: 2c0f14326b11389c304dd5d6140a788922c9026f3e1827d3eeb82ff9a7f89bf5
+density_component_rule:
+  distance_km: 10
+  days: 14
+  same_label: true
+  weight: inverse component size, normalized within split/class
+effective_sample_size:
+  train: 1279.6827159224347
+  validation: 565.5295347256359
+selected_background_weight: 0.25
+base_models:
+  R1_A:
+    model_path: artifacts/step8/models/R1_A.json
+    model_sha256: ede7df1713a8c35cd48448973ae88083d267ee31fc2ed18dcf90bd6692494c3d
+    best_iteration: 1
+    feature_names:
+    - categorical__season_autumn
+    - categorical__season_spring
+    - categorical__season_summer
+    - categorical__season_winter
+    - categorical__day_of_week_0
+    - categorical__day_of_week_1
+    - categorical__day_of_week_2
+    - categorical__day_of_week_3
+    - categorical__day_of_week_4
+    - categorical__day_of_week_5
+    - categorical__day_of_week_6
+    - categorical__month_1
+    - categorical__month_2
+    - categorical__month_3
+    - categorical__month_4
+    - categorical__month_5
+    - categorical__month_6
+    - categorical__month_7
+    - categorical__month_8
+    - categorical__month_9
+    - categorical__month_10
+    - categorical__month_11
+    - categorical__month_12
+    - binary__is_holiday
+    - binary__is_weekend
+    - numeric__day_of_year
+    - numeric__year
+    threshold: 0.7807022333145142
+  R1_B:
+    model_path: artifacts/step8/models/R1_B.json
+    model_sha256: b1d5d967510e940fbf67fcf40f48f87d258e2ee2a5e4ab4d640c72755c0d3ff1
+    best_iteration: 58
+    feature_names:
+    - prithvi_000
+    - prithvi_001
+    - prithvi_002
+    - prithvi_003
+    - prithvi_004
+    - prithvi_005
+    - prithvi_006
+    - prithvi_007
+    - prithvi_008
+    - prithvi_009
+    - prithvi_010
+    - prithvi_011
+    - prithvi_012
+    - prithvi_013
+    - prithvi_014
+    - prithvi_015
+    - prithvi_016
+    - prithvi_017
+    - prithvi_018
+    - prithvi_019
+    - prithvi_020
+    - prithvi_021
+    - prithvi_022
+    - prithvi_023
+    - prithvi_024
+    - prithvi_025
+    - prithvi_026
+    - prithvi_027
+    - prithvi_028
+    - prithvi_029
+    - prithvi_030
+    - prithvi_031
+    - prithvi_032
+    - prithvi_033
+    - prithvi_034
+    - prithvi_035
+    - prithvi_036
+    - prithvi_037
+    - prithvi_038
+    - prithvi_039
+    - prithvi_040
+    - prithvi_041
+    - prithvi_042
+    - prithvi_043
+    - prithvi_044
+    - prithvi_045
+    - prithvi_046
+    - prithvi_047
+    - prithvi_048
+    - prithvi_049
+    - prithvi_050
+    - prithvi_051
+    - prithvi_052
+    - prithvi_053
+    - prithvi_054
+    - prithvi_055
+    - prithvi_056
+    - prithvi_057
+    - prithvi_058
+    - prithvi_059
+    - prithvi_060
+    - prithvi_061
+    - prithvi_062
+    - prithvi_063
+    - prithvi_064
+    - prithvi_065
+    - prithvi_066
+    - prithvi_067
+    - prithvi_068
+    - prithvi_069
+    - prithvi_070
+    - prithvi_071
+    - prithvi_072
+    - prithvi_073
+    - prithvi_074
+    - prithvi_075
+    - prithvi_076
+    - prithvi_077
+    - prithvi_078
+    - prithvi_079
+    - prithvi_080
+    - prithvi_081
+    - prithvi_082
+    - prithvi_083
+    - prithvi_084
+    - prithvi_085
+    - prithvi_086
+    - prithvi_087
+    - prithvi_088
+    - prithvi_089
+    - prithvi_090
+    - prithvi_091
+    - prithvi_092
+    - prithvi_093
+    - prithvi_094
+    - prithvi_095
+    - prithvi_096
+    - prithvi_097
+    - prithvi_098
+    - prithvi_099
+    - prithvi_100
+    - prithvi_101
+    - prithvi_102
+    - prithvi_103
+    - prithvi_104
+    - prithvi_105
+    - prithvi_106
+    - prithvi_107
+    - prithvi_108
+    - prithvi_109
+    - prithvi_110
+    - prithvi_111
+    - prithvi_112
+    - prithvi_113
+    - prithvi_114
+    - prithvi_115
+    - prithvi_116
+    - prithvi_117
+    - prithvi_118
+    - prithvi_119
+    - prithvi_120
+    - prithvi_121
+    - prithvi_122
+    - prithvi_123
+    - prithvi_124
+    - prithvi_125
+    - prithvi_126
+    - prithvi_127
+    - prithvi_128
+    - prithvi_129
+    - prithvi_130
+    - prithvi_131
+    - prithvi_132
+    - prithvi_133
+    - prithvi_134
+    - prithvi_135
+    - prithvi_136
+    - prithvi_137
+    - prithvi_138
+    - prithvi_139
+    - prithvi_140
+    - prithvi_141
+    - prithvi_142
+    - prithvi_143
+    - prithvi_144
+    - prithvi_145
+    - prithvi_146
+    - prithvi_147
+    - prithvi_148
+    - prithvi_149
+    - prithvi_150
+    - prithvi_151
+    - prithvi_152
+    - prithvi_153
+    - prithvi_154
+    - prithvi_155
+    - prithvi_156
+    - prithvi_157
+    - prithvi_158
+    - prithvi_159
+    - prithvi_160
+    - prithvi_161
+    - prithvi_162
+    - prithvi_163
+    - prithvi_164
+    - prithvi_165
+    - prithvi_166
+    - prithvi_167
+    - prithvi_168
+    - prithvi_169
+    - prithvi_170
+    - prithvi_171
+    - prithvi_172
+    - prithvi_173
+    - prithvi_174
+    - prithvi_175
+    - prithvi_176
+    - prithvi_177
+    - prithvi_178
+    - prithvi_179
+    - prithvi_180
+    - prithvi_181
+    - prithvi_182
+    - prithvi_183
+    - prithvi_184
+    - prithvi_185
+    - prithvi_186
+    - prithvi_187
+    - prithvi_188
+    - prithvi_189
+    - prithvi_190
+    - prithvi_191
+    threshold: 0.6245793104171753
+diagnostic_models:
+  G1_coordinates:
+    iteration: 3
+    threshold: 0.4698820114135742
+    features:
+    - features__latitude
+    - features__longitude
+  G2_static:
+    iteration: 95
+    threshold: 0.08229288458824158
+    features:
+    - features__latitude
+    - features__longitude
+    - features__sea_distance
+  G3_stratum:
+    iteration: 0
+    threshold: 0.49830570816993713
+    features:
+    - features__stratum_gs_18_-8_q0
+    - features__stratum_gs_18_-8_q1
+    - features__stratum_gs_19_-7_q0
+    - features__stratum_gs_19_-7_q1
+    - features__stratum_gs_20_-3_q3
+    - features__stratum_gs_20_-4_q3
+    - features__stratum_gs_20_-7_q0
+    - features__stratum_gs_20_-7_q1
+    - features__stratum_gs_20_-7_q2
+    - features__stratum_gs_21_-3_q3
+    - features__stratum_gs_21_-4_q3
+    - features__stratum_gs_21_-5_q3
+    - features__stratum_gs_21_-6_q1
+    - features__stratum_gs_21_-7_q0
+    - features__stratum_gs_21_-7_q1
+    - features__stratum_gs_22_-3_q2
+    - features__stratum_gs_22_-3_q3
+    - features__stratum_gs_22_-4_q3
+    - features__stratum_gs_22_-5_q0
+    - features__stratum_gs_22_-5_q1
+    - features__stratum_gs_22_-5_q2
+    - features__stratum_gs_22_-6_q0
+    - features__stratum_gs_22_-6_q1
+    - features__stratum_gs_23_-3_q0
+    - features__stratum_gs_23_-3_q1
+    - features__stratum_gs_23_-3_q2
+    - features__stratum_gs_23_-4_q0
+    - features__stratum_gs_23_-4_q1
+    - features__stratum_gs_23_-4_q2
+late_fusion:
+  method: logit_stacking
+  C: 0.01
+  model_path: artifacts/step8/models/late_fusion.joblib
+  model_sha256: b4b2f506d4f2a0d4f1d16719ae60df64f11e412a4a6a42c999894d9540af5f7e
+  threshold: 0.7756265539331411
+risk_model: R1_L
+risk_band_thresholds:
+- 0.7748157228436207
+- 0.8092873985106285
+- 0.8333659768709292
+- 0.8554988210529876
+validation_pr_auc:
+  R1_A: 0.5346031936564792
+  R1_B: 0.691248892254807
+  R1_L: 0.6914664406731296
+eo_contract_sha256: 28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd
+feature_policy_sha256: 82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10

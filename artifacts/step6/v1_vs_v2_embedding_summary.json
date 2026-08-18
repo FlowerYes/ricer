@@ -1,0 +1,55 @@
+{
+  "by_shared_frames": {
+    "0": {
+      "mean_cosine_similarity": 0.9972933530807495,
+      "median_cosine_similarity": 0.9972933530807495,
+      "median_l2_distance": 0.8912926316261292,
+      "rows": 1
+    },
+    "1": {
+      "mean_cosine_similarity": 0.995816727479299,
+      "median_cosine_similarity": 0.9996057748794556,
+      "median_l2_distance": 0.36680328845977783,
+      "rows": 3
+    },
+    "2": {
+      "mean_cosine_similarity": 0.9969194233417511,
+      "median_cosine_similarity": 0.9989734292030334,
+      "median_l2_distance": 0.5685950070619583,
+      "rows": 8
+    },
+    "3": {
+      "mean_cosine_similarity": 0.9992521320070539,
+      "median_cosine_similarity": 0.999688982963562,
+      "median_l2_distance": 0.31648313999176025,
+      "rows": 14
+    },
+    "4": {
+      "mean_cosine_similarity": 1.000000011920929,
+      "median_cosine_similarity": 1.0,
+      "median_l2_distance": 0.0,
+      "rows": 10
+    }
+  },
+  "cached_v1_frame_reuse": 101,
+  "contains_credentials": false,
+  "contains_signed_urls": false,
+  "elapsed_seconds": 934.2861203910143,
+  "interpretation": "strong",
+  "mean_cosine_similarity": 0.9986008024877973,
+  "mean_l2_distance": 0.4474261734220717,
+  "mean_pearson_correlation": 0.9986004714956231,
+  "median_cosine_similarity": 0.9997041821479797,
+  "median_l2_distance": 0.30893875658512115,
+  "new_remote_spectral_frames": 43,
+  "p10_cosine_similarity": 0.9956711828708649,
+  "p90_cosine_similarity": 1.0,
+  "predeclared_bands": {
+    "moderate": "0.90 <= median cosine < 0.95",
+    "strong": "median cosine >= 0.95",
+    "weak": "median cosine < 0.90"
+  },
+  "remote_spectral_asset_opens": 258,
+  "rows": 36,
+  "scientific_difference_in_comparison": "v2 uses metadata cloud QA before retrieval and spectral-nodata-only pixel masking; v1 uses local pixel Fmask for scene acceptance and invalid-pixel masking"
+}

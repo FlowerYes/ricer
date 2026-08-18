@@ -1,0 +1,47 @@
+{
+  "excluded": [
+    "current weather",
+    "calendar",
+    "Prithvi embeddings",
+    "target/post-event information"
+  ],
+  "features": [
+    {
+      "leakage_justification": "coordinate known before D; legitimate susceptibility context",
+      "name": "latitude",
+      "source": "source parquet",
+      "why_static": "fixed observation location"
+    },
+    {
+      "leakage_justification": "coordinate known before D; legitimate susceptibility context",
+      "name": "longitude",
+      "source": "source parquet",
+      "why_static": "fixed observation location"
+    },
+    {
+      "leakage_justification": "not target-day or post-event",
+      "name": "sea_distance",
+      "source": "source parquet",
+      "why_static": "persistent coastal/geographic context"
+    },
+    {
+      "leakage_justification": "validation/test labels never enter mapping; fine cell shrunk to TRAIN coarse prior",
+      "name": "prior_fire_rate",
+      "source": "TRAIN labels only, 1-degree cell",
+      "why_static": "smoothed historical local propensity"
+    },
+    {
+      "leakage_justification": "TRAIN-only beta shrinkage toward global TRAIN rate",
+      "name": "coarse_prior_fire_rate",
+      "source": "TRAIN labels only, 3-degree cell",
+      "why_static": "hierarchical regional propensity"
+    },
+    {
+      "leakage_justification": "counts exclude validation/test",
+      "name": "prior_support_log1p",
+      "source": "TRAIN observations only",
+      "why_static": "reliability/support of local prior"
+    }
+  ],
+  "policy": "persistent context only"
+}

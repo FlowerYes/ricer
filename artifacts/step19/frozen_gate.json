@@ -1,0 +1,26 @@
+{
+  "config_sha256": "b2e4200da0bf594e9acd82d9497112c2b3f8f95bfed1e7fb1fcc6e83af22afd2",
+  "risk_band_cutoffs": {
+    "G": [
+      0.35540586709976196,
+      0.40952354669570923,
+      0.5213218331336975,
+      0.5213218331336975
+    ],
+    "GE_GATE_FINAL": [
+      0.1078820154070854,
+      0.310249000787735,
+      0.6170729994773865,
+      0.8078668117523194
+    ]
+  },
+  "selected": {
+    "development_trial": null,
+    "family": "GE0",
+    "parameters": {
+      "gamma": 1.0
+    },
+    "pooling_penalty": 0.0
+  },
+  "status": "frozen_before_final_2022"
+}

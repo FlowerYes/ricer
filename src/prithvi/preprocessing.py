@@ -33,6 +33,54 @@ def validate_metadata(acquisition_date: str, latitude: float, longitude: float) 
     return parsed.year, parsed.timetuple().tm_yday
 
 
+def prepare_spectral_prithvi_input(
+    data: np.ndarray,
+    acquisition_date: str,
+    latitude: float,
+    longitude: float,
+    eo_config: dict[str, Any],
+    model_config: dict[str, Any],
+) -> PrithviInput:
+    """Prepare a v2 frame using six-band spectral nodata validity only.
+
+    This is deliberately separate from :func:`load_prithvi_input`: the scalable
+    metadata-QA contract does not retrieve an Fmask raster, so it cannot apply
+    Fmask pixel rejection during scene selection or preprocessing.
+    """
+
+    expected_size = int(eo_config["chip_height"])
+    values = np.asarray(data)
+    if values.shape != (6, expected_size, expected_size):
+        raise ValueError(f"Expected six-band {expected_size}x{expected_size} chip; got {values.shape}")
+    nodata = int(eo_config["nodata_value"])
+    valid = np.all(np.isfinite(values) & (values != nodata), axis=0)
+    if not np.any(valid):
+        raise ValueError("No spectrally valid pixels remain")
+
+    mean = np.asarray(model_config["mean"], dtype=np.float32)[:, None, None]
+    std = np.asarray(model_config["std"], dtype=np.float32)[:, None, None]
+    normalized = (values.astype(np.float32) - mean) / std
+    normalized[:, ~valid] = 0.0
+    if not np.isfinite(normalized).all():
+        raise ValueError("Preprocessed tensor contains NaN or infinity")
+
+    patch_size = int(model_config["patch_size"])
+    if expected_size % patch_size:
+        raise ValueError("Chip size must be divisible by the frozen patch size")
+    grid = expected_size // patch_size
+    patch_fraction = valid.reshape(grid, patch_size, grid, patch_size).mean(axis=(1, 3)).reshape(-1)
+    patch_mask = patch_fraction >= float(model_config["minimum_patch_valid_fraction"])
+    if not np.any(patch_mask):
+        raise ValueError("No valid spatial patch tokens remain after spectral nodata masking")
+
+    year, day_of_year = validate_metadata(acquisition_date, latitude, longitude)
+    pixels = torch.from_numpy(normalized).unsqueeze(0).unsqueeze(2)
+    temporal = torch.tensor([[[year, day_of_year]]], dtype=torch.float32)
+    location = torch.tensor([[latitude, longitude]], dtype=torch.float32)
+    valid_patches = torch.from_numpy(patch_mask).unsqueeze(0)
+    return PrithviInput(pixels, temporal, location, valid_patches, float(np.mean(valid)))
+
+
 def load_prithvi_input(
     chip_path: str | Path,
     fmask_path: str | Path,

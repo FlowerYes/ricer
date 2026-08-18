@@ -1,0 +1,168 @@
+{
+  "cumulative": [
+    {
+      "brier_score": 0.1238918857672392,
+      "calibration_intercept": -1.2366227104530452,
+      "calibration_slope": 1.8029779066894889,
+      "ece": 0.1740786230960422,
+      "log_loss": 0.4105403648837011,
+      "model": "G",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.9334384141543378,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.9390782571949007,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.1362436447997012,
+      "calibration_intercept": -1.3645279277887914,
+      "calibration_slope": 1.6337265472961502,
+      "ece": 0.16166420414345775,
+      "log_loss": 0.4470949927378665,
+      "model": "GE0",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.8476578824942247,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.9147338010102096,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.136243644900061,
+      "calibration_intercept": -1.3645279000917305,
+      "calibration_slope": 1.6337265200506723,
+      "ece": 0.16166420421746994,
+      "log_loss": 0.4470949944693146,
+      "model": "GE_GATE",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.8476578183112038,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.9147337814894031,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.136243644900061,
+      "calibration_intercept": -1.3645279000917305,
+      "calibration_slope": 1.6337265200506723,
+      "ece": 0.16166420421746994,
+      "log_loss": 0.4470949944693146,
+      "model": "GE_CAL",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.8476578183112038,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.9147337814894031,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.136243644900061,
+      "calibration_intercept": -1.3645279000917305,
+      "calibration_slope": 1.6337265200506723,
+      "ece": 0.16166420421746994,
+      "log_loss": 0.4470949944693146,
+      "model": "GE_GATE_CAL",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.8476578183112038,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.9147337814894031,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.1462451844807324,
+      "calibration_intercept": -1.1138972871021557,
+      "calibration_slope": 1.4280728888523728,
+      "ece": 0.13971337546541943,
+      "log_loss": 0.47571165685182404,
+      "model": "GE_RECENT",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.8102818227371295,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.8915830811765704,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.1462451844807324,
+      "calibration_intercept": -1.1138972871021557,
+      "calibration_slope": 1.4280728888523728,
+      "ece": 0.13971337546541943,
+      "log_loss": 0.47571165685182404,
+      "model": "GE_ADAPT",
+      "period": "cumulative_2022",
+      "positives": 5056,
+      "pr_auc": 0.8102818227371295,
+      "prevalence": 0.49950602647698084,
+      "roc_auc": 0.8915830811765704,
+      "rows": 10122
+    }
+  ],
+  "drift_correlation": 0.1077488644741129,
+  "final_2022_evaluated_once": true,
+  "incremental_bootstrap": [
+    {
+      "ci_lower": -0.08367579226960802,
+      "ci_upper": 0.12540986762607154,
+      "comparison": "GE_ADAPT-G",
+      "groups": 59,
+      "metric": "log_loss",
+      "observed": 0.06517129196812294,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.0674389382616174,
+      "ci_upper": 0.04629519760695689,
+      "comparison": "GE_ADAPT-G",
+      "groups": 59,
+      "metric": "brier_score",
+      "observed": 0.022353298713493203,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.21075914517508515,
+      "ci_upper": 0.1646385498117307,
+      "comparison": "GE_ADAPT-G",
+      "groups": 59,
+      "metric": "pr_auc",
+      "observed": -0.12315659141720836,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.4252923597831646,
+      "ci_upper": 0.21355447468774993,
+      "comparison": "GE_ADAPT-G",
+      "groups": 59,
+      "metric": "roc_auc",
+      "observed": -0.04749517601833031,
+      "replicates": 2000
+    }
+  ],
+  "longest_consecutive_improved_blocks": 2,
+  "models_retuned_after_2022": false,
+  "new_eo_retrieval": false,
+  "null": {
+    "empirical_p_brier": 0.09523809523809523,
+    "empirical_p_log_loss": 0.09523809523809523,
+    "mean_delta_brier": 0.05765155446458857,
+    "mean_delta_log_loss": 0.13755392700708832,
+    "observed_delta_brier": 0.022353298713493203,
+    "observed_delta_log_loss": 0.06517129196812294
+  },
+  "selected": {
+    "calibration_method": "none",
+    "development_metrics": {
+      "brier_score": 0.14594123281551719,
+      "log_loss": 0.4532332746556472,
+      "pr_auc": 0.8300080065273372,
+      "roc_auc": 0.8677512390315492
+    },
+    "gate_family": "none",
+    "gate_penalty": 0.0,
+    "half_life": "none",
+    "half_life_days": null
+  },
+  "status": "complete",
+  "verdict": "CONDITIONAL EO SIGNAL"
+}

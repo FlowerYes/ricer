@@ -1,0 +1,36 @@
+{
+  "approved_source_features": [
+    "latitude",
+    "longitude",
+    "sea_distance",
+    "is_holiday",
+    "day_of_week",
+    "day_of_year",
+    "is_weekend",
+    "year",
+    "month",
+    "season"
+  ],
+  "binary": [
+    "is_holiday",
+    "is_weekend"
+  ],
+  "categorical": [
+    "season",
+    "day_of_week",
+    "month"
+  ],
+  "categorical_encoding": "TRAIN-only one-hot; unknown categories ignored",
+  "categorical_imputation": "TRAIN-only most frequent",
+  "diagnostic_identifiers_forbidden": [
+    "source_row_id",
+    "spatial_group",
+    "sensor_composition"
+  ],
+  "feature_policy_sha256": "82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10",
+  "fit_scope": "matched TRAIN only",
+  "numeric_imputation": "TRAIN-only median",
+  "policy_version": 1,
+  "test_scope": "transform only after final configuration freeze",
+  "validation_scope": "transform only"
+}

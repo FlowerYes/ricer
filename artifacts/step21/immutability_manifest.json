@@ -1,0 +1,141 @@
+{
+  "after": {
+    "hashed_files": [
+      {
+        "mtime_ns": 1786758671516343618,
+        "path": "fire_dataset_v1.0.0.parquet",
+        "sha256": "266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e",
+        "size": 183291264
+      },
+      {
+        "mtime_ns": 1786767208173126705,
+        "path": "configs/eo_contract_v1.yaml",
+        "sha256": "a64d4525c7a95ec8814591d464f18b90547390845b56a1a3f01c32ef632c013b",
+        "size": 7390
+      },
+      {
+        "mtime_ns": 1786941467340260114,
+        "path": "configs/eo_contract_v2.yaml",
+        "sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+        "size": 4631
+      },
+      {
+        "mtime_ns": 1787051335757284028,
+        "path": "artifacts/step9/v2_full_embeddings.parquet",
+        "sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+        "size": 88313031
+      },
+      {
+        "mtime_ns": 1787091694389712943,
+        "path": "artifacts/step20/frozen_model.json",
+        "sha256": "f78d8750064d97217136aa9fdf24ae40f5a7a4a0a1b35c678f9be02de80f11d7",
+        "size": 2926
+      },
+      {
+        "mtime_ns": 1787091735270943134,
+        "path": "artifacts/step20/final_predictions.parquet",
+        "sha256": "acecf7e461750f8ea8dee7e9d6c1d507382afcfc82db43b232ba7a3a465c2e0c",
+        "size": 403212
+      },
+      {
+        "mtime_ns": 1787091829148475153,
+        "path": "artifacts/step20/result_summary.json",
+        "sha256": "520f56fb8e83c66302c68e474370e2790c2a7fbed1aaf29f15a18a2b140b7258",
+        "size": 3715
+      },
+      {
+        "mtime_ns": 1787091829163475238,
+        "path": "reports/step20_uncertainty_weighted_eo.md",
+        "sha256": "018a2e09df487775fb63d18eda0c131ecf34d516fb66efb2226df67db31ce426",
+        "size": 11235
+      }
+    ],
+    "sqlite_metadata": [
+      {
+        "mtime_ns": 1786939765006666082,
+        "path": "artifacts/step6/retrieval_state.sqlite",
+        "size": 1894166528
+      },
+      {
+        "mtime_ns": 1786957334090893017,
+        "path": "artifacts/step6/v2_bounded_state.sqlite",
+        "size": 65986560
+      },
+      {
+        "mtime_ns": 1787051336046286390,
+        "path": "artifacts/step9/v2_full_state.sqlite",
+        "size": 336883712
+      }
+    ]
+  },
+  "before": {
+    "hashed_files": [
+      {
+        "mtime_ns": 1786758671516343618,
+        "path": "fire_dataset_v1.0.0.parquet",
+        "sha256": "266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e",
+        "size": 183291264
+      },
+      {
+        "mtime_ns": 1786767208173126705,
+        "path": "configs/eo_contract_v1.yaml",
+        "sha256": "a64d4525c7a95ec8814591d464f18b90547390845b56a1a3f01c32ef632c013b",
+        "size": 7390
+      },
+      {
+        "mtime_ns": 1786941467340260114,
+        "path": "configs/eo_contract_v2.yaml",
+        "sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+        "size": 4631
+      },
+      {
+        "mtime_ns": 1787051335757284028,
+        "path": "artifacts/step9/v2_full_embeddings.parquet",
+        "sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+        "size": 88313031
+      },
+      {
+        "mtime_ns": 1787091694389712943,
+        "path": "artifacts/step20/frozen_model.json",
+        "sha256": "f78d8750064d97217136aa9fdf24ae40f5a7a4a0a1b35c678f9be02de80f11d7",
+        "size": 2926
+      },
+      {
+        "mtime_ns": 1787091735270943134,
+        "path": "artifacts/step20/final_predictions.parquet",
+        "sha256": "acecf7e461750f8ea8dee7e9d6c1d507382afcfc82db43b232ba7a3a465c2e0c",
+        "size": 403212
+      },
+      {
+        "mtime_ns": 1787091829148475153,
+        "path": "artifacts/step20/result_summary.json",
+        "sha256": "520f56fb8e83c66302c68e474370e2790c2a7fbed1aaf29f15a18a2b140b7258",
+        "size": 3715
+      },
+      {
+        "mtime_ns": 1787091829163475238,
+        "path": "reports/step20_uncertainty_weighted_eo.md",
+        "sha256": "018a2e09df487775fb63d18eda0c131ecf34d516fb66efb2226df67db31ce426",
+        "size": 11235
+      }
+    ],
+    "sqlite_metadata": [
+      {
+        "mtime_ns": 1786939765006666082,
+        "path": "artifacts/step6/retrieval_state.sqlite",
+        "size": 1894166528
+      },
+      {
+        "mtime_ns": 1786957334090893017,
+        "path": "artifacts/step6/v2_bounded_state.sqlite",
+        "size": 65986560
+      },
+      {
+        "mtime_ns": 1787051336046286390,
+        "path": "artifacts/step9/v2_full_state.sqlite",
+        "size": 336883712
+      }
+    ]
+  },
+  "unchanged": true
+}

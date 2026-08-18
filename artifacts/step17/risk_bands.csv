@@ -1,0 +1,11 @@
+model,risk_band,rows,positives,observed_fire_fraction,monotonic
+G,Very Low,1516,0,0.0,False
+G,Low,2700,314,0.1162962962962963,False
+G,Moderate,552,105,0.19021739130434784,False
+G,High,0,0,,False
+G,Very High,5354,4637,0.8660814344415391,False
+GE_ADAPT,Very Low,1075,0,0.0,True
+GE_ADAPT,Low,1251,0,0.0,True
+GE_ADAPT,Moderate,1927,374,0.19408406850025947,True
+GE_ADAPT,High,2519,1768,0.7018658197697499,True
+GE_ADAPT,Very High,3350,2914,0.8698507462686568,True

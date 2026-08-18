@@ -1,0 +1,344 @@
+{
+  "counts": {
+    "2021": 7595,
+    "2022": 10122
+  },
+  "embedding_shift": {
+    "counts": {
+      "2021": 7595,
+      "2022": 10122,
+      "TRAIN": 77916
+    },
+    "embedding_norm": {
+      "2021": {
+        "mean": 12.753979682922363,
+        "median": 12.691980361938477,
+        "std": 0.492318719625473
+      },
+      "2022": {
+        "mean": 12.862074851989746,
+        "median": 12.684389114379883,
+        "std": 0.7972736954689026
+      },
+      "TRAIN": {
+        "mean": 13.126903533935547,
+        "median": 12.908191680908203,
+        "std": 0.9208999872207642
+      }
+    },
+    "mmd_2021_vs_2022": {
+      "mmd2_unbiased": 0.15537128536122446,
+      "rbf_gamma": 0.0037778972173731613,
+      "sample_per_domain": 2000
+    },
+    "pca_whitened_centroid_distance": {
+      "2021_from_train": 3.2167396545410156,
+      "2021_vs_2022": 3.465547800064087,
+      "2022_from_train": 2.6862990856170654,
+      "explained_variance_32": 0.9963028430938721
+    },
+    "per_dimension_2022_minus_2021": {
+      "dimensions_abs_smd_over_0_2": 132,
+      "dimensions_abs_smd_over_0_5": 75,
+      "max_absolute_smd": 1.4547436237335205,
+      "mean_absolute_smd": 0.44039857387542725,
+      "rms_smd": 0.5547245740890503
+    },
+    "train_standardized_centroid_distance": {
+      "2021": 5.682998180389404,
+      "2021_vs_2022": 6.9010443687438965,
+      "2022": 4.238706588745117
+    },
+    "year_classifier": {
+      "EO_residual": {
+        "folds": 5,
+        "group": "spatiotemporal_component",
+        "pr_auc": 0.4011834921195042,
+        "roc_auc": 0.18584872195814098,
+        "rows": 17717
+      },
+      "G_score": {
+        "folds": 5,
+        "group": "spatiotemporal_component",
+        "pr_auc": 0.7658793924328436,
+        "roc_auc": 0.5385389427392656,
+        "rows": 17717
+      },
+      "Prithvi_embedding": {
+        "folds": 5,
+        "group": "spatiotemporal_component",
+        "pr_auc": 0.7683029436529156,
+        "roc_auc": 0.7670734159774777,
+        "rows": 17717
+      },
+      "dynamic_calendar_without_year": {
+        "folds": 5,
+        "group": "spatiotemporal_component",
+        "pr_auc": 0.910127272513703,
+        "roc_auc": 0.8480374975008647,
+        "rows": 17717
+      },
+      "static": {
+        "folds": 5,
+        "group": "spatiotemporal_component",
+        "pr_auc": 0.7701791575843275,
+        "roc_auc": 0.700331427291455,
+        "rows": 17717
+      }
+    }
+  },
+  "eo_contract_changed": false,
+  "ge_metrics": {
+    "2021": {
+      "brier_score": 0.15127214742751438,
+      "log_loss": 0.46714196529939217,
+      "pr_auc": 0.8204196017561268,
+      "roc_auc": 0.8547782190444353
+    },
+    "2022": {
+      "brier_score": 0.1362436447997012,
+      "log_loss": 0.4470949927378665,
+      "pr_auc": 0.8476578824942247,
+      "roc_auc": 0.9147338010102096
+    }
+  },
+  "models_changed": false,
+  "new_eo_retrieval": false,
+  "prevalence": {
+    "2021": 0.5212639894667545,
+    "2022": 0.49950602647698084
+  },
+  "quality": [
+    {
+      "L30_only_fraction": 0.0,
+      "S30_only_fraction": 1.0,
+      "candidate_count_mean": 4.0,
+      "candidate_count_median": 4.0,
+      "cloud_fraction_available": 0.0,
+      "cloud_fraction_mean_when_available": NaN,
+      "days_before_mean": 16.695786701777486,
+      "days_before_median": 15.0,
+      "days_before_p10": 2.0,
+      "days_before_p90": 33.0,
+      "embedding_norm_mean": 12.753979682922363,
+      "embedding_norm_std": 0.492318719625473,
+      "frame_0_days_before_mean": 28.77761685319289,
+      "frame_1_days_before_mean": 20.72732060566162,
+      "frame_2_days_before_mean": 12.841342988808426,
+      "frame_3_days_before_mean": 4.436866359447005,
+      "frame_requests_per_unique_product": 68.26966292134831,
+      "frames": 30380,
+      "mixed_fraction": 0.0,
+      "nodata_fraction_mean": 0.025496275493410003,
+      "products_reused_fraction": 0.9438202247191011,
+      "rows": 7595,
+      "selected_frame_count_mean": 4.0,
+      "spacing_days_mean": 8.113583497915295,
+      "spacing_days_median": 5.0,
+      "unique_embedding_checksum_fraction": 0.9998683344305465,
+      "unique_products": 445,
+      "unique_tiles": 14,
+      "valid_fraction_mean": 0.97450372450659,
+      "year": 2021
+    },
+    {
+      "L30_only_fraction": 0.0,
+      "S30_only_fraction": 0.998814463544754,
+      "candidate_count_mean": 4.0,
+      "candidate_count_median": 4.0,
+      "cloud_fraction_available": 0.0,
+      "cloud_fraction_mean_when_available": NaN,
+      "days_before_mean": 17.10415431732859,
+      "days_before_median": 13.5,
+      "days_before_p10": 2.0,
+      "days_before_p90": 36.0,
+      "embedding_norm_mean": 12.862074851989746,
+      "embedding_norm_std": 0.7972736954689026,
+      "frame_0_days_before_mean": 28.863268128828295,
+      "frame_1_days_before_mean": 21.09741157873938,
+      "frame_2_days_before_mean": 13.117466903773957,
+      "frame_3_days_before_mean": 5.338470657972732,
+      "frame_requests_per_unique_product": 81.3012048192771,
+      "frames": 40488,
+      "mixed_fraction": 0.0011855364552459987,
+      "nodata_fraction_mean": 0.012472798968338817,
+      "products_reused_fraction": 0.9317269076305221,
+      "rows": 10122,
+      "selected_frame_count_mean": 4.0,
+      "spacing_days_mean": 7.841599156951854,
+      "spacing_days_median": 5.0,
+      "unique_embedding_checksum_fraction": 1.0,
+      "unique_products": 498,
+      "unique_tiles": 13,
+      "valid_fraction_mean": 0.9875272010316611,
+      "year": 2022
+    }
+  ],
+  "recommendations_not_run": [
+    {
+      "defensibility": "high",
+      "expected_benefit": "high for probability loss/calibration",
+      "option": "Rolling, past-only calibration stratified by broad susceptibility",
+      "overfitting_risk": "low-to-moderate",
+      "rank": 1,
+      "reason": "GE calibration was nearly ideal in 2021 but shifted sharply in 2022; use only labels available before each forecast period.",
+      "simplicity": "high"
+    },
+    {
+      "defensibility": "high",
+      "expected_benefit": "moderate-to-high",
+      "option": "Temporally validated susceptibility-conditioned EO shrinkage",
+      "overfitting_risk": "moderate",
+      "rank": 2,
+      "reason": "EO helped shared low/moderate strata but harmed the 2022 Very High stratum; enforce a very small monotone or tier-pooled gate and validate forward.",
+      "simplicity": "moderate"
+    },
+    {
+      "defensibility": "moderate-to-high",
+      "expected_benefit": "moderate",
+      "option": "Recency-weighted rolling E residual retraining with a temporal ensemble",
+      "overfitting_risk": "moderate",
+      "rank": 3,
+      "reason": "embedding/domain shift remained within shared strata and residual alignment weakened; try this only after calibration and shrinkage.",
+      "simplicity": "moderate"
+    }
+  ],
+  "report_complete": true,
+  "residual_error_by_year": [
+    {
+      "eo_residual_mean": -0.04118453007686613,
+      "eo_residual_pearson_with_G_error": 0.5297844159837755,
+      "eo_residual_spearman_with_G_error": 0.39002703094186253,
+      "rows": 7595,
+      "year": 2021
+    },
+    {
+      "eo_residual_mean": -0.10661451829595228,
+      "eo_residual_pearson_with_G_error": 0.14344108784548767,
+      "eo_residual_spearman_with_G_error": 0.08757676797962623,
+      "rows": 10122,
+      "year": 2022
+    }
+  ],
+  "reweighted_full": {
+    "2021_to_2022": {
+      "GE_brier_score": 0.12322264017083921,
+      "GE_log_loss": 0.39092543961500575,
+      "GE_pr_auc": 0.3034832514145609,
+      "GE_roc_auc": 0.7542354635016071,
+      "G_brier_score": 0.18283029643250803,
+      "G_log_loss": 0.5559941745537204,
+      "G_pr_auc": 0.26814555738043416,
+      "G_roc_auc": 0.6060165181834699,
+      "delta_brier_score": -0.05960765626166882,
+      "delta_log_loss": -0.1650687349387146,
+      "delta_pr_auc": 0.03533769403412673,
+      "delta_roc_auc": 0.14821894531813717,
+      "effective_sample_size": 2601.807103291267,
+      "max_weight": 3.1256883663096215,
+      "scheme": "tier_geography_prevalence",
+      "target_common_support_fraction": 0.2755384311400909
+    },
+    "2022_to_2021": {
+      "GE_brier_score": 0.20131156726022656,
+      "GE_log_loss": 0.5815237315355349,
+      "GE_pr_auc": 0.4877968040673363,
+      "GE_roc_auc": 0.890215494082591,
+      "G_brier_score": 0.1834954727894574,
+      "G_log_loss": 0.5577570535278831,
+      "G_pr_auc": 0.2260668659537212,
+      "G_roc_auc": 0.46292830506345534,
+      "delta_brier_score": 0.01781609447076915,
+      "delta_log_loss": 0.023766678007651865,
+      "delta_pr_auc": 0.2617299381136151,
+      "delta_roc_auc": 0.4272871890191357,
+      "effective_sample_size": 2445.408740039622,
+      "max_weight": 4.285690069662307,
+      "scheme": "tier_geography_prevalence",
+      "target_common_support_fraction": 0.43620803159973665
+    }
+  },
+  "root_cause": {
+    "classification": "G. MIXED",
+    "dominant": [
+      "A. STATIC-COMPOSITION SHIFT",
+      "B. CONTROL-SAMPLING SHIFT"
+    ],
+    "evidence": {
+      "A": "susceptibility-tier JS distance 0.615; p_G SMD 0.848; 42.66% of 2022 was Very High versus 0% in 2021; tier reweighting changed 2022 GE-G log loss from +0.0366 to -0.0379",
+      "B": "fine-cell JS distance 0.953; G ROC rose 0.828 to 0.939; nearest-neighbor label agreement rose 0.9893 to 0.9925; calendar-without-year domain AUC 0.848",
+      "C": "near-identical S30 composition/timing and lower 2022 nodata; cloud QA unavailable under v2 spectral-nodata provenance",
+      "D": "embedding year AUC 0.767; mean absolute per-dimension SMD 0.440; MMD^2 0.155; shifts remain within shared tiers/groups/classes",
+      "E": "GE calibration changed from intercept/slope 0.240/0.986 to -1.365/1.634; 2021 calibration worsened 2022, while 2022 oracle calibration indicates a large probability-scale component",
+      "F": "EO-error Pearson correlation fell 0.530 to 0.143 and became -0.211 in 2022 Very High, but non-overlap of that tier prevents separating temporal concept drift from extrapolation/control construction"
+    },
+    "limited_evidence": [
+      "F. TRUE CONCEPT DRIFT"
+    ],
+    "material_secondary": [
+      "D. EO REPRESENTATION DRIFT",
+      "E. CALIBRATION DRIFT"
+    ],
+    "not_supported": [
+      "C. EO INPUT/QUALITY SHIFT"
+    ]
+  },
+  "static_metrics": {
+    "2021": {
+      "brier_score": 0.20905300534582671,
+      "log_loss": 0.6092806855635038,
+      "pr_auc": 0.788102367321995,
+      "roc_auc": 0.8282702638791285
+    },
+    "2022": {
+      "brier_score": 0.1238918857672392,
+      "log_loss": 0.4105403648837011,
+      "pr_auc": 0.9334384141543378,
+      "roc_auc": 0.9390782571949007
+    }
+  },
+  "status": "complete",
+  "step15_marker_sha256": "1256fcb4d69f000f8a49cbd560e12ab4d07e72ffec8249519fb74c4af0b276be",
+  "year_classifiers": [
+    {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.7701791575843275,
+      "representation": "static",
+      "roc_auc": 0.700331427291455,
+      "rows": 17717
+    },
+    {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.910127272513703,
+      "representation": "dynamic_calendar_without_year",
+      "roc_auc": 0.8480374975008647,
+      "rows": 17717
+    },
+    {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.7683029436529156,
+      "representation": "Prithvi_embedding",
+      "roc_auc": 0.7670734159774777,
+      "rows": 17717
+    },
+    {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.7658793924328436,
+      "representation": "G_score",
+      "roc_auc": 0.5385389427392656,
+      "rows": 17717
+    },
+    {
+      "folds": 5,
+      "group": "spatiotemporal_component",
+      "pr_auc": 0.4011834921195042,
+      "representation": "EO_residual",
+      "roc_auc": 0.18584872195814098,
+      "rows": 17717
+    }
+  ]
+}

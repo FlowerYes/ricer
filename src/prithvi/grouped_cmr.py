@@ -362,7 +362,7 @@ def _request_page(
                 response.raise_for_status()
             retry_after = response.headers.get("retry-after")
             delay = (
-                min(60.0, float(retry_after))
+                float(retry_after)
                 if retry_after is not None
                 else min(60.0, float(min(30, 2 ** attempt)) + random.SystemRandom().uniform(0.0, 0.75))
             )

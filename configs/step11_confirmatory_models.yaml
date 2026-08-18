@@ -1,0 +1,366 @@
+status: frozen_before_fresh_confirmatory_test
+test_opened: false
+random_seed: 20260819
+backend: cuda
+row_hashes:
+  test: 7bac432f1ba2bebcae424780a38e1392051ea86d6199602220ae1f75ed3fd156
+  train: ef408db73164318cb93b5030b54cdeaaa8070b6e40bc6fb7241edcdcaac84890
+  validation: f75f52f829b093c3143b9ce0ac2700128466cfaf5c0f9a9ac29bbd2e1b4cd593
+split_sha256: a1c8e441dcb2cb294fd74387848e2fa4d3bcb13d2cecaee1efeb9cda64105d7d
+base_models:
+  A:
+    model_path: artifacts/step11/models/fresh_A.json
+    model_sha256: 228005a4c2dd5b8af0237a92734735dae68656d752c1435d46880587e73fd7ac
+    feature_names:
+    - categorical__season_spring
+    - categorical__season_summer
+    - categorical__season_winter
+    - categorical__day_of_week_0
+    - categorical__day_of_week_1
+    - categorical__day_of_week_2
+    - categorical__day_of_week_3
+    - categorical__day_of_week_4
+    - categorical__day_of_week_5
+    - categorical__day_of_week_6
+    - categorical__month_1
+    - categorical__month_2
+    - categorical__month_3
+    - categorical__month_4
+    - categorical__month_5
+    - categorical__month_6
+    - categorical__month_7
+    - categorical__month_8
+    - binary__is_holiday
+    - binary__is_weekend
+    - numeric__day_of_year
+    - numeric__year
+    hyperparameters:
+      objective: binary:logistic
+      eval_metric:
+      - logloss
+      - aucpr
+      seed: 20260819
+      tree_method: hist
+      device: cuda
+      max_depth: 5
+      learning_rate: 0.02
+      min_child_weight: 5
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 8.0
+    rounds: 12
+    threshold: 0.5426693558692932
+    validation_metrics:
+      pr_auc: 0.4653706044750403
+      roc_auc: 0.43990633202918245
+      log_loss: 0.6985795497894287
+      brier_score: 0.2527012526988983
+  B:
+    model_path: artifacts/step11/models/fresh_B.json
+    model_sha256: ccbf79d45f737f821b811c0c93cb489236be86b3b89482737100b3190ea87648
+    feature_names:
+    - prithvi_000
+    - prithvi_001
+    - prithvi_002
+    - prithvi_003
+    - prithvi_004
+    - prithvi_005
+    - prithvi_006
+    - prithvi_007
+    - prithvi_008
+    - prithvi_009
+    - prithvi_010
+    - prithvi_011
+    - prithvi_012
+    - prithvi_013
+    - prithvi_014
+    - prithvi_015
+    - prithvi_016
+    - prithvi_017
+    - prithvi_018
+    - prithvi_019
+    - prithvi_020
+    - prithvi_021
+    - prithvi_022
+    - prithvi_023
+    - prithvi_024
+    - prithvi_025
+    - prithvi_026
+    - prithvi_027
+    - prithvi_028
+    - prithvi_029
+    - prithvi_030
+    - prithvi_031
+    - prithvi_032
+    - prithvi_033
+    - prithvi_034
+    - prithvi_035
+    - prithvi_036
+    - prithvi_037
+    - prithvi_038
+    - prithvi_039
+    - prithvi_040
+    - prithvi_041
+    - prithvi_042
+    - prithvi_043
+    - prithvi_044
+    - prithvi_045
+    - prithvi_046
+    - prithvi_047
+    - prithvi_048
+    - prithvi_049
+    - prithvi_050
+    - prithvi_051
+    - prithvi_052
+    - prithvi_053
+    - prithvi_054
+    - prithvi_055
+    - prithvi_056
+    - prithvi_057
+    - prithvi_058
+    - prithvi_059
+    - prithvi_060
+    - prithvi_061
+    - prithvi_062
+    - prithvi_063
+    - prithvi_064
+    - prithvi_065
+    - prithvi_066
+    - prithvi_067
+    - prithvi_068
+    - prithvi_069
+    - prithvi_070
+    - prithvi_071
+    - prithvi_072
+    - prithvi_073
+    - prithvi_074
+    - prithvi_075
+    - prithvi_076
+    - prithvi_077
+    - prithvi_078
+    - prithvi_079
+    - prithvi_080
+    - prithvi_081
+    - prithvi_082
+    - prithvi_083
+    - prithvi_084
+    - prithvi_085
+    - prithvi_086
+    - prithvi_087
+    - prithvi_088
+    - prithvi_089
+    - prithvi_090
+    - prithvi_091
+    - prithvi_092
+    - prithvi_093
+    - prithvi_094
+    - prithvi_095
+    - prithvi_096
+    - prithvi_097
+    - prithvi_098
+    - prithvi_099
+    - prithvi_100
+    - prithvi_101
+    - prithvi_102
+    - prithvi_103
+    - prithvi_104
+    - prithvi_105
+    - prithvi_106
+    - prithvi_107
+    - prithvi_108
+    - prithvi_109
+    - prithvi_110
+    - prithvi_111
+    - prithvi_112
+    - prithvi_113
+    - prithvi_114
+    - prithvi_115
+    - prithvi_116
+    - prithvi_117
+    - prithvi_118
+    - prithvi_119
+    - prithvi_120
+    - prithvi_121
+    - prithvi_122
+    - prithvi_123
+    - prithvi_124
+    - prithvi_125
+    - prithvi_126
+    - prithvi_127
+    - prithvi_128
+    - prithvi_129
+    - prithvi_130
+    - prithvi_131
+    - prithvi_132
+    - prithvi_133
+    - prithvi_134
+    - prithvi_135
+    - prithvi_136
+    - prithvi_137
+    - prithvi_138
+    - prithvi_139
+    - prithvi_140
+    - prithvi_141
+    - prithvi_142
+    - prithvi_143
+    - prithvi_144
+    - prithvi_145
+    - prithvi_146
+    - prithvi_147
+    - prithvi_148
+    - prithvi_149
+    - prithvi_150
+    - prithvi_151
+    - prithvi_152
+    - prithvi_153
+    - prithvi_154
+    - prithvi_155
+    - prithvi_156
+    - prithvi_157
+    - prithvi_158
+    - prithvi_159
+    - prithvi_160
+    - prithvi_161
+    - prithvi_162
+    - prithvi_163
+    - prithvi_164
+    - prithvi_165
+    - prithvi_166
+    - prithvi_167
+    - prithvi_168
+    - prithvi_169
+    - prithvi_170
+    - prithvi_171
+    - prithvi_172
+    - prithvi_173
+    - prithvi_174
+    - prithvi_175
+    - prithvi_176
+    - prithvi_177
+    - prithvi_178
+    - prithvi_179
+    - prithvi_180
+    - prithvi_181
+    - prithvi_182
+    - prithvi_183
+    - prithvi_184
+    - prithvi_185
+    - prithvi_186
+    - prithvi_187
+    - prithvi_188
+    - prithvi_189
+    - prithvi_190
+    - prithvi_191
+    hyperparameters:
+      objective: binary:logistic
+      eval_metric:
+      - logloss
+      - aucpr
+      seed: 20260819
+      tree_method: hist
+      device: cuda
+      max_depth: 4
+      learning_rate: 0.06
+      min_child_weight: 15
+      subsample: 0.8
+      colsample_bytree: 0.9
+      reg_alpha: 0.25
+      reg_lambda: 12.0
+    rounds: 3
+    threshold: 0.4439033269882202
+    validation_metrics:
+      pr_auc: 0.5628357036931442
+      roc_auc: 0.5222414958698627
+      log_loss: 0.6907984614372253
+      brier_score: 0.24883365631103516
+dynamic_preprocessor_path: artifacts/step11/models/fresh_dynamic_preprocessor.joblib
+dynamic_preprocessor_sha256: a078f0a920fc9e1eaa296ff597f4fe9a77cec5647334569a2c195ea74d2c4df4
+fusion:
+  family: F5_confidence_cascade
+  parameters: &id001
+    routing_fraction: 0.5319758672699849
+    rule: mean_AB
+    tau: 0.05
+selected_fusion_development:
+  base_worst_group_roc:
+    A: 0.15359477124183005
+    B: 0.16666666666666669
+  candidate_worst_group_roc_floor: 0.1466666666666667
+  family: F5_confidence_cascade
+  folds_improved_over_best_base: 1
+  key: F5_t0.05_mean_AB
+  mean_pr_auc: 0.5725345315355197
+  mean_roc_auc: 0.5335252470719499
+  modal_fraction: 0.3333333333333333
+  parameters: *id001
+  sd_pr_auc: 0.06042628504367851
+  sd_roc_auc: 0.11797825776029816
+  selection_rule: maximize mean fold PR-AUC - 0.5*SD among candidates improving >=0.002,
+    >=4/6 folds, modal hyperparameter >=0.5, worst-group ROC within 0.02 of best base;
+    then worst-group ROC and simplicity
+  strict_eligibility_pool_nonempty: false
+  worst_group_pr_auc: 0.43405716518908566
+  worst_group_roc_auc: 0.24639971223391274
+diagnostic:
+  model_path: artifacts/step11/models/fresh_G.json
+  model_sha256: 8366ebab14ec9d04a4efdafcc57247a893ea11d4d432f72cb586cf6027fc34bf
+  preprocessor_path: artifacts/step11/models/fresh_G_preprocessor.joblib
+  preprocessor_sha256: 1bf62bef0e081c8cb78c96d64ebbaf1ada2fef4358207f74ac0254cc75bd785b
+  feature_names:
+  - features__latitude
+  - features__longitude
+  best_iteration: 4
+  hyperparameters:
+    objective: binary:logistic
+    eval_metric:
+    - logloss
+    - aucpr
+    seed: 20260818
+    tree_method: hist
+    device: cuda
+    max_depth: 3
+    learning_rate: 0.04
+    min_child_weight: 12
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.25
+    reg_lambda: 12.0
+  validation_metrics:
+    pr_auc: 0.5018318413758678
+    roc_auc: 0.49989971833080427
+    log_loss: 0.6942320466041565
+    brier_score: 0.25053998827934265
+thresholds:
+  G: 0.4456324279308319
+  A: 0.5426693558692932
+  B: 0.4439033269882202
+  F: 0.4439033269882202
+risk_band_cutoffs:
+- 0.5049735903739929
+- 0.5153599381446838
+- 0.5217900276184082
+- 0.5343832969665527
+bootstrap:
+  method: paired spatiotemporal-component bootstrap
+  replicates: 2000
+  seed: 20261319
+dynamic_features:
+- is_holiday
+- day_of_week
+- day_of_year
+- is_weekend
+- year
+- month
+- season
+geography_features_excluded_from_primary:
+- latitude
+- longitude
+- sea_distance
+- station
+- supergroup
+- stratum
+eo_contract_sha256: 28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd
+embedding_sha256: 86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402
+fusion_freeze_sha256: 4000565f54ea5541a0e012a112893d00987a4c26c477b08efb53f3c65860eb22
+design_freeze_sha256: c83bb192c229477f39ffb4c4a0c1038e5a455a523731b2449fc671d69e3b9776

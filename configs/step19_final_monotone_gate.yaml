@@ -1,0 +1,93 @@
+status: frozen_before_final_2022
+final_2022_opened: false
+random_seed: 20261901
+confidence_definition: abs(p_G - 0.5)
+confidence_quintile_labels:
+- Q1
+- Q2
+- Q3
+- Q4
+- Q5
+confidence_quintile_cutoffs:
+- 0.1365947723388672
+- 0.19553932547569275
+- 0.3549436330795288
+- 0.37907301634550095
+susceptibility_tier_labels:
+- Very Low
+- Low
+- Moderate
+- High
+- Very High
+susceptibility_tier_cutoffs:
+- 0.3123526871204376
+- 0.5160489678382874
+- 0.727177619934082
+- 0.8786681294441223
+candidate_families:
+- piecewise_monotone
+- smooth_monotone
+pooling_grid:
+- 0.1
+- 1.0
+- 10.0
+gamma_bounds:
+- 0.0
+- 1.5
+piecewise_constraint: gamma_Q1 >= gamma_Q2 >= gamma_Q3 >= gamma_Q4 >= gamma_Q5 >=
+  0
+smooth_form: gamma(c) = sigmoid(a - b*c), b >= 0
+selection_period: 2021 available monthly blocks
+final_period: 2022 monthly blocks
+selection_metric: pooled future-block log loss; Brier then family/name tie-break
+stability_rules:
+  minimum_improved_months: 3
+  leave_best_month_out_improvement_required: true
+  maximum_large_tier_log_loss_harm_vs_GE0: 0.05
+  large_tier_minimum_rows: 200
+  both_classes_required: true
+selected:
+  family: GE0
+  pooling_penalty: 0.0
+  parameters:
+    gamma: 1.0
+  development_trial: null
+background_weight: 0.75
+risk_band_cutoffs:
+  G:
+  - 0.35540586709976196
+  - 0.40952354669570923
+  - 0.5213218331336975
+  - 0.5213218331336975
+  GE_GATE_FINAL:
+  - 0.1078820154070854
+  - 0.310249000787735
+  - 0.6170729994773865
+  - 0.8078668117523194
+bootstrap:
+  replicates: 2000
+  group: spatiotemporal_component
+  seed: 20261911
+permutation:
+  replicates: 100
+  strata:
+  - year_month
+  - coarse_cell
+  seed: 20261921
+  refit_selected_family_on_permuted_2020_2021: true
+input_hashes:
+  step15_config: 072e517977831c14798d459e5afd6d1649f57a7372a51059ea4e39f4640b2cea
+  static_model: 02092e978eff4d88281de0953d1276f1cf77667750a2f4f6aa99599e3f16e26f
+  eo_residual_model: 6683a5ea2baf89176cb0da32f3aec2b01a4bf4f9d4b3bc9b8ccb875b33ceaa71
+  train_oof: 18bcb137ce63a7f2f05ec0d5b6caee7c91ec689e2736ab01f9ac63757c8d84ea
+  step17_development: 0c75eae5d959c0332073181dab0648542690ddc15d314a7e80de898451b3159f
+  step18_freeze: 89e1b440b4899ce95429383c613aad24725e9faf1f5eaaf2c877cc70b0aa238a
+row_hashes:
+  train: 6f96387b2704cc0faeb58d90e7d7bab7129ef5c6806d943150d806f553694b57
+  development_2021: ed338aee60aff6ee66bf1467b75db34b8a99861630aa58a6834889334781774e
+counts:
+  train_2020: 77916
+  development_2021: 12771
+new_eo_retrieval: false
+new_embeddings: false
+prithvi_finetuned: false

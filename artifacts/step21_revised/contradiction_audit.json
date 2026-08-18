@@ -1,0 +1,49 @@
+{
+  "adjacent_year_links_excluded_from_modeling": 8,
+  "cell_size_km": 10.0,
+  "cells_with_both_recorded_classes": 247,
+  "clarification": "is_fire=0 accepted as valid observed no-fire control per user-provided dataset definition",
+  "controls_per_set_all_tiers": {
+    "maximum": 9,
+    "mean": 3.650429799426934,
+    "median": 3.0,
+    "minimum": 1,
+    "sets_at_least_1": 349,
+    "sets_at_least_3": 242,
+    "sets_at_least_5": 108
+  },
+  "existing_embedding_cohort": {
+    "coordinate_date_units": 104068,
+    "cross_label_coordinate_date_contradictions": 0,
+    "rows": 104068,
+    "rows_in_cross_label_contradictions": 0,
+    "rows_in_same_label_repeats": 0,
+    "same_label_repeated_coordinate_date_units": 0
+  },
+  "full_source": {
+    "coordinate_date_units": 934585,
+    "cross_label_coordinate_date_contradictions": 0,
+    "rows": 934586,
+    "rows_in_cross_label_contradictions": 0,
+    "rows_in_same_label_repeats": 2,
+    "same_label_repeated_coordinate_date_units": 1
+  },
+  "panel_negative_rows": 1266,
+  "panel_positive_rows": 347,
+  "panel_rows": 1613,
+  "same_year_modeling_sets": 347,
+  "same_year_pair_links": 1266,
+  "split_rows": {
+    "test": 92,
+    "train": 1042,
+    "validation": 479
+  },
+  "split_sets": {
+    "test": 23,
+    "train": 224,
+    "validation": 100
+  },
+  "status": "NO_CROSS_LABEL_COORDINATE_DATE_CONTRADICTIONS",
+  "valid_pair_links_all_tiers": 1274,
+  "valid_temporal_sets_all_tiers": 349
+}

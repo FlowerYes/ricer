@@ -1,0 +1,93 @@
+{
+  "abs_logit_relationship": {
+    "intercept": 0.14579514219967854,
+    "pearson_p": 4.983288852499861e-154,
+    "pearson_r": -0.17341943524897518,
+    "rows": 22893,
+    "slope_per_0_1": -0.009817985363474393,
+    "slope_per_unit": -0.09817985363474392,
+    "slope_standard_error_iid": 0.0036852034019460617,
+    "spearman_p": 0.0,
+    "spearman_r": -0.3176309254298035
+  },
+  "brier_relationship": {
+    "intercept": 0.057247020079223374,
+    "pearson_p": 1.8861432863909977e-105,
+    "pearson_r": -0.14340537539521597,
+    "rows": 22893,
+    "slope_per_0_1": -0.017699389408560303,
+    "slope_per_unit": -0.17699389408560304,
+    "slope_standard_error_iid": 0.008073247340066881,
+    "spearman_p": 0.0,
+    "spearman_r": -0.3597233860638452
+  },
+  "continuous_relationship": {
+    "intercept": 0.15433945230391133,
+    "pearson_p": 2.5754208736440956e-141,
+    "pearson_r": -0.16611455323329716,
+    "rows": 22893,
+    "slope_ci_lower": -0.10786008563991434,
+    "slope_ci_upper": 0.023474629155104825,
+    "slope_per_0_1": -0.05312480530990813,
+    "slope_per_unit": -0.5312480530990813,
+    "slope_standard_error_iid": 0.020844001283442992,
+    "spearman_p": 0.0,
+    "spearman_r": -0.3176309254298035
+  },
+  "criteria": {
+    "Q1_Q5_contrast_exceeds_permutation_null_at_0_05": true,
+    "Q1_benefit_exceeds_Q5": true,
+    "interaction_survives_component_or_group_uncertainty": false,
+    "negative_global_spearman": true,
+    "negative_relationship_within_both_years": false,
+    "uncertain_error_net_rescue_positive": false
+  },
+  "criteria_met": 3,
+  "drift_interaction_difference_in_differences": 0.15517777287193937,
+  "group_relationship": {
+    "ci_lower": -0.46883903948943606,
+    "ci_upper": 0.29174202464074517,
+    "slope": -0.08854850742434545,
+    "spearman_p": 0.3999999999999999,
+    "spearman_r": -0.6000000000000001
+  },
+  "matched": {
+    "ci_lower": 0.07411462041597473,
+    "ci_upper": 0.26617597361445167,
+    "mean_low_minus_high": 0.1701452970152132,
+    "pairs": 186
+  },
+  "new_embeddings": false,
+  "new_eo_retrieval": false,
+  "permutation": {
+    "empirical_p_Q1_minus_Q5": 0.004975124378109453,
+    "empirical_p_slope": 0.004975124378109453,
+    "empirical_p_spearman": 0.004975124378109453,
+    "null_mean_Q1_minus_Q5": 0.11149413784659462,
+    "null_mean_slope_per_0_1": -0.029348039664536127,
+    "null_mean_spearman": -0.2619680198798682,
+    "observed_Q1_minus_Q5": 0.20133859667963216,
+    "observed_slope_per_0_1": -0.05312480530990813,
+    "observed_spearman": -0.3176309254298035
+  },
+  "production_model_retrained": false,
+  "recommended_gate": "a five-level, TRAIN-defined piecewise gate strongly shrunk toward a common coefficient, constrained non-increasing in G confidence and selected only by future-block development log loss",
+  "residual_magnitude_relationship": {
+    "intercept": 1.2834304581158968,
+    "pearson_p": 8.536197189895762e-136,
+    "pearson_r": -0.1628348663960253,
+    "rows": 22893,
+    "slope_per_0_1": -0.0938843198462222,
+    "slope_per_unit": -0.938843198462222,
+    "slope_standard_error_iid": 0.037599136261664244,
+    "spearman_p": 6.98678739461294e-98,
+    "spearman_r": -0.13811527282796582
+  },
+  "rows": 22893,
+  "status": "complete",
+  "verdict": "PARTIALLY SUPPORTED",
+  "years": {
+    "2021": 12771,
+    "2022": 10122
+  }
+}

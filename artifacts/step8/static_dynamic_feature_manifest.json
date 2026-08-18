@@ -1,0 +1,64 @@
+{
+  "entries": {
+    "day_of_week": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Target-calendar attribute known before D.",
+      "policy": "ALLOWED_DYNAMIC"
+    },
+    "day_of_year": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Seasonal calendar position known before D.",
+      "policy": "ALLOWED_DYNAMIC"
+    },
+    "is_holiday": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Target-calendar attribute known before D.",
+      "policy": "ALLOWED_DYNAMIC"
+    },
+    "is_weekend": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Target-calendar attribute known before D.",
+      "policy": "ALLOWED_DYNAMIC"
+    },
+    "latitude": {
+      "class": "STATIC_BASELINE_GEOGRAPHY",
+      "justification": "Persistent geographic coordinate; used only for strata/matching and geography diagnostics.",
+      "policy": "ALLOWED_STATIC"
+    },
+    "longitude": {
+      "class": "STATIC_BASELINE_GEOGRAPHY",
+      "justification": "Persistent geographic coordinate; used only for strata/matching and geography diagnostics.",
+      "policy": "ALLOWED_STATIC"
+    },
+    "month": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Seasonal calendar field known before D.",
+      "policy": "ALLOWED_DYNAMIC"
+    },
+    "sea_distance": {
+      "class": "STATIC_BASELINE_GEOGRAPHY",
+      "justification": "Persistent geographic context; units unresolved, so used only for strata/matching/static diagnostic.",
+      "policy": "ALLOWED_STATIC"
+    },
+    "season": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Seasonal calendar field known before D.",
+      "policy": "ALLOWED_DYNAMIC"
+    },
+    "t4_embedding": {
+      "class": "DYNAMIC_TEMPORAL_EO",
+      "justification": "Frozen four-frame pre-event representation; no raw coordinates, labels, D, or post-D imagery used.",
+      "policy": "eo_contract_v2"
+    },
+    "year": {
+      "class": "DYNAMIC_TEMPORAL",
+      "justification": "Calendar trend field; interpreted cautiously under future-year shift.",
+      "policy": "ALLOWED_DYNAMIC"
+    }
+  },
+  "policy_version": 1,
+  "stratum_id_primary_predictor": false,
+  "target_derived_features_used": [],
+  "weather_exclusion": "All 170 environmental/weather fields remain UNCERTAIN_TIMING and are not used.",
+  "weather_features_used": []
+}

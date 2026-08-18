@@ -1,0 +1,21 @@
+status: STOP_PANEL_INFEASIBLE
+decision: TEMPORAL PANEL INFEASIBLE
+scope: existing 2020+ rows and frozen embeddings only
+candidate_cell_sizes_km:
+- 2.0
+- 5.0
+- 10.0
+cell_definition: fixed-origin equirectangular grid at 32 degrees N; label blind
+diagnostic_cell_size_km: 10.0
+accepted_panel_cell_size_km: null
+event_definition:
+  method: connected components
+  maximum_edge_distance_km: 10.0
+  maximum_edge_time_days: 14
+candidate_control_exclusion_days: 14
+candidate_control_limit: 10
+negative_label_status: PLAUSIBLE BUT UNVERIFIED; cannot support true temporal absence
+modeling_authorized: false
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+immutable_manifest: artifacts/step21/immutability_manifest.json
+outputs_are_new_only: true

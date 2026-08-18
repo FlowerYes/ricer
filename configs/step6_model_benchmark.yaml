@@ -1,0 +1,56 @@
+step_version: 6
+benchmark_version: 1
+status: pre_test_development
+random_seed: 20260815
+source_parquet: fire_dataset_v1.0.0.parquet
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+primary_split: artifacts/splits/spatiotemporal_primary.csv
+research_contract: configs/research_contract.yaml
+feature_policy: configs/feature_policy.yaml
+eo_contract: configs/eo_contract_v2.yaml
+bounded_cohort: artifacts/step6/v2_bounded_cohort.csv
+bounded_progress: artifacts/step6/v2_bounded_progress.json
+bounded_embeddings: artifacts/step6/v2_bounded_embeddings.parquet
+
+models:
+  A: approved leakage-safe tabular features only
+  B: frozen eo_contract_v2 Prithvi 192-D embedding only
+  C: approved tabular features plus frozen Prithvi 192-D embedding
+  selection_metric: validation average precision
+  threshold_rule: maximize validation F1; lowest threshold wins exact ties
+  early_stopping_rounds: 75
+  equal_trial_count: 12
+  class_weight_policy: scale_pos_weight from matched TRAIN negatives / positives
+  backend_preference: CUDA hist when tiny preflight succeeds; otherwise CPU hist
+
+bootstrap:
+  method: paired spatial-group bootstrap
+  replicates: 2000
+  confidence_level: 0.95
+
+outputs:
+  root: artifacts/step6/model_benchmark
+  matched_cohort: artifacts/step6/model_benchmark/matched_cohort.csv
+  development_cohort: artifacts/step6/model_benchmark/development_cohort.parquet
+  cohort_freeze: artifacts/step6/model_benchmark/cohort_freeze.json
+  feature_manifest: artifacts/step6/model_benchmark/feature_manifest.json
+  preprocessor: artifacts/step6/model_benchmark/tabular_preprocessor.joblib
+  models_directory: artifacts/step6/model_benchmark/models
+  xgb_trials: artifacts/step6/model_benchmark/xgb_trials.csv
+  validation_metrics: artifacts/step6/model_benchmark/validation_metrics.csv
+  validation_predictions: artifacts/step6/model_benchmark/validation_predictions.parquet
+  final_models: configs/step6_final_models.yaml
+  final_models_freeze: artifacts/step6/model_benchmark/final_models_freeze.json
+  test_marker: artifacts/step6/model_benchmark/test_evaluation_complete.json
+  test_metrics: artifacts/step6/model_benchmark/test_metrics.csv
+  test_predictions: artifacts/step6/model_benchmark/test_predictions.parquet
+  paired_differences: artifacts/step6/model_benchmark/paired_differences.csv
+  bootstrap_distribution: artifacts/step6/model_benchmark/grouped_bootstrap_distribution.parquet
+  robustness: artifacts/step6/model_benchmark/robustness.csv
+  feature_importance: artifacts/step6/model_benchmark/feature_importance.csv
+  aggregate_importance: artifacts/step6/model_benchmark/aggregate_feature_importance.csv
+  calibration: artifacts/step6/model_benchmark/test_calibration.csv
+  confusion_matrices: artifacts/step6/model_benchmark/confusion_matrices.csv
+  result_summary: artifacts/step6/model_benchmark/result_summary.json
+  figures_directory: artifacts/step6/model_benchmark/figures
+  report: reports/step6_matched_model_benchmark.md

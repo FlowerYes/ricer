@@ -1,0 +1,50 @@
+{
+  "accepted_panel_cell_size_km": null,
+  "candidate_case_year_counts": {
+    "2020": 224,
+    "2021": 102,
+    "2022": 23
+  },
+  "candidate_cases_with_at_least_1_control": 349,
+  "candidate_cases_with_at_least_3_controls": 242,
+  "candidate_cases_with_at_least_5_controls": 108,
+  "candidate_controls_per_case": {
+    "maximum": 9,
+    "mean": 3.650429799426934,
+    "median": 3.0,
+    "minimum": 1
+  },
+  "cells_spanning_multiple_dates": 2275,
+  "cells_with_both_existing_labels": 247,
+  "decision": "TEMPORAL PANEL INFEASIBLE",
+  "diagnostic_cell_size_km": 10.0,
+  "feasibility_failures": [
+    "Background-row dates have no documented no-fire ascertainment or complete event-catalogue provenance.",
+    "Existing rows are sampled point-dates, not repeated observations from a declared longitudinal grid.",
+    "Coarser cells aggregate distinct coordinates but do not establish identical monitored spatial support.",
+    "The candidate 2022 event/control population is too small for the requested confirmatory model suite.",
+    "Existing embeddings cannot be copied to missing cell-dates without fabricating EO observations."
+  ],
+  "fire_containing_cells": 255,
+  "models_run": [],
+  "new_embeddings": false,
+  "new_eo_retrieval": false,
+  "raw_background_rows": 48640,
+  "raw_positive_rows": 55428,
+  "source_rows_with_existing_embeddings": 104068,
+  "spatial_cells": 2328,
+  "split_counts": {
+    "test": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "status": "STOP_PANEL_INFEASIBLE",
+  "structural_candidate_case_control_sets": 349,
+  "structural_candidate_pair_links": 1274,
+  "test_opened_for_modeling": false,
+  "usable_fire_events": 288,
+  "valid_cells_with_both_classes": 0,
+  "valid_negative_temporal_rows": 0,
+  "valid_panel_rows": 0,
+  "valid_positive_temporal_rows": 0
+}

@@ -1,0 +1,97 @@
+{
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20262011,
+    "unit": "spatiotemporal component"
+  },
+  "candidate_grid": {
+    "alpha": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "kappa": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "lambda": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "total_candidates": 34
+  },
+  "confidence_quintile_cutoffs": [
+    0.1365947723388672,
+    0.19553932547569275,
+    0.3549436330795288,
+    0.37907301634550095
+  ],
+  "counts": {
+    "development_2021": 12771,
+    "train_2020": 77916
+  },
+  "final_2022_opened": false,
+  "formulae": {
+    "U1": "sigmoid(logit(p_G)+lambda*u_G**kappa*r_E)",
+    "U2": "(1-alpha*u_G)*p_G+(alpha*u_G)*p_E",
+    "U3": "sigmoid(logit(p_G)+lambda*u_G**kappa*(2*abs(p_E-0.5))*r_E)",
+    "u_G": "4*p_G*(1-p_G)"
+  },
+  "input_hashes": {
+    "development_predictions": "0c75eae5d959c0332073181dab0648542690ddc15d314a7e80de898451b3159f",
+    "embeddings": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+    "manifest": "b96d506605782f8edf0b0b1bffa083dd7a530d45959dc755563adcce8c1364b5",
+    "standalone_E_model": "12f190d3de2eab72335d0037be0d1240ccd6ba387815e6c931e8260418977f86",
+    "step12_oof": "19b1f5f906d64ce67a9528babf0facfc1f6e16ac5d26d482dafdfb2b2a983df9",
+    "step18_freeze": "89e1b440b4899ce95429383c613aad24725e9faf1f5eaaf2c877cc70b0aa238a",
+    "train_predictions": "18bcb137ce63a7f2f05ec0d5b6caee7c91ec689e2736ab01f9ac63757c8d84ea"
+  },
+  "new_embeddings": false,
+  "new_eo_retrieval": false,
+  "permutation": {
+    "alignment": "p_E and r_E permuted as a pair",
+    "period": "2021 development",
+    "replicates": 200,
+    "seed": 20262021,
+    "strata": [
+      "year_month",
+      "coarse_cell"
+    ]
+  },
+  "prithvi_finetuned": false,
+  "random_seed": 20262001,
+  "row_hashes": {
+    "development_2021": "ed338aee60aff6ee66bf1467b75db34b8a99861630aa58a6834889334781774e",
+    "train_2020": "6f96387b2704cc0faeb58d90e7d7bab7129ef5c6806d943150d806f553694b57"
+  },
+  "selected": {
+    "alpha": null,
+    "development_metrics": {
+      "brier_score": 0.14835234132874459,
+      "log_loss": 0.4561731302803761,
+      "pr_auc": 0.8253801868057249,
+      "roc_auc": 0.865533449250323
+    },
+    "family": "U1",
+    "kappa": 0.5,
+    "lambda": 1.0
+  },
+  "selection": "minimum pooled 2021 past-only log loss; Brier, family, and numeric parameter tie-breaks",
+  "status": "frozen_before_final_2022",
+  "success_rules": {
+    "failure": "neither strong nor partial",
+    "partial": "otherwise, U improves GE0 log loss by >=0.01, preserves positive Q1-Q3 benefit versus G, and reduces Q5 harm versus GE0",
+    "strong": "2022 U beats G on log loss and Brier; PR/ROC drops <=0.02; >6 months improve; Q1-Q3 benefit and Q5 harm reduction are positive"
+  },
+  "susceptibility_tier_cutoffs": [
+    0.3123526871204376,
+    0.5160489678382874,
+    0.727177619934082,
+    0.8786681294441223
+  ]
+}

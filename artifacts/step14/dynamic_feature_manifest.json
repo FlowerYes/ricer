@@ -1,0 +1,22 @@
+{
+  "eo": "frozen 192-D eo_contract_v2 T4 embedding",
+  "features": [
+    "is_holiday",
+    "day_of_week",
+    "day_of_year",
+    "is_weekend",
+    "year",
+    "month",
+    "season"
+  ],
+  "forbidden": [
+    "latitude",
+    "longitude",
+    "station",
+    "geographic cell",
+    "static prior"
+  ],
+  "policy": "feature_policy.yaml ALLOWED_DYNAMIC only",
+  "weather_exclusion": "All weather/environmental fields remain UNCERTAIN_TIMING and are excluded.",
+  "weather_features_used": []
+}

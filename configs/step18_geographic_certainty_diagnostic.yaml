@@ -1,0 +1,58 @@
+status: diagnostic_frozen_before_execution
+scope:
+  years: [2021, 2022]
+  development_years: [2020, 2021]
+  comparison: frozen_global_GE0_minus_frozen_G
+  new_eo_retrieval: false
+  new_embeddings: false
+certainty:
+  primary: abs_p_G_minus_0_5
+  secondary: abs_logit_G
+  quantile_bins: 5
+  cutoffs_source: step15_TRAIN_OOF_G_predictions_only
+susceptibility_tiers:
+  labels: [Very Low, Low, Moderate, High, Very High]
+  cutoffs_source: configs/step15_hierarchical_hazard_frozen.yaml
+static_error_subsets:
+  uncertain: [0.4, 0.6]
+  moderately_uncertain: [0.25, 0.75]
+  confident_threshold: TRAIN_OOF_Q5_lower_bound
+geographic_quality:
+  cell: fine_cell
+  broad_matching_group: coarse_cell
+  minimum_train_rows: 100
+  minimum_train_positives: 20
+  minimum_train_negatives: 20
+  minimum_evaluation_rows: 100
+  minimum_evaluation_positives: 10
+  minimum_evaluation_negatives: 10
+matching:
+  strata: [year, is_fire, coarse_cell]
+  low_certainty_bins: [Q1, Q2]
+  high_certainty_bins: [Q4, Q5]
+  deterministic_sort: [target_date, source_row_id]
+drift:
+  novelty_reference: step17_TRAIN_embedding_PCA
+  shifted_threshold: TRAIN_embedding_novelty_median
+  low_certainty_bins: [Q1, Q2]
+  high_certainty_bins: [Q4, Q5]
+uncertainty:
+  grouped_bootstrap_replicates: 2000
+  grouped_bootstrap_unit: spatiotemporal_component
+  confidence_level: 0.95
+  seed: 20261801
+permutation:
+  replicates: 200
+  shuffle: EO_residual_only
+  strata: [year_month, coarse_cell]
+  seed: 20261802
+verdict:
+  supported_minimum_criteria: 5
+  partially_supported_minimum_criteria: 3
+  criteria:
+    - negative_global_spearman
+    - Q1_benefit_exceeds_Q5
+    - negative_relationship_within_both_years
+    - uncertain_error_net_rescue_positive
+    - Q1_Q5_contrast_exceeds_permutation_null_at_0_05
+    - interaction_survives_component_or_group_uncertainty

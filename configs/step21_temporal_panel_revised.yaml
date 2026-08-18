@@ -1,0 +1,162 @@
+status: PANEL_RECONSTRUCTED_GEO_DIAGNOSTIC_PENDING
+provenance_clarification: is_fire=0 accepted as valid observed no-fire control per
+  user-provided dataset definition
+cell_definition: existing Step 21 fixed-origin 10 km equirectangular cells at 32 degrees
+  N
+event_definition: 'existing Step 21 connected components: <=10 km and <=14 days'
+fire_exclusion_days: 14
+matching: tiers 1-2 same-year only for modeling; tier 3 retained in all-valid audit
+  but excluded from temporal split
+split:
+  2020: train
+  2021: validation
+  2022: test
+risk_set_weighting: case weight 1; each of k controls weight 1/k
+geography_features:
+- cell_latitude
+- cell_longitude
+model_grid:
+- n_estimators: 1500
+  max_depth: 3
+  learning_rate: 0.03
+  min_child_weight: 1
+  subsample: 1.0
+  colsample_bytree: 1.0
+  reg_alpha: 0.0
+  reg_lambda: 1.0
+- n_estimators: 1500
+  max_depth: 3
+  learning_rate: 0.06
+  min_child_weight: 5
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_alpha: 0.0
+  reg_lambda: 1.0
+- n_estimators: 1500
+  max_depth: 3
+  learning_rate: 0.1
+  min_child_weight: 10
+  subsample: 0.8
+  colsample_bytree: 0.7
+  reg_alpha: 0.1
+  reg_lambda: 5.0
+- n_estimators: 1500
+  max_depth: 5
+  learning_rate: 0.03
+  min_child_weight: 1
+  subsample: 0.8
+  colsample_bytree: 1.0
+  reg_alpha: 0.0
+  reg_lambda: 5.0
+- n_estimators: 1500
+  max_depth: 5
+  learning_rate: 0.06
+  min_child_weight: 5
+  subsample: 1.0
+  colsample_bytree: 0.8
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+- n_estimators: 1500
+  max_depth: 5
+  learning_rate: 0.1
+  min_child_weight: 10
+  subsample: 0.8
+  colsample_bytree: 0.7
+  reg_alpha: 0.0
+  reg_lambda: 5.0
+- n_estimators: 1500
+  max_depth: 7
+  learning_rate: 0.03
+  min_child_weight: 1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_alpha: 0.1
+  reg_lambda: 5.0
+- n_estimators: 1500
+  max_depth: 7
+  learning_rate: 0.06
+  min_child_weight: 5
+  subsample: 1.0
+  colsample_bytree: 0.7
+  reg_alpha: 0.0
+  reg_lambda: 1.0
+- n_estimators: 1500
+  max_depth: 7
+  learning_rate: 0.1
+  min_child_weight: 10
+  subsample: 0.8
+  colsample_bytree: 1.0
+  reg_alpha: 0.1
+  reg_lambda: 5.0
+- n_estimators: 1500
+  max_depth: 4
+  learning_rate: 0.04
+  min_child_weight: 3
+  subsample: 0.9
+  colsample_bytree: 0.9
+  reg_alpha: 0.0
+  reg_lambda: 2.0
+- n_estimators: 1500
+  max_depth: 6
+  learning_rate: 0.05
+  min_child_weight: 8
+  subsample: 0.9
+  colsample_bytree: 0.75
+  reg_alpha: 0.05
+  reg_lambda: 3.0
+- n_estimators: 1500
+  max_depth: 8
+  learning_rate: 0.03
+  min_child_weight: 12
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_alpha: 0.1
+  reg_lambda: 8.0
+selection: validation weighted PR-AUC, then weighted ROC-AUC, then trial index
+old_coordinate_only_test_roc_auc: 0.8953152308529231
+audit:
+  full_source:
+    rows: 934586
+    coordinate_date_units: 934585
+    cross_label_coordinate_date_contradictions: 0
+    rows_in_cross_label_contradictions: 0
+    same_label_repeated_coordinate_date_units: 1
+    rows_in_same_label_repeats: 2
+  existing_embedding_cohort:
+    rows: 104068
+    coordinate_date_units: 104068
+    cross_label_coordinate_date_contradictions: 0
+    rows_in_cross_label_contradictions: 0
+    same_label_repeated_coordinate_date_units: 0
+    rows_in_same_label_repeats: 0
+  cell_size_km: 10.0
+  cells_with_both_recorded_classes: 247
+  valid_temporal_sets_all_tiers: 349
+  valid_pair_links_all_tiers: 1274
+  controls_per_set_all_tiers:
+    mean: 3.650429799426934
+    median: 3.0
+    minimum: 1
+    maximum: 9
+    sets_at_least_1: 349
+    sets_at_least_3: 242
+    sets_at_least_5: 108
+  same_year_modeling_sets: 347
+  same_year_pair_links: 1266
+  adjacent_year_links_excluded_from_modeling: 8
+  panel_rows: 1613
+  panel_positive_rows: 347
+  panel_negative_rows: 1266
+  split_rows:
+    test: 92
+    train: 1042
+    validation: 479
+  split_sets:
+    test: 23
+    train: 224
+    validation: 100
+  clarification: is_fire=0 accepted as valid observed no-fire control per user-provided
+    dataset definition
+source_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+temporal_models_authorized: false
+new_eo_retrieval: false

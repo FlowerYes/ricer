@@ -1,0 +1,24 @@
+{
+  "A_correct_B_wrong": 470,
+  "B_correct_A_wrong": 448,
+  "better_on_disagreements_by_pr_auc": "B",
+  "both_correct": 1481,
+  "both_wrong": 545,
+  "disagreement_subset": {
+    "A": {
+      "pr_auc": 0.8315493480384817,
+      "roc_auc": 0.4927798134576949
+    },
+    "B": {
+      "pr_auc": 0.8626960505562333,
+      "roc_auc": 0.5680879413724185
+    }
+  },
+  "prediction_disagreement_count": 918,
+  "prediction_disagreement_rate": 0.311820652173913,
+  "prediction_threshold": 0.5,
+  "probability_pearson_correlation": 0.6275239197726128,
+  "probability_spearman_correlation": 0.7468243861596191,
+  "rows": 2944,
+  "test_rows_read": false
+}

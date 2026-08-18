@@ -1,0 +1,260 @@
+{
+  "branch": "main",
+  "dependency_files": [
+    "requirements.txt",
+    "requirements-lock.txt"
+  ],
+  "environment_recreation": [
+    "python3 -m venv .venv",
+    ".venv/bin/pip install -r requirements-lock.txt",
+    ".venv/bin/pip check",
+    ".venv/bin/pytest -q"
+  ],
+  "eo_contracts": [
+    "configs/eo_contract_v1.yaml",
+    "configs/eo_contract_v2.yaml"
+  ],
+  "format_version": 1,
+  "full_embedding_artifact": {
+    "git_backed": false,
+    "path": "artifacts/step9/v2_full_embeddings.parquet",
+    "reason": "Full 192-D embedding parquet is intentionally excluded from ordinary Git",
+    "regeneration": "Restore from the VM snapshot or rerun the frozen Step 9 v2 pipeline using its state/provenance.",
+    "row_count": 104068,
+    "schema": "source_row_id: int64\nsplit: large_string\ntarget_date: large_string\nsensor_composition: large_string\nembedding_sha256: large_string\nt4_embedding: list<element: float>\n  child 0, element: float\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 812",
+    "sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+    "size_bytes": 88313031
+  },
+  "important_generated_artifacts": [
+    "artifacts/step22/bootstrap.csv",
+    "artifacts/step22/dynamic_feature_importance.csv",
+    "artifacts/step22/event_metrics.csv",
+    "artifacts/step22/example_risk_sets.csv",
+    "artifacts/step22/figures/test_matched_metrics.png",
+    "artifacts/step22/figures/validation_test_concordance.png",
+    "artifacts/step22/frozen_temporal_panel.csv",
+    "artifacts/step22/matched_metrics.csv",
+    "artifacts/step22/model_trials.csv",
+    "artifacts/step22/models/A_preprocessor.joblib",
+    "artifacts/step22/models/A_temporal_tabular.json",
+    "artifacts/step22/models/B_prithvi_temporal.json",
+    "artifacts/step22/models/CAL_logistic.joblib",
+    "artifacts/step22/models/CAL_preprocessor.joblib",
+    "artifacts/step22/models/pairwise_A.joblib",
+    "artifacts/step22/models/pairwise_B.joblib",
+    "artifacts/step22/pairwise_diagnostic.csv",
+    "artifacts/step22/pairwise_diagnostic_metrics.csv",
+    "artifacts/step22/pairwise_differences.parquet",
+    "artifacts/step22/permutation_nulls.csv",
+    "artifacts/step22/pre_test_freeze.json",
+    "artifacts/step22/result_summary.json",
+    "artifacts/step22/split_manifest.csv",
+    "artifacts/step22/test_2022_opened_once.json",
+    "artifacts/step22/test_predictions.parquet",
+    "artifacts/step22/validation_predictions.parquet"
+  ],
+  "important_package_versions": {
+    "earthaccess": "0.18.0",
+    "numpy": "2.3.2",
+    "pandas": "3.0.5",
+    "pyarrow": "21.0.0",
+    "scikit-learn": "1.9.0",
+    "torch": "2.13.0",
+    "transformers": "not installed",
+    "xgboost": "3.3.0"
+  },
+  "limitations": [
+    "The source parquet, full Step 9 embedding parquet, and SQLite checkpoints remain VM-only.",
+    "GitHub contains their checksums, schemas, row counts, and regeneration instructions, not their bytes."
+  ],
+  "major_reports": [
+    "reports/bounded_leakage_bias_overfitting_audit.md",
+    "reports/dataset_inventory.md",
+    "reports/eo_availability_bias_analysis.md",
+    "reports/eo_contract_v1_to_v2_migration.md",
+    "reports/historical_hls_access_analysis.md",
+    "reports/negative_control_validation.md",
+    "reports/precipitation_quality_analysis.md",
+    "reports/proxy_vs_fmask_analysis.md",
+    "reports/split_distribution_analysis.md",
+    "reports/step10_confirmatory_2020plus_benchmark.md",
+    "reports/step11_fusion_redesign_confirmatory.md",
+    "reports/step12_two_stage_wildfire_risk.md",
+    "reports/step12b_prithvi_permutation_null.md",
+    "reports/step13_case_crossover_dynamic_hazard.md",
+    "reports/step14_residual_dynamic_hazard.md",
+    "reports/step15_hierarchical_temporal_hazard.md",
+    "reports/step16_2021_2022_regime_shift.md",
+    "reports/step17_temporal_adaptive_hazard.md",
+    "reports/step18_geographic_certainty_vs_eo_value.md",
+    "reports/step19_final_monotone_gate.md",
+    "reports/step1_data_audit.md",
+    "reports/step20_uncertainty_weighted_eo.md",
+    "reports/step21_temporal_panel.md",
+    "reports/step21_temporal_panel_revised_gate.md",
+    "reports/step22_temporal_panel_models.md",
+    "reports/step2_data_contract_and_splits.md",
+    "reports/step3_prithvi_smoke_test.md",
+    "reports/step4_eo_contract.md",
+    "reports/step5_authenticated_fmask_pilot.md",
+    "reports/step5_fmask_availability_bias.md",
+    "reports/step5c_cmr_query_diagnostic.md",
+    "reports/step6_eo_contract_v2_validation.md",
+    "reports/step6_matched_model_benchmark.md",
+    "reports/step6_planetary_computer_benchmark.md",
+    "reports/step7_bounded_fusion_study.md",
+    "reports/step8_geography_controlled_risk.md"
+  ],
+  "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+  "project": "wildfire-prithvi",
+  "python": "3.12.3",
+  "remote": "https://github.com/FlowerYes/ricer.git",
+  "scientific_snapshot_commit": "d4d720d3527f9c39fa5a006619132cc22f23eec1",
+  "source_parquet": {
+    "git_backed": false,
+    "path": "fire_dataset_v1.0.0.parquet",
+    "reason": "Immutable source parquet exceeds ordinary GitHub file limits",
+    "regeneration": "Restore the exact file at project root and verify its SHA-256 before use.",
+    "row_count": 934586,
+    "schema": "row_id: int64\nacq_date: timestamp[us]\nlatitude: float\nlongitude: float\nis_holiday: int8\nday_of_week: int8\nday_of_year: int16\nis_weekend: int8\nNDVI: float\nSoilMoisture: float\nsea_distance: float\nstation_lat: float\nstation_lon: float\naverage_temperature_lag_1: float\naverage_temperature_lag_2: float\naverage_temperature_lag_3: float\naverage_temperature_lag_4: float\naverage_temperature_lag_5: float\naverage_temperature_lag_6: float\naverage_temperature_lag_7: float\naverage_temperature_lag_8: float\naverage_temperature_lag_9: float\naverage_temperature_lag_10: float\naverage_temperature_lag_11: float\naverage_temperature_lag_12: float\naverage_temperature_lag_13: float\naverage_temperature_lag_14: float\naverage_temperature_lag_15: float\nmaximum_temperature_lag_1: float\nmaximum_temperature_lag_2: float\nmaximum_temperature_lag_3: float\nmaximum_temperature_lag_4: float\nmaximum_temperature_lag_5: float\nmaximum_temperature_lag_6: float\nmaximum_temperature_lag_7: float\nmaximum_temperature_lag_8: float\nmaximum_temperature_lag_9: float\nmaximum_temperature_lag_10: float\nmaximum_temperature_lag_11: float\nmaximum_temperature_lag_12: float\nmaximum_temperature_lag_13: float\nmaximum_temperature_lag_14: float\nmaximum_temperature_lag_15: float\nminimum_temperature_lag_1: float\nminimum_temperature_lag_2: float\nminimum_temperature_lag_3: float\nminimum_temperature_lag_4: float\nminimum_temperature_lag_5: float\nminimum_temperature_lag_6: float\nminimum_temperature_lag_7: float\nminimum_temperature_lag_8: float\nminimum_temperature_lag_9: float\nminimum_temperature_lag_10: float\nminimum_temperature_lag_11: float\nminimum_temperature_lag_12: float\nminimum_temperature_lag_13: float\nminimum_temperature_lag_14: float\nminimum_temperature_lag_15: float\nprecipitation_lag_1: float\nprecipitation_lag_2: float\nprecipitation_lag_3: float\nprecipitation_lag_4: float\nprecipitation_lag_5: float\nprecipitation_lag_6: float\nprecipitation_lag_7: float\nprecipitation_lag_8: float\nprecipitation_lag_9: float\nprecipitation_lag_10: float\nprecipitation_lag_11: float\nprecipitation_lag_12: float\nprecipitation_lag_13: float\nprecipitation_lag_14: float\nprecipitation_lag_15: float\nwind_speed_lag_1: float\nwind_speed_lag_2: float\nwind_speed_lag_3: float\nwind_speed_lag_4: float\nwind_speed_lag_5: float\nwind_speed_lag_6: float\nwind_speed_lag_7: float\nwind_speed_lag_8: float\nwind_speed_lag_9: float\nwind_speed_lag_10: float\nwind_speed_lag_11: float\nwind_speed_lag_12: float\nwind_speed_lag_13: float\nwind_speed_lag_14: float\nwind_speed_lag_15: float\nmaximum_sustained_wind_speed_lag_1: float\nmaximum_sustained_wind_speed_lag_2: float\nmaximum_sustained_wind_speed_lag_3: float\nmaximum_sustained_wind_speed_lag_4: float\nmaximum_sustained_wind_speed_lag_5: float\nmaximum_sustained_wind_speed_lag_6: float\nmaximum_sustained_wind_speed_lag_7: float\nmaximum_sustained_wind_speed_lag_8: float\nmaximum_sustained_wind_speed_lag_9: float\nmaximum_sustained_wind_speed_lag_10: float\nmaximum_sustained_wind_speed_lag_11: float\nmaximum_sustained_wind_speed_lag_12: float\nmaximum_sustained_wind_speed_lag_13: float\nmaximum_sustained_wind_speed_lag_14: float\nmaximum_sustained_wind_speed_lag_15: float\nwind_gust_lag_1: float\nwind_gust_lag_2: float\nwind_gust_lag_3: float\nwind_gust_lag_4: float\nwind_gust_lag_5: float\nwind_gust_lag_6: float\nwind_gust_lag_7: float\nwind_gust_lag_8: float\nwind_gust_lag_9: float\nwind_gust_lag_10: float\nwind_gust_lag_11: float\nwind_gust_lag_12: float\nwind_gust_lag_13: float\nwind_gust_lag_14: float\nwind_gust_lag_15: float\ndew_point_lag_1: float\ndew_point_lag_2: float\ndew_point_lag_3: float\ndew_point_lag_4: float\ndew_point_lag_5: float\ndew_point_lag_6: float\ndew_point_lag_7: float\ndew_point_lag_8: float\ndew_point_lag_9: float\ndew_point_lag_10: float\ndew_point_lag_11: float\ndew_point_lag_12: float\ndew_point_lag_13: float\ndew_point_lag_14: float\ndew_point_lag_15: float\nfog_lag_1: float\nfog_lag_2: float\nfog_lag_3: float\nfog_lag_4: float\nfog_lag_5: float\nfog_lag_6: float\nfog_lag_7: float\nfog_lag_8: float\nfog_lag_9: float\nfog_lag_10: float\nfog_lag_11: float\nfog_lag_12: float\nfog_lag_13: float\nfog_lag_14: float\nfog_lag_15: float\nthunder_lag_1: float\nthunder_lag_2: float\nthunder_lag_3: float\nthunder_lag_4: float\nthunder_lag_5: float\nthunder_lag_6: float\nthunder_lag_7: float\nthunder_lag_8: float\nthunder_lag_9: float\nthunder_lag_10: float\nthunder_lag_11: float\nthunder_lag_12: float\nthunder_lag_13: float\nthunder_lag_14: float\nthunder_lag_15: float\nlat_lag_1: float\nlat_lag_2: float\nlat_lag_3: float\nlat_lag_4: float\nlat_lag_5: float\nlat_lag_6: float\nlat_lag_7: float\nlat_lag_8: float\nlat_lag_9: float\nlat_lag_10: float\nlat_lag_11: float\nlat_lag_12: float\nlat_lag_13: float\nlat_lag_14: float\nlat_lag_15: float\nlon_lag_1: float\nlon_lag_2: float\nlon_lag_3: float\nlon_lag_4: float\nlon_lag_5: float\nlon_lag_6: float\nlon_lag_7: float\nlon_lag_8: float\nlon_lag_9: float\nlon_lag_10: float\nlon_lag_11: float\nlon_lag_12: float\nlon_lag_13: float\nlon_lag_14: float\nlon_lag_15: float\naverage_temperature_last_1_year: float\naverage_temperature_last_2_year: float\naverage_temperature_last_3_year: float\nmaximum_temperature_last_1_year: float\nmaximum_temperature_last_2_year: float\nmaximum_temperature_last_3_year: float\nminimum_temperature_last_1_year: float\nminimum_temperature_last_2_year: float\nminimum_temperature_last_3_year: float\nprecipitation_last_1_year: float\nprecipitation_last_2_year: float\nprecipitation_last_3_year: float\nwind_gust_last_1_year: float\nwind_gust_last_2_year: float\nwind_gust_last_3_year: float\ndew_point_last_1_year: float\ndew_point_last_2_year: float\ndew_point_last_3_year: float\naverage_temperature_last_1_year_monthly_mean: float\naverage_temperature_last_2_year_monthly_mean: float\naverage_temperature_last_3_year_monthly_mean: float\nmaximum_temperature_last_1_year_monthly_mean: float\nmaximum_temperature_last_2_year_monthly_mean: float\nmaximum_temperature_last_3_year_monthly_mean: float\nminimum_temperature_last_1_year_monthly_mean: float\nminimum_temperature_last_2_year_monthly_mean: float\nminimum_temperature_last_3_year_monthly_mean: float\nprecipitation_last_1_year_monthly_mean: float\nprecipitation_last_2_year_monthly_mean: float\nprecipitation_last_3_year_monthly_mean: float\nwind_gust_last_1_year_monthly_mean: float\nwind_gust_last_2_year_monthly_mean: float\nwind_gust_last_3_year_monthly_mean: float\ndew_point_last_1_year_monthly_mean: float\ndew_point_last_2_year_monthly_mean: float\ndew_point_last_3_year_monthly_mean: float\nml_split: string\nsource_file: string\nmissing_required_flag: bool\ninvalid_label_flag: bool\ninvalid_coordinate_flag: bool\nyear: int16\nmonth: int8\nseason: string\nis_fire: int8\ntemperature_outlier_flag: bool\nprecipitation_outlier_flag: bool\nsoil_moisture_outlier_flag: bool",
+    "sha256": "266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e",
+    "size_bytes": 183291264
+  },
+  "sqlite_state": [
+    {
+      "git_backed": false,
+      "path": "artifacts/step6/retrieval_state.sqlite",
+      "reason": "SQLite checkpoint is too large and mutable for ordinary Git",
+      "regeneration": "Recreate with scripts/build_step6_population.py and resume with scripts/run_step6_unattended.py.",
+      "schema": {
+        "candidate_qa": "CREATE TABLE candidate_qa (\n    source_row_id INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    status TEXT NOT NULL,\n    reason_code TEXT,\n    selected_for_t4 INTEGER NOT NULL DEFAULT 0,\n    valid_fraction REAL,\n    cloud_fraction REAL,\n    cloud_shadow_fraction REAL,\n    snow_fraction REAL,\n    nodata_fraction REAL,\n    water_fraction REAL,\n    fmask_seconds REAL NOT NULL DEFAULT 0,\n    six_band_seconds REAL NOT NULL DEFAULT 0,\n    bytes_read INTEGER NOT NULL DEFAULT 0, fmask_cache_hit INTEGER NOT NULL DEFAULT 0, six_band_cache_hit INTEGER NOT NULL DEFAULT 0,\n    PRIMARY KEY(source_row_id, product_id)\n)",
+        "embeddings": "CREATE TABLE embeddings (\n    source_row_id INTEGER PRIMARY KEY,\n    dimension INTEGER NOT NULL CHECK(dimension = 192),\n    dtype TEXT NOT NULL CHECK(dtype = 'float32'),\n    embedding BLOB NOT NULL,\n    embedding_sha256 TEXT NOT NULL,\n    created_at TEXT NOT NULL\n)",
+        "materialized_groups": "CREATE TABLE materialized_groups (\n    group_id TEXT PRIMARY KEY,\n    query_hash TEXT NOT NULL,\n    row_count INTEGER NOT NULL,\n    association_count INTEGER NOT NULL,\n    completed_at TEXT NOT NULL\n)",
+        "metadata": "CREATE TABLE metadata (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)",
+        "products": "CREATE TABLE products (\n    product_id TEXT PRIMARY KEY,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    assets_json TEXT NOT NULL,\n    granule_cloud_percent REAL,\n    stable_item_url TEXT NOT NULL\n)",
+        "row_candidates": "CREATE TABLE row_candidates (\n    source_row_id INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    candidate_order INTEGER NOT NULL,\n    PRIMARY KEY(source_row_id, product_id),\n    FOREIGN KEY(source_row_id) REFERENCES row_state(source_row_id),\n    FOREIGN KEY(product_id) REFERENCES products(product_id)\n)",
+        "row_metrics": "CREATE TABLE row_metrics (\n    source_row_id INTEGER NOT NULL,\n    attempt INTEGER NOT NULL,\n    outcome TEXT NOT NULL,\n    fmask_seconds REAL NOT NULL DEFAULT 0,\n    six_band_seconds REAL NOT NULL DEFAULT 0,\n    qa_seconds REAL NOT NULL DEFAULT 0,\n    preprocessing_seconds REAL NOT NULL DEFAULT 0,\n    inference_seconds REAL NOT NULL DEFAULT 0,\n    cache_write_seconds REAL NOT NULL DEFAULT 0,\n    bytes_read INTEGER NOT NULL DEFAULT 0,\n    total_seconds REAL NOT NULL DEFAULT 0,\n    PRIMARY KEY(source_row_id, attempt)\n)",
+        "row_state": "CREATE TABLE row_state (\n    source_row_id INTEGER PRIMARY KEY,\n    split TEXT NOT NULL CHECK(split IN ('train','validation','test')),\n    target_date TEXT NOT NULL,\n    latitude REAL NOT NULL,\n    longitude REAL NOT NULL,\n    year INTEGER NOT NULL,\n    season TEXT NOT NULL,\n    spatial_group TEXT NOT NULL,\n    sensor_era TEXT NOT NULL,\n    status TEXT NOT NULL DEFAULT 'pending_discovery',\n    terminal_reason TEXT,\n    attempt_count INTEGER NOT NULL DEFAULT 0,\n    last_error_code TEXT,\n    candidate_count INTEGER,\n    selected_frame_count INTEGER,\n    sensor_composition TEXT,\n    embedding_sha256 TEXT,\n    provenance_source TEXT,\n    updated_at TEXT NOT NULL\n)",
+        "selected_frames": "CREATE TABLE selected_frames (\n    source_row_id INTEGER NOT NULL,\n    frame_index INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    acquisition_date TEXT NOT NULL,\n    days_before_target INTEGER NOT NULL,\n    valid_fraction REAL NOT NULL,\n    cloud_fraction REAL NOT NULL,\n    cloud_shadow_fraction REAL NOT NULL,\n    snow_fraction REAL NOT NULL,\n    nodata_fraction REAL NOT NULL,\n    water_fraction REAL NOT NULL,\n    chip_sha256 TEXT NOT NULL,\n    fmask_sha256 TEXT NOT NULL,\n    preprocessing_version TEXT NOT NULL,\n    eo_contract_version INTEGER NOT NULL,\n    PRIMARY KEY(source_row_id, frame_index)\n)"
+      },
+      "sha256": "dffb04a7ee1af56292ccc1595afc264a4560d069606be4e303bb23d307f6ab2c",
+      "size_bytes": 1894166528,
+      "table_row_counts": {
+        "candidate_qa": 7542,
+        "embeddings": 469,
+        "materialized_groups": 151,
+        "metadata": 4,
+        "products": 43850,
+        "row_candidates": 13874748,
+        "row_metrics": 1346,
+        "row_state": 503143,
+        "selected_frames": 1876
+      },
+      "wal_companions": [
+        {
+          "path": "artifacts/step6/retrieval_state.sqlite-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        },
+        {
+          "path": "artifacts/step6/retrieval_state.sqlite-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "size_bytes": 32768
+        }
+      ]
+    },
+    {
+      "git_backed": false,
+      "path": "artifacts/step6/v2_bounded_state.sqlite",
+      "reason": "SQLite checkpoint is too large and mutable for ordinary Git",
+      "regeneration": "Recreate with scripts/build_step6_v2_bounded_cohort.py and the frozen v2 runner.",
+      "schema": {
+        "candidate_qa": "CREATE TABLE candidate_qa (\n    source_row_id INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    status TEXT NOT NULL,\n    reason_code TEXT,\n    selected_for_t4 INTEGER NOT NULL DEFAULT 0,\n    valid_fraction REAL,\n    cloud_fraction REAL,\n    cloud_shadow_fraction REAL,\n    snow_fraction REAL,\n    nodata_fraction REAL,\n    water_fraction REAL,\n    fmask_seconds REAL NOT NULL DEFAULT 0,\n    six_band_seconds REAL NOT NULL DEFAULT 0,\n    bytes_read INTEGER NOT NULL DEFAULT 0,\n    fmask_cache_hit INTEGER NOT NULL DEFAULT 0,\n    six_band_cache_hit INTEGER NOT NULL DEFAULT 0,\n    PRIMARY KEY(source_row_id, product_id)\n)",
+        "embeddings": "CREATE TABLE embeddings (\n    source_row_id INTEGER PRIMARY KEY,\n    dimension INTEGER NOT NULL CHECK(dimension = 192),\n    dtype TEXT NOT NULL CHECK(dtype = 'float32'),\n    embedding BLOB NOT NULL,\n    embedding_sha256 TEXT NOT NULL,\n    created_at TEXT NOT NULL\n)",
+        "materialized_groups": "CREATE TABLE materialized_groups (\n    group_id TEXT PRIMARY KEY,\n    query_hash TEXT NOT NULL,\n    row_count INTEGER NOT NULL,\n    association_count INTEGER NOT NULL,\n    completed_at TEXT NOT NULL\n)",
+        "metadata": "CREATE TABLE metadata (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)",
+        "products": "CREATE TABLE products (\n    product_id TEXT PRIMARY KEY,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    assets_json TEXT NOT NULL,\n    granule_cloud_percent REAL,\n    stable_item_url TEXT NOT NULL\n)",
+        "row_candidates": "CREATE TABLE row_candidates (\n    source_row_id INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    candidate_order INTEGER NOT NULL,\n    PRIMARY KEY(source_row_id, product_id),\n    FOREIGN KEY(source_row_id) REFERENCES row_state(source_row_id),\n    FOREIGN KEY(product_id) REFERENCES products(product_id)\n)",
+        "row_metrics": "CREATE TABLE row_metrics (\n    source_row_id INTEGER NOT NULL,\n    attempt INTEGER NOT NULL,\n    outcome TEXT NOT NULL,\n    fmask_seconds REAL NOT NULL DEFAULT 0,\n    six_band_seconds REAL NOT NULL DEFAULT 0,\n    qa_seconds REAL NOT NULL DEFAULT 0,\n    preprocessing_seconds REAL NOT NULL DEFAULT 0,\n    inference_seconds REAL NOT NULL DEFAULT 0,\n    cache_write_seconds REAL NOT NULL DEFAULT 0,\n    bytes_read INTEGER NOT NULL DEFAULT 0,\n    total_seconds REAL NOT NULL DEFAULT 0,\n    PRIMARY KEY(source_row_id, attempt)\n)",
+        "row_state": "CREATE TABLE row_state (\n    source_row_id INTEGER PRIMARY KEY,\n    split TEXT NOT NULL CHECK(split IN ('train','validation','test')),\n    target_date TEXT NOT NULL,\n    latitude REAL NOT NULL,\n    longitude REAL NOT NULL,\n    year INTEGER NOT NULL,\n    season TEXT NOT NULL,\n    spatial_group TEXT NOT NULL,\n    sensor_era TEXT NOT NULL,\n    status TEXT NOT NULL DEFAULT 'pending_discovery',\n    terminal_reason TEXT,\n    attempt_count INTEGER NOT NULL DEFAULT 0,\n    last_error_code TEXT,\n    candidate_count INTEGER,\n    selected_frame_count INTEGER,\n    sensor_composition TEXT,\n    embedding_sha256 TEXT,\n    provenance_source TEXT,\n    updated_at TEXT NOT NULL\n)",
+        "selected_frames": "CREATE TABLE selected_frames (\n    source_row_id INTEGER NOT NULL,\n    frame_index INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    acquisition_date TEXT NOT NULL,\n    days_before_target INTEGER NOT NULL,\n    valid_fraction REAL NOT NULL,\n    cloud_fraction REAL NOT NULL,\n    cloud_shadow_fraction REAL NOT NULL,\n    snow_fraction REAL NOT NULL,\n    nodata_fraction REAL NOT NULL,\n    water_fraction REAL NOT NULL,\n    chip_sha256 TEXT NOT NULL,\n    fmask_sha256 TEXT NOT NULL,\n    preprocessing_version TEXT NOT NULL,\n    eo_contract_version INTEGER NOT NULL,\n    PRIMARY KEY(source_row_id, frame_index)\n)",
+        "v2_counters": "CREATE TABLE v2_counters(\n                       singleton INTEGER PRIMARY KEY CHECK(singleton=1),\n                       requests INTEGER NOT NULL DEFAULT 0,\n                       bytes_transferred INTEGER NOT NULL DEFAULT 0,\n                       errors INTEGER NOT NULL DEFAULT 0,\n                       throttles INTEGER NOT NULL DEFAULT 0,\n                       retries INTEGER NOT NULL DEFAULT 0,\n                       run_started_at TEXT,\n                       last_error TEXT\n                   )"
+      },
+      "sha256": "f99625ddc9e6bd0284277a452a208d1eff0d19f316c1a9f1cb622c6b827dbd56",
+      "size_bytes": 65986560,
+      "table_row_counts": {
+        "candidate_qa": 0,
+        "embeddings": 19117,
+        "materialized_groups": 0,
+        "metadata": 7,
+        "products": 3502,
+        "row_candidates": 76468,
+        "row_metrics": 19117,
+        "row_state": 20000,
+        "selected_frames": 76468,
+        "v2_counters": 1
+      },
+      "wal_companions": [
+        {
+          "path": "artifacts/step6/v2_bounded_state.sqlite-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        },
+        {
+          "path": "artifacts/step6/v2_bounded_state.sqlite-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "size_bytes": 32768
+        }
+      ]
+    },
+    {
+      "git_backed": false,
+      "path": "artifacts/step9/v2_full_state.sqlite",
+      "reason": "SQLite checkpoint is too large and mutable for ordinary Git",
+      "regeneration": "Recreate/restore using scripts/prepare_step9_full_state.py and scripts/run_step9_unattended.py.",
+      "schema": {
+        "candidate_qa": "CREATE TABLE candidate_qa (\n    source_row_id INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    status TEXT NOT NULL,\n    reason_code TEXT,\n    selected_for_t4 INTEGER NOT NULL DEFAULT 0,\n    valid_fraction REAL,\n    cloud_fraction REAL,\n    cloud_shadow_fraction REAL,\n    snow_fraction REAL,\n    nodata_fraction REAL,\n    water_fraction REAL,\n    fmask_seconds REAL NOT NULL DEFAULT 0,\n    six_band_seconds REAL NOT NULL DEFAULT 0,\n    bytes_read INTEGER NOT NULL DEFAULT 0,\n    fmask_cache_hit INTEGER NOT NULL DEFAULT 0,\n    six_band_cache_hit INTEGER NOT NULL DEFAULT 0,\n    PRIMARY KEY(source_row_id, product_id)\n)",
+        "embeddings": "CREATE TABLE embeddings (\n    source_row_id INTEGER PRIMARY KEY,\n    dimension INTEGER NOT NULL CHECK(dimension = 192),\n    dtype TEXT NOT NULL CHECK(dtype = 'float32'),\n    embedding BLOB NOT NULL,\n    embedding_sha256 TEXT NOT NULL,\n    created_at TEXT NOT NULL\n)",
+        "materialized_groups": "CREATE TABLE materialized_groups (\n    group_id TEXT PRIMARY KEY,\n    query_hash TEXT NOT NULL,\n    row_count INTEGER NOT NULL,\n    association_count INTEGER NOT NULL,\n    completed_at TEXT NOT NULL\n)",
+        "metadata": "CREATE TABLE metadata (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)",
+        "products": "CREATE TABLE products (\n    product_id TEXT PRIMARY KEY,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    assets_json TEXT NOT NULL,\n    granule_cloud_percent REAL,\n    stable_item_url TEXT NOT NULL\n)",
+        "row_candidates": "CREATE TABLE row_candidates (\n    source_row_id INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    candidate_order INTEGER NOT NULL,\n    PRIMARY KEY(source_row_id, product_id),\n    FOREIGN KEY(source_row_id) REFERENCES row_state(source_row_id),\n    FOREIGN KEY(product_id) REFERENCES products(product_id)\n)",
+        "row_metrics": "CREATE TABLE row_metrics (\n    source_row_id INTEGER NOT NULL,\n    attempt INTEGER NOT NULL,\n    outcome TEXT NOT NULL,\n    fmask_seconds REAL NOT NULL DEFAULT 0,\n    six_band_seconds REAL NOT NULL DEFAULT 0,\n    qa_seconds REAL NOT NULL DEFAULT 0,\n    preprocessing_seconds REAL NOT NULL DEFAULT 0,\n    inference_seconds REAL NOT NULL DEFAULT 0,\n    cache_write_seconds REAL NOT NULL DEFAULT 0,\n    bytes_read INTEGER NOT NULL DEFAULT 0,\n    total_seconds REAL NOT NULL DEFAULT 0,\n    PRIMARY KEY(source_row_id, attempt)\n)",
+        "row_state": "CREATE TABLE row_state (\n    source_row_id INTEGER PRIMARY KEY,\n    split TEXT NOT NULL CHECK(split IN ('train','validation','test')),\n    target_date TEXT NOT NULL,\n    latitude REAL NOT NULL,\n    longitude REAL NOT NULL,\n    year INTEGER NOT NULL,\n    season TEXT NOT NULL,\n    spatial_group TEXT NOT NULL,\n    sensor_era TEXT NOT NULL,\n    status TEXT NOT NULL DEFAULT 'pending_discovery',\n    terminal_reason TEXT,\n    attempt_count INTEGER NOT NULL DEFAULT 0,\n    last_error_code TEXT,\n    candidate_count INTEGER,\n    selected_frame_count INTEGER,\n    sensor_composition TEXT,\n    embedding_sha256 TEXT,\n    provenance_source TEXT,\n    updated_at TEXT NOT NULL\n)",
+        "selected_frames": "CREATE TABLE selected_frames (\n    source_row_id INTEGER NOT NULL,\n    frame_index INTEGER NOT NULL,\n    product_id TEXT NOT NULL,\n    collection TEXT NOT NULL,\n    acquisition_time TEXT NOT NULL,\n    acquisition_date TEXT NOT NULL,\n    days_before_target INTEGER NOT NULL,\n    valid_fraction REAL NOT NULL,\n    cloud_fraction REAL NOT NULL,\n    cloud_shadow_fraction REAL NOT NULL,\n    snow_fraction REAL NOT NULL,\n    nodata_fraction REAL NOT NULL,\n    water_fraction REAL NOT NULL,\n    chip_sha256 TEXT NOT NULL,\n    fmask_sha256 TEXT NOT NULL,\n    preprocessing_version TEXT NOT NULL,\n    eo_contract_version INTEGER NOT NULL,\n    PRIMARY KEY(source_row_id, frame_index)\n)",
+        "v2_counters": "CREATE TABLE v2_counters(\n                       singleton INTEGER PRIMARY KEY CHECK(singleton=1),\n                       requests INTEGER NOT NULL DEFAULT 0,\n                       bytes_transferred INTEGER NOT NULL DEFAULT 0,\n                       errors INTEGER NOT NULL DEFAULT 0,\n                       throttles INTEGER NOT NULL DEFAULT 0,\n                       retries INTEGER NOT NULL DEFAULT 0,\n                       run_started_at TEXT,\n                       last_error TEXT\n                   )"
+      },
+      "sha256": "096eccf87cf721be381982cef49357cebc17affe98bf83a8837e13f936cc68bc",
+      "size_bytes": 336883712,
+      "table_row_counts": {
+        "candidate_qa": 0,
+        "embeddings": 104068,
+        "materialized_groups": 0,
+        "metadata": 14,
+        "products": 4139,
+        "row_candidates": 416272,
+        "row_metrics": 104068,
+        "row_state": 108881,
+        "selected_frames": 416272,
+        "v2_counters": 1
+      },
+      "wal_companions": [
+        {
+          "path": "artifacts/step9/v2_full_state.sqlite-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        },
+        {
+          "path": "artifacts/step9/v2_full_state.sqlite-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "size_bytes": 32768
+        }
+      ]
+    }
+  ],
+  "step22_reproduction": [
+    "Restore and checksum-verify every VM-only artifact listed in this manifest.",
+    ".venv/bin/python scripts/run_step22_temporal_panel_models.py develop",
+    ".venv/bin/python scripts/run_step22_temporal_panel_models.py evaluate"
+  ]
+}

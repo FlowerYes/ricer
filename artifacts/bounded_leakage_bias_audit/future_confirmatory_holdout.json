@@ -1,0 +1,25 @@
+{
+  "geo_cells_025_with_rows_more_than_10km": 4,
+  "labels_read": false,
+  "proposed_design": [
+    "Exclude all 20,000 exploratory source_row_ids and freeze a new row-id hash before EO mining.",
+    "Build 10 km / 14 day connected components from metadata and assign each component atomically.",
+    "Build geographic supergroups by merging station groups and 0.25-degree cells connected by any 10 km / 14 day component; assign each supergroup atomically.",
+    "TRAIN: early-2020 rows from metadata-selected geographic supergroups.",
+    "VALIDATION: late-2020 rows from at least five disjoint supergroups, separated from TRAIN target dates by a 90-day embargo.",
+    "CONFIRMATORY TEST: all eligible 2021-2022 rows from at least six disjoint held-out supergroups, never used for design or threshold selection.",
+    "Balance row counts using metadata only; do not read labels until the split manifest and hashes are frozen.",
+    "Mine EO only after the manifest is frozen, and keep confirmatory predictions sealed until every model and analysis rule is locked.",
+    "Because only 11 unmined rows are more than 10 km from the exploratory sample, this is a within-source confirmation; genuine external geographic confirmation requires new stations/regions."
+  ],
+  "rows": 88881,
+  "rows_more_than_10km_from_exploratory": 11,
+  "rows_more_than_1km_from_exploratory": 36113,
+  "rows_more_than_5km_from_exploratory": 1158,
+  "spatial_groups": 24,
+  "years": {
+    "2020": 67521,
+    "2021": 13097,
+    "2022": 8263
+  }
+}

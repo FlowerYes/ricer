@@ -1,0 +1,82 @@
+{
+  "cohort_hashes": {
+    "test": "f9f78019ed78eb27232f44d5c99170a5d6add951c66e92d255ce70ae7ef36f45",
+    "train": "714068a4cb06c7597e3390e434c1b8354d947947656c61b3e9e3dfc1feae5950",
+    "validation": "f764f3e337a294f4a8fc76f3544d164d6d7456e8795e6489abd944bf23f78047"
+  },
+  "contains_credentials": false,
+  "contains_signed_urls": false,
+  "development_cohort_sha256": "93d596f06860954621a47d9adb820579647b6886cae12e07fe651ebe4b1febfd",
+  "embedding_artifact_sha256": "08f54379e4770f2cd044600b155c3e3fd825c363d15f5a6c39d40a538141d1bf",
+  "eo_contract_sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+  "eo_contract_version": 2,
+  "feature_manifest_sha256": "f9963c2197ee9f968557e07109824bcb9b807914fbcb31ef07c8d806cb5b716f",
+  "feature_policy_sha256": "82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10",
+  "matched_cohort_sha256": "cc4c2811b4294d7917e949ad88dbc4fec2771b279ba0dfd98034e004a0945c98",
+  "rows": 19117,
+  "split_summary": [
+    {
+      "negatives": 930,
+      "positives": 929,
+      "prevalence": 0.49973103819257664,
+      "rows": 1859,
+      "spatial_groups": [
+        "station_09",
+        "station_22",
+        "station_24"
+      ],
+      "split": "test",
+      "years": [
+        2022
+      ]
+    },
+    {
+      "negatives": 6530,
+      "positives": 7784,
+      "prevalence": 0.5438032695263378,
+      "rows": 14314,
+      "spatial_groups": [
+        "station_00",
+        "station_01",
+        "station_02",
+        "station_04",
+        "station_08",
+        "station_10",
+        "station_11",
+        "station_12",
+        "station_14",
+        "station_15",
+        "station_16",
+        "station_19",
+        "station_20",
+        "station_21",
+        "station_25",
+        "station_26",
+        "station_27",
+        "station_28"
+      ],
+      "split": "train",
+      "years": [
+        2020
+      ]
+    },
+    {
+      "negatives": 1476,
+      "positives": 1468,
+      "prevalence": 0.4986413043478261,
+      "rows": 2944,
+      "spatial_groups": [
+        "station_07",
+        "station_17",
+        "station_18"
+      ],
+      "split": "validation",
+      "years": [
+        2021
+      ]
+    }
+  ],
+  "status": "matched_cohort_frozen_before_tuning",
+  "test_performance_inspected": false,
+  "test_rows_excluded_from_development_artifact": true
+}

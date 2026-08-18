@@ -1,0 +1,114 @@
+contract_version: 2
+contract_status: approved_for_2020_plus_population
+created_date: '2026-08-17'
+reference_contract: configs/eo_contract_v1.yaml
+reference_role: eo_contract_v1 remains the high-rigor bounded pixel-Fmask reference
+scope: scalable retrospective EO production for materialized rows dated 2020 or later
+
+source_dataset: fire_dataset_v1.0.0.parquet
+source_dataset_sha256: 266f5e2e385a4695c30f02446950ffb016c9b12b5140636906788d8a3c508c7e
+population_materialization:
+  database: artifacts/step6/retrieval_state.sqlite
+  rows: 503143
+  row_product_associations: 13874748
+  rebuild_catalog_discovery: false
+  minimum_target_year: 2020
+
+archive_provider: Microsoft Planetary Computer HLS2
+archive_start: '2020-01-01'
+collections:
+  primary: {id: HLSS30_2.0, product: HLS S30 v2.0}
+  fallback: {id: HLSL30_2.0, product: HLS L30 v2.0}
+collection_policy:
+  name: S30_preferred_L30_frame_fallback
+  collection_order: [HLSS30_2.0, HLSL30_2.0]
+  mixed_sensor_stack_allowed: true
+
+scene_selection:
+  mechanism: metadata_cloud_proxy
+  candidate_source: existing exact spatial/temporal row-product associations
+  required_metadata: [product_id, collection, acquisition_time, granule_cloud_percent, spectral_asset_inventory]
+  required_spectral_assets:
+    HLSS30_2.0: [B02, B03, B04, B8A, B11, B12]
+    HLSL30_2.0: [B02, B03, B04, B05, B06, B07]
+  maximum_granule_cloud_percent: 10.0
+  missing_or_nonfinite_cloud_metadata: reject
+  fmask_asset_required: false
+  fmask_raster_retrieval: false
+  label_independence: is_fire is not accepted by selection or retrieval
+
+temporal_selection:
+  candidate_interval: '[D-90 days, D)'
+  lookback_window_days: 90
+  event_day_or_post_event_allowed: false
+  num_frames: 4
+  minimum_frame_separation_days: 5
+  within_collection_ranking: acquisition timestamp descending, then product ID ascending
+  output_order: acquisition timestamp ascending
+  missing_frame_policy: fewer than four accepted spaced frames makes EO unavailable
+
+raster:
+  retrieve_only_final_selected_frames: true
+  selected_acquisitions_per_eligible_row: 4
+  assets_per_acquisition: 6
+  band_order: [Blue, Green, Red, Narrow NIR, SWIR1, SWIR2]
+  band_assets:
+    HLSS30_2.0: [B02, B03, B04, B8A, B11, B12]
+    HLSL30_2.0: [B02, B03, B04, B05, B06, B07]
+  chip_height: 224
+  chip_width: 224
+  spatial_resolution_m: 30
+  native_chip_crs: source HLS MGRS UTM tile CRS
+  reprojection_policy: none
+  resampling_policy: none
+  nodata_value: -9999
+
+preprocessing:
+  spectral_validity: finite and non-nodata in all six bands
+  pixel_masking: spectral nodata only; Fmask is unavailable by design
+  normalization_mean: [1087.0, 1342.0, 1433.0, 2734.0, 1958.0, 1363.0]
+  normalization_std: [2248.0, 2179.0, 2178.0, 1850.0, 1242.0, 1049.0]
+  invalid_pixel_value_after_normalization: 0.0
+  tensor_order: [batch, channels, time, height, width]
+  expected_tensor_shape: [1, 6, 4, 224, 224]
+  patch_size: [1, 16, 16]
+  minimum_patch_valid_fraction: 0.50
+
+representation:
+  model: ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL
+  revision: 335eadc2c45ad5abe7bd307223e1c48c5b60c41b
+  checkpoint: Prithvi_EO_V2_tiny_TL.pt
+  checkpoint_sha256: d47326db9bad502b611f73e3e3f3a0e68b7b82640d67c22c795417f7209f8d70
+  model_mode: eval with gradients disabled
+  temporal_metadata: EO acquisition year and day-of-year for each frame
+  geographic_metadata_order: [latitude, longitude]
+  pooling: mean of valid final-layer spatiotemporal patch tokens excluding CLS
+  embedding_dimension: 192
+  embedding_dtype: float32
+
+validation:
+  reference_sample_rows: 480
+  eligibility_agreement: 0.80
+  exact_sequence_agreement_among_both_eligible: 0.2915129151291513
+  mean_shared_frames_among_both_eligible: 2.7306273062730626
+  median_shared_frames_among_both_eligible: 3.0
+  paired_embedding_rows: 36
+  median_embedding_cosine_similarity: 0.9997041821479797
+  p10_embedding_cosine_similarity: 0.9956711828708649
+  p90_embedding_cosine_similarity: 1.0
+  representational_agreement_band: strong
+  validation_report: reports/step6_eo_contract_v2_validation.md
+
+scientific_difference_from_v1:
+  - granule-level cloud metadata replaces local pixel-Fmask scene qualification
+  - Fmask-based invalid-pixel masking is replaced by spectral-nodata-only masking
+  - only the four metadata-selected spectral stacks are retrieved
+unchanged_from_v1:
+  - source target and primary split
+  - exact pre-event interval and no D/post-D rule
+  - T4 and minimum five-day spacing
+  - S30 preference with L30 fallback
+  - chip geometry and canonical six-band order
+  - normalization and frozen Tiny-TL representation
+  - final spatial-token mean pooling excluding CLS
+  - 192-D float32 output

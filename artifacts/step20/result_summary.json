@@ -1,0 +1,136 @@
+{
+  "bootstrap": [
+    {
+      "ci_lower": -0.11520979950279317,
+      "ci_upper": 0.05129880756967684,
+      "comparison": "U_FINAL-G",
+      "groups": 59,
+      "metric": "log_loss",
+      "observed": 0.01538638472520848,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.05806829706770917,
+      "ci_upper": 0.026584297323280937,
+      "comparison": "U_FINAL-G",
+      "groups": 59,
+      "metric": "brier_score",
+      "observed": 0.007555081412122827,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.15281172715028216,
+      "ci_upper": 0.1941707722935981,
+      "comparison": "U_FINAL-G",
+      "groups": 59,
+      "metric": "pr_auc",
+      "observed": -0.0731495569408177,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.3424377036254011,
+      "ci_upper": 0.2225009970904642,
+      "comparison": "U_FINAL-G",
+      "groups": 59,
+      "metric": "roc_auc",
+      "observed": -0.013449406130220276,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.04335919575334062,
+      "ci_upper": -0.0003092118917312289,
+      "comparison": "U_FINAL-GE0",
+      "groups": 59,
+      "metric": "log_loss",
+      "observed": -0.02116824312895693,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.009550024354881417,
+      "ci_upper": 0.002268095368372124,
+      "comparison": "U_FINAL-GE0",
+      "groups": 59,
+      "metric": "brier_score",
+      "observed": -0.004796677620339168,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.007219774494275205,
+      "ci_upper": 0.024833466864574057,
+      "comparison": "U_FINAL-GE0",
+      "groups": 59,
+      "metric": "pr_auc",
+      "observed": 0.012630974719295418,
+      "replicates": 2000
+    },
+    {
+      "ci_lower": -0.012439453569623709,
+      "ci_upper": 0.016132341314624935,
+      "comparison": "U_FINAL-GE0",
+      "groups": 59,
+      "metric": "roc_auc",
+      "observed": 0.010895050054470778,
+      "replicates": 2000
+    }
+  ],
+  "cumulative_2022": [
+    {
+      "brier_score": 0.1238918857672392,
+      "log_loss": 0.4105403648837011,
+      "model": "G",
+      "period": "2022",
+      "positives": 5056,
+      "pr_auc": 0.9334384141543378,
+      "roc_auc": 0.9390782571949007,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.1362436447997012,
+      "log_loss": 0.4470949927378665,
+      "model": "GE0",
+      "period": "2022",
+      "positives": 5056,
+      "pr_auc": 0.8476578824942247,
+      "roc_auc": 0.9147338010102096,
+      "rows": 10122
+    },
+    {
+      "brier_score": 0.13144696717936202,
+      "log_loss": 0.4259267496089096,
+      "model": "U_FINAL",
+      "period": "2022",
+      "positives": 5056,
+      "pr_auc": 0.8602888572135201,
+      "roc_auc": 0.9256288510646804,
+      "rows": 10122
+    }
+  ],
+  "high_confidence_harm_reduction": 0.04677791202611242,
+  "longest_improvement_streak": 4,
+  "low_confidence_log_loss_benefit": 0.006456475418683832,
+  "months_harmed": 6,
+  "months_improved": 6,
+  "months_tied": 0,
+  "permutation": {
+    "empirical_p_brier": 0.004975124378109453,
+    "empirical_p_log_loss": 0.004975124378109453,
+    "high_confidence_permutation_status": "not estimable: no 2021 rows in TRAIN-defined Q5",
+    "null_mean_delta_brier_vs_G": -0.025878233467359374,
+    "null_mean_delta_log_loss_vs_G": -0.04687520954395464,
+    "observed_delta_brier_vs_G": -0.06398193396244675,
+    "observed_delta_log_loss_vs_G": -0.15993744922111885
+  },
+  "selected": {
+    "alpha": null,
+    "development_metrics": {
+      "brier_score": 0.14835234132874459,
+      "log_loss": 0.4561731302803761,
+      "pr_auc": 0.8253801868057249,
+      "roc_auc": 0.865533449250323
+    },
+    "family": "U1",
+    "kappa": 0.5,
+    "lambda": 1.0
+  },
+  "verdict": "PARTIAL SUCCESS"
+}

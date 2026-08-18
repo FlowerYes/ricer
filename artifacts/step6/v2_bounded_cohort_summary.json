@@ -1,0 +1,245 @@
+{
+  "class_prevalence_by_split": [
+    {
+      "is_fire": 0,
+      "prevalence": 0.5002689618074233,
+      "rows": 930,
+      "split": "test"
+    },
+    {
+      "is_fire": 1,
+      "prevalence": 0.49973103819257664,
+      "rows": 929,
+      "split": "test"
+    },
+    {
+      "is_fire": 0,
+      "prevalence": 0.46752221125370186,
+      "rows": 7104,
+      "split": "train"
+    },
+    {
+      "is_fire": 1,
+      "prevalence": 0.5324777887462981,
+      "rows": 8091,
+      "split": "train"
+    },
+    {
+      "is_fire": 0,
+      "prevalence": 0.5016972165648337,
+      "rows": 1478,
+      "split": "validation"
+    },
+    {
+      "is_fire": 1,
+      "prevalence": 0.4983027834351663,
+      "rows": 1468,
+      "split": "validation"
+    }
+  ],
+  "cohort_sha256": "ac813d6801bbaa361baec190c49aca5b9a93b01f8f69f6ad5fdd20b5b60a269f",
+  "contains_credentials": false,
+  "contains_target_labels": true,
+  "population_rows": 108881,
+  "random_seed": 20260817,
+  "retrieval_state_contains_target_labels": false,
+  "selection_algorithm": "Hamilton proportional allocation over split,class,year,spatial_group,sensor_composition,v2_eligibility then seeded SHA-256 ordering",
+  "sensor_composition": [
+    {
+      "rows": 1857,
+      "sensor_composition": "S30_only",
+      "split": "test"
+    },
+    {
+      "rows": 2,
+      "sensor_composition": "mixed",
+      "split": "test"
+    },
+    {
+      "rows": 97,
+      "sensor_composition": "L30_only",
+      "split": "train"
+    },
+    {
+      "rows": 14575,
+      "sensor_composition": "S30_only",
+      "split": "train"
+    },
+    {
+      "rows": 427,
+      "sensor_composition": "mixed",
+      "split": "train"
+    },
+    {
+      "rows": 96,
+      "sensor_composition": "unavailable",
+      "split": "train"
+    },
+    {
+      "rows": 2943,
+      "sensor_composition": "S30_only",
+      "split": "validation"
+    },
+    {
+      "rows": 3,
+      "sensor_composition": "mixed",
+      "split": "validation"
+    }
+  ],
+  "spatial_group_coverage": {
+    "by_split": {
+      "test": 3,
+      "train": 18,
+      "validation": 3
+    },
+    "distribution": [
+      {
+        "rows": 450,
+        "spatial_group": "station_09",
+        "split": "test"
+      },
+      {
+        "rows": 469,
+        "spatial_group": "station_22",
+        "split": "test"
+      },
+      {
+        "rows": 940,
+        "spatial_group": "station_24",
+        "split": "test"
+      },
+      {
+        "rows": 1028,
+        "spatial_group": "station_00",
+        "split": "train"
+      },
+      {
+        "rows": 1595,
+        "spatial_group": "station_01",
+        "split": "train"
+      },
+      {
+        "rows": 48,
+        "spatial_group": "station_02",
+        "split": "train"
+      },
+      {
+        "rows": 745,
+        "spatial_group": "station_04",
+        "split": "train"
+      },
+      {
+        "rows": 315,
+        "spatial_group": "station_08",
+        "split": "train"
+      },
+      {
+        "rows": 1215,
+        "spatial_group": "station_10",
+        "split": "train"
+      },
+      {
+        "rows": 426,
+        "spatial_group": "station_11",
+        "split": "train"
+      },
+      {
+        "rows": 841,
+        "spatial_group": "station_12",
+        "split": "train"
+      },
+      {
+        "rows": 894,
+        "spatial_group": "station_14",
+        "split": "train"
+      },
+      {
+        "rows": 690,
+        "spatial_group": "station_15",
+        "split": "train"
+      },
+      {
+        "rows": 201,
+        "spatial_group": "station_16",
+        "split": "train"
+      },
+      {
+        "rows": 229,
+        "spatial_group": "station_19",
+        "split": "train"
+      },
+      {
+        "rows": 148,
+        "spatial_group": "station_20",
+        "split": "train"
+      },
+      {
+        "rows": 35,
+        "spatial_group": "station_21",
+        "split": "train"
+      },
+      {
+        "rows": 4315,
+        "spatial_group": "station_25",
+        "split": "train"
+      },
+      {
+        "rows": 497,
+        "spatial_group": "station_26",
+        "split": "train"
+      },
+      {
+        "rows": 1395,
+        "spatial_group": "station_27",
+        "split": "train"
+      },
+      {
+        "rows": 578,
+        "spatial_group": "station_28",
+        "split": "train"
+      },
+      {
+        "rows": 1287,
+        "spatial_group": "station_07",
+        "split": "validation"
+      },
+      {
+        "rows": 1203,
+        "spatial_group": "station_17",
+        "split": "validation"
+      },
+      {
+        "rows": 456,
+        "spatial_group": "station_18",
+        "split": "validation"
+      }
+    ],
+    "unique_groups": 24
+  },
+  "split_counts": {
+    "test": 1859,
+    "train": 15195,
+    "validation": 2946
+  },
+  "status": "FROZEN",
+  "total_rows": 20000,
+  "v2_eligible_rows": 19117,
+  "v2_terminally_ineligible_rows": 883,
+  "year_distribution": [
+    {
+      "rows": 1859,
+      "split": "test",
+      "year": 2022
+    },
+    {
+      "rows": 15195,
+      "split": "train",
+      "year": 2020
+    },
+    {
+      "rows": 2946,
+      "split": "validation",
+      "year": 2021
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "component_overlap": 0,
+  "component_rule": {
+    "days": 14,
+    "distance_km": 10,
+    "same_label": true
+  },
+  "counts": {
+    "test": {
+      "components": 133,
+      "fine_cells": 19,
+      "positives": 9015,
+      "rows": 17717
+    },
+    "train": {
+      "components": 538,
+      "fine_cells": 43,
+      "positives": 42381,
+      "rows": 77916
+    },
+    "validation": {
+      "components": 125,
+      "fine_cells": 11,
+      "positives": 2262,
+      "rows": 5176
+    }
+  },
+  "embargo_rows": 3259,
+  "embedding_sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+  "eo_contract_sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+  "feature_policy_sha256": "82c7d023b210bb81c0cb12dfa1b4ca120c717470e234754fd037d360a7a8ab10",
+  "new_eo_retrieval": false,
+  "row_hashes": {
+    "test": "abe2553c35a96596d519762d4844022cf6969bb2408143db91dacc2e5bc31b7e",
+    "train": "f36375be99fe99e4c05d34cc542eba303cd04648a296d1938610c25d873ebb69",
+    "validation": "65b2fab7e2b1950228bf3371f96af212e623aecde980496495eb84e94d03c4af"
+  },
+  "status": "split_frozen_before_modeling",
+  "test_opened": false,
+  "time_windows": {
+    "test_start": "2021-08-01",
+    "train_end": "2020-12-31",
+    "validation": [
+      "2021-02-01",
+      "2021-06-30"
+    ]
+  }
+}

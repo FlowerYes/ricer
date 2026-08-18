@@ -1,0 +1,101 @@
+{
+  "CPU_utilization_percent_one_core_equivalent": 1.799444502331548,
+  "GPU_utilization_percent_mean": 0.0,
+  "GPU_utilization_percent_peak": 0.0,
+  "HTTP_429s": 0,
+  "HTTP_5xx_or_timeouts": 0,
+  "MB_transferred_approximate": 46.04848,
+  "cache_hit_rate": 0.0,
+  "cache_hits": 0,
+  "cache_lookups": 61,
+  "cog_block_hits": 0,
+  "cog_block_misses": 0,
+  "contains_credentials": false,
+  "exact_chip_cache_hit_rate": 0.0,
+  "execution_order": [
+    692432,
+    419030,
+    781550,
+    214350,
+    531352,
+    635243,
+    485560,
+    334641,
+    541641,
+    781896,
+    367100,
+    260238
+  ],
+  "fmask_reads_per_second": 0.4361270863922397,
+  "mode": "ordered",
+  "outcomes": {
+    "214350": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "260238": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "334641": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "367100": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "419030": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "485560": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "531352": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "541641": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "635243": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "692432": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "781550": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    },
+    "781896": {
+      "selected_products": [],
+      "status": "terminal_ineligible"
+    }
+  },
+  "retries": 0,
+  "rows": 12,
+  "rows_per_hour": 154.4163223719179,
+  "six_band_reads_per_second": 0.6760140324663563,
+  "subset_rows": [
+    692432,
+    781550,
+    781896,
+    214350,
+    260238,
+    334641,
+    367100,
+    419030,
+    485560,
+    531352,
+    541641,
+    635243
+  ],
+  "unique_remote_reads": 166,
+  "wall_seconds": 279.7631709940033
+}

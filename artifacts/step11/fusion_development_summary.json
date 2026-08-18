@@ -1,0 +1,177 @@
+{
+  "backend": "cuda",
+  "base_fold_metrics": [
+    {
+      "A_pr": 0.7102556669937048,
+      "A_roc": 0.7465757230730149,
+      "B_pr": 0.6271566094399582,
+      "B_roc": 0.668906896410945,
+      "fold": 0
+    },
+    {
+      "A_pr": 0.5106392395891696,
+      "A_roc": 0.500672762983369,
+      "B_pr": 0.47059902062909453,
+      "B_roc": 0.33834238853178245,
+      "fold": 1
+    },
+    {
+      "A_pr": 0.6683221398079158,
+      "A_roc": 0.6136110642604149,
+      "B_pr": 0.5179966313741085,
+      "B_roc": 0.5137459942654747,
+      "fold": 2
+    },
+    {
+      "A_pr": 0.549216080496075,
+      "A_roc": 0.5703695872538107,
+      "B_pr": 0.6133276917810971,
+      "B_roc": 0.6415725026585655,
+      "fold": 3
+    },
+    {
+      "A_pr": 0.46487188542498703,
+      "A_roc": 0.2975563590477808,
+      "B_pr": 0.6248160376446613,
+      "B_roc": 0.5680282219903419,
+      "fold": 4
+    },
+    {
+      "A_pr": 0.5532110285466384,
+      "A_roc": 0.4829178208679593,
+      "B_pr": 0.49483445420974653,
+      "B_roc": 0.4738820736050653,
+      "fold": 5
+    }
+  ],
+  "complementarity": {
+    "A_correct_B_wrong": 790,
+    "B_correct_A_wrong": 822,
+    "both_correct": 2445,
+    "both_wrong": 2573,
+    "disagreement_rate": 0.24313725490196078,
+    "logit_correlation": 0.6887997400339485,
+    "probability_correlation": 0.6890994592436797,
+    "rank_correlation": 0.7068324107881325
+  },
+  "embedding_sha256": "86600556533aa183e14431a410d84ced544d4260510cf0d380cbf7f78a152402",
+  "eo_contract_sha256": "28c99b05127488f31f6997475629d065317ff4d4bd44d8d373a3d04e8f4a41bd",
+  "permutation_clean": true,
+  "permutation_summary": [
+    {
+      "mean_pr_auc": 0.5203933108093036,
+      "mean_roc_auc": 0.5140890876909118,
+      "mode": "global_density",
+      "p05_pr_auc": 0.44322250251980083,
+      "p05_roc_auc": 0.3987935180508562,
+      "p95_pr_auc": 0.5990086177589632,
+      "p95_roc_auc": 0.6079307722735989,
+      "repeats": 20,
+      "sd_pr_auc": 0.04695575057771414,
+      "sd_roc_auc": 0.0611101339172026
+    },
+    {
+      "mean_pr_auc": 0.5052578462865734,
+      "mean_roc_auc": 0.49942620312967917,
+      "mode": "global_uniform",
+      "p05_pr_auc": 0.43986204051632805,
+      "p05_roc_auc": 0.409858411292233,
+      "p95_pr_auc": 0.5612266867512229,
+      "p95_roc_auc": 0.576219332317223,
+      "repeats": 10,
+      "sd_pr_auc": 0.04665310579611027,
+      "sd_roc_auc": 0.06453470922772454
+    },
+    {
+      "mean_pr_auc": 0.49853693550361927,
+      "mean_roc_auc": 0.47928400542620747,
+      "mode": "within_group_density",
+      "p05_pr_auc": 0.43406737567187353,
+      "p05_roc_auc": 0.40378697553736886,
+      "p95_pr_auc": 0.5763526675692638,
+      "p95_roc_auc": 0.5574551969123359,
+      "repeats": 20,
+      "sd_pr_auc": 0.04828658025633295,
+      "sd_roc_auc": 0.0590795558167402
+    }
+  ],
+  "selection": {
+    "base_worst_group_roc": {
+      "A": 0.15359477124183005,
+      "B": 0.16666666666666669
+    },
+    "candidate_worst_group_roc_floor": 0.1466666666666667,
+    "family": "F5_confidence_cascade",
+    "folds_improved_over_best_base": 1,
+    "key": "F5_t0.05_mean_AB",
+    "mean_pr_auc": 0.5725345315355197,
+    "mean_roc_auc": 0.5335252470719499,
+    "modal_fraction": 0.3333333333333333,
+    "parameters": {
+      "routing_fraction": 0.5319758672699849,
+      "rule": "mean_AB",
+      "tau": 0.05
+    },
+    "sd_pr_auc": 0.06042628504367851,
+    "sd_roc_auc": 0.11797825776029816,
+    "selection_rule": "maximize mean fold PR-AUC - 0.5*SD among candidates improving >=0.002, >=4/6 folds, modal hyperparameter >=0.5, worst-group ROC within 0.02 of best base; then worst-group ROC and simplicity",
+    "strict_eligibility_pool_nonempty": false,
+    "worst_group_pr_auc": 0.43405716518908566,
+    "worst_group_roc_auc": 0.24639971223391274
+  },
+  "spent_step10_test_metrics_used_for_selection": false,
+  "stability": [
+    {
+      "family": "F1_probability_blend",
+      "fold_winners_json": "[\"F1_a0.45\", \"F1_a0.05\", \"F1_a0.00\", \"F1_a0.70\", \"F1_a1.00\", \"F1_a0.00\"]",
+      "modal_fold_winner": "F1_a0.00",
+      "modal_fraction": 0.3333333333333333
+    },
+    {
+      "family": "F2_logit_blend",
+      "fold_winners_json": "[\"F2_C10\", \"F2_C10\", \"F2_C1\", \"F2_C10\", \"F2_C0.01\", \"F2_C0.01\"]",
+      "modal_fold_winner": "F2_C10",
+      "modal_fraction": 0.5
+    },
+    {
+      "family": "F3_logistic_stacking",
+      "fold_winners_json": "[\"F3_C1\", \"F3_C0.1\", \"F3_C10\", \"F3_C0.01\", \"F3_C0.01\", \"F3_C1\"]",
+      "modal_fold_winner": "F3_C0.01",
+      "modal_fraction": 0.3333333333333333
+    },
+    {
+      "family": "F4_rank_fusion",
+      "fold_winners_json": "[\"F4_a0.05\", \"F4_a0.05\", \"F4_a0.05\", \"F4_a0.65\", \"F4_a1.00\", \"F4_a0.00\"]",
+      "modal_fold_winner": "F4_a0.05",
+      "modal_fraction": 0.5
+    },
+    {
+      "family": "F5_confidence_cascade",
+      "fold_winners_json": "[\"F5_t0.10_use_A\", \"F5_t0.25_use_A\", \"F5_t0.25_use_A\", \"F5_t0.05_mean_AB\", \"F5_t0.05_mean_AB\", \"F5_t0.05_use_A\"]",
+      "modal_fold_winner": "F5_t0.05_mean_AB",
+      "modal_fraction": 0.3333333333333333
+    },
+    {
+      "family": "F6_disagreement_gate",
+      "fold_winners_json": "[\"F6_C10\", \"F6_C10\", \"F6_C10\", \"F6_C0.01\", \"F6_C0.1\", \"F6_C0.01\"]",
+      "modal_fold_winner": "F6_C10",
+      "modal_fraction": 0.5
+    },
+    {
+      "family": "F7_calibrated_blend",
+      "fold_winners_json": "[\"F7_blend_a1.00\", \"F7_blend_a1.00\", \"F7_blend_a1.00\", \"F7_blend_a0.00\", \"F7_blend_a0.00\", \"F7_blend_a0.40\"]",
+      "modal_fold_winner": "F7_blend_a1.00",
+      "modal_fraction": 0.5
+    },
+    {
+      "family": "F7_calibrated_stack",
+      "fold_winners_json": "[\"F7_stack_C0.01\", \"F7_stack_C1\", \"F7_stack_C1\", \"F7_stack_C0.01\", \"F7_stack_C0.01\", \"F7_stack_C1\"]",
+      "modal_fold_winner": "F7_stack_C0.01",
+      "modal_fraction": 0.5
+    }
+  ],
+  "status": "fusion_family_frozen_before_fresh_holdout_design",
+  "step10_config_sha256": "074724e482acbc34ac795719fc040b68389b9ed6e71815860d32f2945050b0a9",
+  "step10_development_row_hash": "465edb46d94d3cbda82fed0a10bcf4f8fec57ee9ac758519eda584aa636eaf41",
+  "test_rows_used_for_selection": 0
+}

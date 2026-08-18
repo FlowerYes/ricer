@@ -1,0 +1,48 @@
+step_version: 7
+status: validation_only_development
+random_seed: 20260815
+selection_metric: validation average precision
+source_parquet: fire_dataset_v1.0.0.parquet
+step6_config: configs/step6_model_benchmark.yaml
+step6_final_models: configs/step6_final_models.yaml
+eo_contract: configs/eo_contract_v2.yaml
+
+development:
+  oof_folds: 5
+  stacking_c_grid: [0.01, 0.1, 1.0, 10.0, 100.0]
+  blend_alpha_grid: [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.0]
+  cascade_width_grid: [0.05, 0.10, 0.20, 0.30, 0.40]
+  cascade_modes: [use_A, average_AB]
+  pca_dimensions: [8, 16, 32, 64]
+  xgb_trials_per_dimension: 12
+  early_stopping_rounds: 75
+
+bootstrap:
+  method: paired spatial-group bootstrap
+  replicates: 2000
+  confidence_level: 0.95
+
+outputs:
+  root: artifacts/step7
+  complementarity: artifacts/step7/validation_complementarity.json
+  confidence_deciles: artifacts/step7/model_b_confidence_deciles.csv
+  disagreement_rows: artifacts/step7/validation_disagreement_rows.parquet
+  oof_predictions: artifacts/step7/train_oof_predictions.parquet
+  validation_predictions: artifacts/step7/validation_predictions.parquet
+  validation_metrics: artifacts/step7/validation_metrics.csv
+  c2_trials: artifacts/step7/c2_stacking_trials.csv
+  c3_trials: artifacts/step7/c3_blend_trials.csv
+  c4_trials: artifacts/step7/c4_cascade_trials.csv
+  c5_trials: artifacts/step7/c5_pca_xgb_trials.csv
+  c2_model: artifacts/step7/models/c2_logit_stacking.joblib
+  c5_model: artifacts/step7/models/c5_pca_early_fusion.json
+  c5_pca: artifacts/step7/models/c5_pca.joblib
+  final_fusion: configs/step7_final_fusion.yaml
+  freeze_marker: artifacts/step7/final_fusion_freeze.json
+  test_marker: artifacts/step7/test_evaluation_complete.json
+  test_predictions: artifacts/step7/test_predictions.parquet
+  test_metrics: artifacts/step7/test_metrics.csv
+  paired_differences: artifacts/step7/paired_differences.csv
+  bootstrap_distribution: artifacts/step7/grouped_bootstrap_distribution.parquet
+  result_summary: artifacts/step7/result_summary.json
+  report: reports/step7_bounded_fusion_study.md

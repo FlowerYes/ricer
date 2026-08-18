@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "artifacts/step10/calibration.csv": "4fac0464481adfde17f82fa973bc5213f2f3e3acc8aa7564a566a21da815d3c0",
+    "artifacts/step10/confirmatory_split.csv": "15703ebee5f424467514b1bcc4da381542eb440d493bb6536d32d868123544c3",
+    "artifacts/step10/confirmatory_test_predictions.parquet": "7ab8462e39766e97bc05e05b554bdfede9a39d32b5fcfd7fb24d810a8a01f5ec",
+    "artifacts/step10/geography_control_diagnostics.csv": "2146a970f83735308e66b799d44575906f24903c5dcda04e18d54e32d693af4e",
+    "artifacts/step10/matched_cohort.csv": "15703ebee5f424467514b1bcc4da381542eb440d493bb6536d32d868123544c3",
+    "artifacts/step10/model_trials.csv": "01feadd0a5467b382fec901b4c0411ca49a5095e253508b6a35f07526f857830",
+    "artifacts/step10/paired_bootstrap.csv": "a9ab63a3e8b5540c1fca4ea18c5201002520ed51ecaddd53ed8d99617078351e",
+    "artifacts/step10/result_summary.json": "90f53b4c02e9d8adc90bacc124abc7e1ad08a633b35953ec6c8b5f9ad1dfdf43",
+    "artifacts/step10/risk_bands.csv": "4351e10eb0b3bda388b267992f74bdc1227b25b2ca6a55cad44431396eaa873f",
+    "artifacts/step10/stratum_metrics.csv": "88e3a978b941d2a970cdad1ba5b1aadcd513c52e7446e4eaf8ad1caabb8872b9",
+    "artifacts/step10/validation_predictions.parquet": "2de9f1e1ef6dfdf674a0c1ffe583ccdda90d030de772063abdd48a59c57913e3",
+    "reports/step10_confirmatory_2020plus_benchmark.md": "a4076245deb044475c529f18c2cbcce7102c181f0051b525b2fa415fd2b5486c"
+  },
+  "config_sha256": "074724e482acbc34ac795719fc040b68389b9ed6e71815860d32f2945050b0a9",
+  "reporting_interpretation_finalized": true,
+  "status": "confirmatory_test_evaluated_exactly_once",
+  "test_row_hash": "cd99cf9b62cd825795b5459a4210490ffa2d8279348deac772dcd1cce0548432",
+  "test_rows": 4398
+}

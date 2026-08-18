@@ -1,0 +1,52 @@
+{
+  "cache_key_audit": {
+    "classification": "B",
+    "contains_center_coordinates": true,
+    "contains_contract_version": true,
+    "contains_product_id": true,
+    "contains_source_row_id": false
+  },
+  "cache_storage": {
+    "bytes": 171858468,
+    "capacity_bytes": 21474836480,
+    "capacity_evictions": 0,
+    "files": 5914,
+    "fmask_namespace": "/home/rouardaouivm4677/.cache/wildfire-prithvi-step6/fmask",
+    "newest_entry_age_hours": 0.0878050540553199,
+    "oldest_entry_age_hours": 31.614434005154504,
+    "six_band_namespace": "/home/rouardaouivm4677/.cache/wildfire-prithvi-step6/six_band_windows"
+  },
+  "generated_at": "2026-08-17T01:25:40.139808+00:00",
+  "paused_processed_evidence": {
+    "fmask_cache_lookups": 801,
+    "lookups_with_at_least_one_overlap": 679,
+    "missing_expected_fmask_cache_entries": 0,
+    "overlapping_window_pairs": 1012,
+    "persistent_cache_hits": 0,
+    "persistent_cache_misses": 1140,
+    "raster_asset_window_requests": 2835,
+    "repeated_exact_product_windows": 0,
+    "repeated_spatial_centers": 416,
+    "requests_per_unique_exact_asset_window": 1.0,
+    "requests_per_unique_product": 105.0,
+    "requests_per_unique_product_asset_pair": 23.048780487804876,
+    "same_product_different_window_requests": 774,
+    "six_band_bundle_cache_lookups": 339,
+    "unique_exact_asset_windows": 2835,
+    "unique_exact_product_windows": 801,
+    "unique_hls_products": 27,
+    "unique_product_asset_pairs": 123,
+    "wire_bytes_approximate": 671707861
+  },
+  "unresolved_train_lower_bound": {
+    "repeated_centers": 18,
+    "repeated_exact_product_center_keys": 82,
+    "requests_per_unique_exact_product_center": 1.000006604150596,
+    "requests_per_unique_product": 321.98838234531405,
+    "row_product_requests": 12416516,
+    "rows": 467394,
+    "unique_centers": 467376,
+    "unique_exact_product_center_keys": 12416434,
+    "unique_products": 38562
+  }
+}

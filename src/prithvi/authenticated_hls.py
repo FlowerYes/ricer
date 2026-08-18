@@ -12,8 +12,10 @@ import json
 import netrc
 import os
 import random
+import re
 import stat
 import tempfile
+import threading
 import time
 from dataclasses import asdict, dataclass, replace
 from concurrent.futures import ThreadPoolExecutor
@@ -49,7 +51,9 @@ class AuthenticatedRasterAccess:
             "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
             "GDAL_HTTP_MULTIRANGE": "YES",
             "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
-            "CPL_VSIL_CURL_CACHE_SIZE": 16 * 1024 * 1024,
+            # Process-local URL/range cache only; this improves adjacent-window reuse
+            # without persisting protected assets or changing scientific content.
+            "CPL_VSIL_CURL_CACHE_SIZE": 256 * 1024 * 1024,
         }
 
     def close(self) -> None:
@@ -57,6 +61,24 @@ class AuthenticatedRasterAccess:
             self.header_path.unlink(missing_ok=True)
         except OSError:
             pass
+
+
+@dataclass
+class PlanetaryComputerRasterAccess:
+    """Process-local access to public Azure HLS assets signed only in memory."""
+
+    @property
+    def gdal_options(self) -> dict[str, Any]:
+        return {
+            "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+            "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
+            "GDAL_HTTP_MULTIRANGE": "YES",
+            "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
+            "CPL_VSIL_CURL_CACHE_SIZE": 256 * 1024 * 1024,
+        }
+
+    def close(self) -> None:
+        _PLANETARY_ASSET_CACHE.clear()
 
 
 @dataclass(frozen=True)
@@ -142,6 +164,8 @@ class EvaluatedCandidate:
     six_band_bytes_returned_to_rasterio: int = 0
     six_band_range_cache_hits: int = 0
     six_band_range_cache_misses: int = 0
+    six_band_persistent_cache_hit: bool = False
+    six_band_persistent_cache_miss: bool = False
 
 
 class CountingReader:
@@ -271,6 +295,77 @@ def authenticated_raster_access() -> AuthenticatedRasterAccess:
     finally:
         os.close(descriptor)
     return AuthenticatedRasterAccess(Path(name))
+
+
+_PLANETARY_ASSET_CACHE: dict[tuple[str, str], dict[str, str]] = {}
+_PLANETARY_ASSET_CACHE_LOCK = threading.Lock()
+_PLANETARY_BANDS = {
+    "HLSS30_2.0": ("B02", "B03", "B04", "B8A", "B11", "B12", "Fmask"),
+    "HLSL30_2.0": ("B02", "B03", "B04", "B05", "B06", "B07", "Fmask"),
+}
+
+
+def planetary_computer_raster_access() -> PlanetaryComputerRasterAccess:
+    """Return a secret-free Azure reader; asset SAS tokens are created lazily."""
+
+    try:
+        import planetary_computer  # noqa: F401
+    except ImportError as exc:
+        raise RuntimeError("planetary-computer is not installed") from exc
+    return PlanetaryComputerRasterAccess()
+
+
+def _planetary_unsigned_assets(product_id: str, collection: str) -> dict[str, str]:
+    """Derive official HLS2 Azure paths from an authoritative NASA product ID."""
+
+    match = re.fullmatch(
+        r"HLS\.(S30|L30)\.T([0-9]{2})([A-Z])([A-Z]{2})\.([0-9]{4})([0-9]{3})T[0-9]{6}\.v2\.0",
+        product_id,
+    )
+    if match is None:
+        raise ValueError("Unsupported HLS v2 product identity")
+    family, zone, latitude_band, square, year, day_of_year = match.groups()
+    expected_collection = "HLSS30_2.0" if family == "S30" else "HLSL30_2.0"
+    if collection != expected_collection:
+        raise ValueError("HLS product family and collection disagree")
+    acquisition_date = datetime.strptime(year + day_of_year, "%Y%j").date()
+    if acquisition_date.year < 2020:
+        raise ValueError("Planetary Computer HLS2 production access is restricted to 2020+")
+    base = (
+        "https://hls2euwest.blob.core.windows.net/hls2/"
+        f"{family}/{zone}/{latitude_band}/{square}/{acquisition_date:%Y/%m/%d}/"
+        f"{product_id}"
+    )
+    return {
+        asset: f"{base}/{product_id}.{asset}.tif"
+        for asset in _PLANETARY_BANDS[collection]
+    }
+
+
+def planetary_computer_candidate(candidate: HLSCandidate) -> HLSCandidate:
+    """Replace NASA asset URLs with transiently signed exact Azure mirrors."""
+
+    key = (candidate.product_id, candidate.collection)
+    with _PLANETARY_ASSET_CACHE_LOCK:
+        assets = _PLANETARY_ASSET_CACHE.get(key)
+        if assets is None:
+            import planetary_computer
+
+            unsigned = _planetary_unsigned_assets(*key)
+            assets = {name: planetary_computer.sign_url(url) for name, url in unsigned.items()}
+            _PLANETARY_ASSET_CACHE[key] = assets
+    family = "hls2-s30" if candidate.collection == "HLSS30_2.0" else "hls2-l30"
+    return HLSCandidate(
+        product_id=candidate.product_id,
+        collection=candidate.collection,
+        acquisition_time=candidate.acquisition_time,
+        assets=dict(assets),
+        granule_cloud_percent=candidate.granule_cloud_percent,
+        stable_item_url=(
+            "https://planetarycomputer.microsoft.com/api/stac/v1/collections/"
+            f"{family}/items/{candidate.product_id}"
+        ),
+    )
 
 
 def _bit_set(values: np.ndarray, bit: int) -> np.ndarray:
@@ -515,11 +610,26 @@ def read_remote_window(
     cache_type: str,
     expected_crs: Any | None = None,
     expected_transform: Affine | None = None,
+    persistent_block_cache_directory: str | None = None,
 ) -> tuple[np.ndarray, Affine, Any, AssetReadMetrics]:
     """Read only the source blocks needed for a native HLS chip."""
 
+    native_access = isinstance(
+        filesystem, (AuthenticatedRasterAccess, PlanetaryComputerRasterAccess)
+    )
+    if native_access and persistent_block_cache_directory:
+        return _read_remote_window_block_cached(
+            filesystem,
+            href,
+            observation,
+            size,
+            fill_value,
+            Path(persistent_block_cache_directory),
+            expected_crs=expected_crs,
+            expected_transform=expected_transform,
+        )
     started = time.perf_counter()
-    if isinstance(filesystem, AuthenticatedRasterAccess):
+    if native_access:
         received_before = _network_received_bytes()
         with rasterio.Env(**filesystem.gdal_options):
             with rasterio.open(href) as src:
@@ -568,6 +678,129 @@ def read_remote_window(
     return array, transform, crs, metrics
 
 
+def _read_remote_window_block_cached(
+    access: AuthenticatedRasterAccess,
+    href: str,
+    observation: Observation,
+    size: int,
+    fill_value: int,
+    cache_directory: Path,
+    *,
+    expected_crs: Any | None,
+    expected_transform: Affine | None,
+) -> tuple[np.ndarray, Affine, Any, AssetReadMetrics]:
+    """Losslessly reuse native COG blocks across overlapping chip windows."""
+
+    started = time.perf_counter()
+    received_before = _network_received_bytes()
+    asset_key = hashlib.sha256(href.encode("utf-8")).hexdigest()
+    asset_directory = cache_directory / asset_key[:2] / asset_key
+    metadata_path = asset_directory / "metadata.json"
+    metadata: dict[str, Any] | None = None
+    if metadata_path.exists():
+        try:
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            metadata_path.touch()
+        except (OSError, ValueError, KeyError):
+            metadata = None
+    source = None
+    environment = rasterio.Env(**access.gdal_options)
+    try:
+        if metadata is None:
+            environment.__enter__()
+            source = rasterio.open(href)
+            block_height, block_width = source.block_shapes[0]
+            metadata = {
+                "transform": list(tuple(source.transform)[:6]),
+                "crs": source.crs.to_string(),
+                "width": int(source.width),
+                "height": int(source.height),
+                "block_width": int(block_width),
+                "block_height": int(block_height),
+                "dtype": str(source.dtypes[0]),
+            }
+            asset_directory.mkdir(parents=True, exist_ok=True)
+            temporary = metadata_path.with_suffix(".json.tmp")
+            temporary.write_text(json.dumps(metadata, sort_keys=True) + "\n", encoding="utf-8")
+            temporary.replace(metadata_path)
+        transform = Affine(*[float(value) for value in metadata["transform"]])
+        crs = rasterio.crs.CRS.from_string(str(metadata["crs"]))
+        xs, ys = transform_coordinates(
+            "EPSG:4326", crs, [observation.longitude], [observation.latitude]
+        )
+        row, col = rasterio.transform.rowcol(transform, xs[0], ys[0])
+        half = size // 2
+        requested = Window(int(col) - half, int(row) - half, size, size)
+        block_height = int(metadata["block_height"])
+        block_width = int(metadata["block_width"])
+        height = int(metadata["height"])
+        width = int(metadata["width"])
+        output = np.full((size, size), fill_value, dtype=np.dtype(str(metadata["dtype"])))
+        row_start = max(0, int(requested.row_off))
+        col_start = max(0, int(requested.col_off))
+        row_stop = min(height, int(requested.row_off + requested.height))
+        col_stop = min(width, int(requested.col_off + requested.width))
+        block_hits = 0
+        block_misses = 0
+        if row_start < row_stop and col_start < col_stop:
+            block_rows = range(row_start // block_height, (row_stop - 1) // block_height + 1)
+            block_cols = range(col_start // block_width, (col_stop - 1) // block_width + 1)
+            for block_row in block_rows:
+                for block_col in block_cols:
+                    block_path = asset_directory / f"r{block_row:05d}_c{block_col:05d}.npy"
+                    block_window = Window(
+                        block_col * block_width,
+                        block_row * block_height,
+                        min(block_width, width - block_col * block_width),
+                        min(block_height, height - block_row * block_height),
+                    )
+                    if block_path.exists():
+                        block = np.load(block_path, allow_pickle=False)
+                        block_path.touch()
+                        block_hits += 1
+                    else:
+                        if source is None:
+                            environment.__enter__()
+                            source = rasterio.open(href)
+                        block = source.read(1, window=block_window)
+                        block_path.parent.mkdir(parents=True, exist_ok=True)
+                        temporary = block_path.with_suffix(".npy.tmp")
+                        with temporary.open("wb") as stream:
+                            np.save(stream, block, allow_pickle=False)
+                        temporary.replace(block_path)
+                        block_misses += 1
+                    intersection_row_start = max(row_start, int(block_window.row_off))
+                    intersection_col_start = max(col_start, int(block_window.col_off))
+                    intersection_row_stop = min(row_stop, int(block_window.row_off + block_window.height))
+                    intersection_col_stop = min(col_stop, int(block_window.col_off + block_window.width))
+                    output[
+                        intersection_row_start - int(requested.row_off):intersection_row_stop - int(requested.row_off),
+                        intersection_col_start - int(requested.col_off):intersection_col_stop - int(requested.col_off),
+                    ] = block[
+                        intersection_row_start - int(block_window.row_off):intersection_row_stop - int(block_window.row_off),
+                        intersection_col_start - int(block_window.col_off):intersection_col_stop - int(block_window.col_off),
+                    ]
+        chip_transform = rasterio.windows.transform(requested, transform)
+        if expected_crs is not None and crs != expected_crs:
+            raise ValueError(f"Asset CRS mismatch: {crs} != {expected_crs}")
+        if expected_transform is not None and not chip_transform.almost_equals(expected_transform):
+            raise ValueError("Required HLS assets do not share the same native pixel grid")
+    finally:
+        if source is not None:
+            source.close()
+            environment.__exit__(None, None, None)
+    received_after = _network_received_bytes()
+    return output, chip_transform, crs, AssetReadMetrics(
+        time.perf_counter() - started,
+        max(0, received_after - received_before),
+        size,
+        size,
+        bytes_returned_to_rasterio=int(output.nbytes),
+        range_cache_hits=block_hits,
+        range_cache_misses=block_misses,
+    )
+
+
 def _network_received_bytes() -> int:
     """Return host-interface RX bytes; used as an explicitly approximate wire counter."""
 
@@ -603,6 +836,10 @@ def evaluate_candidate(
         "block_size": int(retrieval_config["fsspec_block_size_bytes"]),
         "cache_type": str(retrieval_config["fsspec_cache_type"]),
     }
+    if retrieval_config.get("persistent_cog_block_cache_directory"):
+        kwargs["persistent_block_cache_directory"] = str(
+            retrieval_config["persistent_cog_block_cache_directory"]
+        )
     size = int(contract["chip_height"])
     cache_directory = retrieval_config.get("fmask_window_cache_directory")
     cache_path = None
@@ -614,6 +851,7 @@ def evaluate_candidate(
             fmask = cached["fmask"]
             transform = Affine(*cached["transform"].astype(float).tolist())
             crs = rasterio.crs.CRS.from_string(str(cached["crs"].item()))
+        cache_path.touch()
         if fmask.shape != (size, size) or fmask.dtype != np.uint8:
             raise ValueError("Persistent Fmask cache failed shape/dtype validation")
         fmask_metrics = AssetReadMetrics(
@@ -631,7 +869,9 @@ def evaluate_candidate(
         fmask_metrics = replace(fmask_metrics, persistent_cache_miss=cache_path is not None)
         if cache_path is not None:
             cache_path.parent.mkdir(parents=True, exist_ok=True)
-            temporary = cache_path.with_suffix(cache_path.suffix + ".tmp")
+            temporary = cache_path.with_suffix(
+                cache_path.suffix + f".{os.getpid()}.{threading.get_ident()}.tmp"
+            )
             with temporary.open("wb") as handle:
                 np.savez_compressed(
                     handle,
@@ -668,6 +908,15 @@ def evaluate_candidate(
     band_cache_hits = 0
     band_cache_misses = 0
     nodata = int(contract["nodata_value"])
+    band_cache_path = None
+    band_cache_directory = retrieval_config.get("six_band_window_cache_directory")
+    if band_cache_directory:
+        band_cache_path = Path(str(band_cache_directory)) / (
+            stable_provenance_key(candidate, observation, int(contract["contract_version"])) + ".npz"
+        )
+    band_cache_hit = False
+    band_cache_miss = band_cache_path is not None
+
     def read_band(asset: str) -> tuple[str, np.ndarray, AssetReadMetrics]:
         band, _, _, metrics = read_remote_window(
             filesystem, candidate.assets[asset], observation, size, nodata,
@@ -675,27 +924,57 @@ def evaluate_candidate(
         )
         return asset, band, metrics
 
-    workers = max(1, int(retrieval_config.get("asset_read_workers", 1)))
     band_started = time.perf_counter()
-    network_before = _network_received_bytes()
-    if workers == 1:
-        results = [read_band(asset) for asset in band_names]
-    else:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = {asset: pool.submit(read_band, asset) for asset in band_names}
-            results = [futures[asset].result() for asset in band_names]
-    network_after = _network_received_bytes()
-    for asset, band, metrics in results:
-        arrays.append(band.astype(np.int16, copy=False))
-        spectral_valid &= np.isfinite(band) & (band != nodata)
+    if band_cache_path is not None and band_cache_path.exists():
+        try:
+            with np.load(band_cache_path, allow_pickle=False) as cached:
+                cached_data = cached["data"]
+                cached_assets = cached["band_assets"].astype(str).tolist()
+            band_cache_path.touch()
+            if cached_data.shape != (6, size, size) or cached_data.dtype != np.int16:
+                raise ValueError("Persistent six-band cache failed shape/dtype validation")
+            if cached_assets != band_names:
+                raise ValueError("Persistent six-band cache failed frozen band-order validation")
+            arrays = [cached_data[index] for index in range(6)]
+            band_returned_bytes = int(cached_data.nbytes)
+            band_cache_hit = True
+            band_cache_miss = False
+        except (OSError, ValueError, KeyError):
+            band_cache_path.unlink(missing_ok=True)
+    if not band_cache_hit:
+        workers = max(1, int(retrieval_config.get("asset_read_workers", 1)))
+        network_before = _network_received_bytes()
         if workers == 1:
-            band_bytes += metrics.bytes_read_by_client
-        band_returned_bytes += metrics.bytes_returned_to_rasterio
-        band_cache_hits += metrics.range_cache_hits
-        band_cache_misses += metrics.range_cache_misses
+            results = [read_band(asset) for asset in band_names]
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {asset: pool.submit(read_band, asset) for asset in band_names}
+                results = [futures[asset].result() for asset in band_names]
+        network_after = _network_received_bytes()
+        for asset, band, metrics in results:
+            arrays.append(band.astype(np.int16, copy=False))
+            if workers == 1:
+                band_bytes += metrics.bytes_read_by_client
+            band_returned_bytes += metrics.bytes_returned_to_rasterio
+            band_cache_hits += metrics.range_cache_hits
+            band_cache_misses += metrics.range_cache_misses
+        if workers > 1:
+            band_bytes = max(0, network_after - network_before)
+        if band_cache_path is not None:
+            band_cache_path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = band_cache_path.with_suffix(
+                band_cache_path.suffix + f".{os.getpid()}.{threading.get_ident()}.tmp"
+            )
+            with temporary.open("wb") as handle:
+                np.savez_compressed(
+                    handle,
+                    data=np.stack(arrays).astype(np.int16, copy=False),
+                    band_assets=np.asarray(band_names),
+                )
+            temporary.replace(band_cache_path)
+    for band in arrays:
+        spectral_valid &= np.isfinite(band) & (band != nodata)
     band_seconds = time.perf_counter() - band_started
-    if workers > 1:
-        band_bytes = max(0, network_after - network_before)
     qa_started = time.perf_counter()
     stats, valid = fmask_statistics(
         fmask, spectral_valid, fill_value=int(contract["qa_policy"]["fill_value"])
@@ -732,6 +1011,8 @@ def evaluate_candidate(
         band_returned_bytes,
         band_cache_hits,
         band_cache_misses,
+        band_cache_hit,
+        band_cache_miss,
     )
 
 

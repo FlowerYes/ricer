@@ -1,0 +1,39 @@
+{
+  "config_sha256": "b774be4de08e68904e6b725668ec8f7d2c4f969e490dc2575b692812082a06e7",
+  "feature_names": [
+    "coordinates__cell_latitude",
+    "coordinates__cell_longitude"
+  ],
+  "features": [
+    "cell_latitude",
+    "cell_longitude"
+  ],
+  "model_path": "artifacts/step21_revised/models/geo_xgboost.json",
+  "model_sha256": "65ef54d78ac3a2f7fad360c75a191a8f2f5540f5a69a1a518ac8b14cb2d08f19",
+  "panel_sha256": "46771bb46682d66fa00afc896cdd1b9f9d7f78929b92a424bbede0423311326e",
+  "preprocessor_path": "artifacts/step21_revised/models/geo_preprocessor.joblib",
+  "preprocessor_sha256": "56f577a8389e37e34af25cf73b1eaaef14799caf005c35677bf43f3551f95ad5",
+  "random_seed": 20262101,
+  "selected_trial": {
+    "best_iteration": 25,
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.03,
+    "max_depth": 7,
+    "min_child_weight": 1,
+    "n_estimators": 1500,
+    "reg_alpha": 0.1,
+    "reg_lambda": 5.0,
+    "subsample": 0.8,
+    "trial": 6,
+    "validation_unweighted_brier_score": 0.2511250909564955,
+    "validation_unweighted_log_loss": 0.6953975018550653,
+    "validation_unweighted_pr_auc": 0.20202817225852007,
+    "validation_unweighted_roc_auc": 0.4867018469656991,
+    "validation_weighted_brier_score": 0.2500162424158205,
+    "validation_weighted_log_loss": 0.69317966809893,
+    "validation_weighted_pr_auc": 0.4999999999999999,
+    "validation_weighted_roc_auc": 0.5
+  },
+  "status": "GEO_MODEL_FROZEN_BEFORE_2022",
+  "test_opened": false
+}

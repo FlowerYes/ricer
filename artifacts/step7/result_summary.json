@@ -1,0 +1,68 @@
+{
+  "B_minus_A_pr_auc": {
+    "ci_lower": -0.38233075704658204,
+    "ci_upper": 0.1973025963932725,
+    "observed": 0.005575002498809822
+  },
+  "best_fusion_minus_B_pr_auc": {
+    "ci_lower": -0.15598274297394799,
+    "ci_upper": 0.09135743453479406,
+    "observed": -0.1119672177816633
+  },
+  "c3_alpha": 0.5,
+  "c4_test_routing_fraction": 0.4701452393760086,
+  "c5_dimension": 32,
+  "eo_contract_modified": false,
+  "eo_retrieval_performed": false,
+  "negatives": 930,
+  "positives": 929,
+  "selected_method": "C5",
+  "status": "complete",
+  "test_metrics": {
+    "A": {
+      "brier_score": 0.1680947610794279,
+      "log_loss": 0.5237397277660191,
+      "pr_auc": 0.8881641787113806,
+      "roc_auc": 0.9031013808349827
+    },
+    "B": {
+      "brier_score": 0.12369022001837904,
+      "log_loss": 0.3820648241443785,
+      "pr_auc": 0.8937391812101905,
+      "roc_auc": 0.9282781809553574
+    },
+    "C1": {
+      "brier_score": 0.33798817714511237,
+      "log_loss": 0.9392300771781807,
+      "pr_auc": 0.7482525890609533,
+      "roc_auc": 0.8532460617845528
+    },
+    "C2": {
+      "brier_score": 0.11406564573294105,
+      "log_loss": 0.3741055720151168,
+      "pr_auc": 0.9100726555737001,
+      "roc_auc": 0.944918226327303
+    },
+    "C3": {
+      "brier_score": 0.13030056759321665,
+      "log_loss": 0.429658075385202,
+      "pr_auc": 0.9079901181329103,
+      "roc_auc": 0.9435327615542206
+    },
+    "C4": {
+      "brier_score": 0.12091731407815816,
+      "log_loss": 0.3782569898765537,
+      "pr_auc": 0.9133254690980137,
+      "roc_auc": 0.941291364283482
+    },
+    "C5": {
+      "brier_score": 0.3328086505014997,
+      "log_loss": 0.9650534244055331,
+      "pr_auc": 0.7817719634285272,
+      "roc_auc": 0.8556790166325221
+    }
+  },
+  "test_rows": 1859,
+  "test_selection_used_validation_only": true,
+  "verdict": "FUSION REMAINS UNHELPFUL"
+}
